@@ -40,3 +40,13 @@ Panduan ini **100% terpisah** dari website utama Anda (`https://elmumtaz.web-id.
    - **URL Endpoint**: `https://elmumtaz.web-id.id/hafalan-api/sync.php` (sudah terisi default)
    - **Token API**: isi sama persis dengan `api_token` di `config.php`
 3. Klik **Tes Koneksi**, lalu klik **Simpan ke MySQL** (atau aktifkan **Auto-Sync** agar setiap perubahan progres otomatis tersimpan ke MySQL).
+
+## 5. Deploy Otomatis via FTP dari GitHub Actions
+Workflow `.github/workflows/deploy-ftp.yml` akan otomatis mengunggah `sync.php`, `schema.sql`, `.htaccess`, dan `config.example.php` (tanpa menyentuh/menghapus `config.php` di server) setiap kali ada perubahan di folder ini atau saat dijalankan manual melalui tab **Actions -> Deploy Server API via FTP**.
+
+Tambahkan **Repository Secrets** berikut di GitHub (`Settings -> Secrets and variables -> Actions`):
+- `FTP_SERVER`: host FTP hosting Anda (mis. `ftp.elmumtaz.web-id.id` atau IP server)
+- `FTP_USERNAME`: username FTP cPanel Anda
+- `FTP_PASSWORD`: password FTP Anda
+- `FTP_REMOTE_DIR` *(opsional)*: path folder tujuan di server (default: `/public_html/hafalan-api`, atau `/hafalan-api` jika akun FTP Anda root-nya langsung di `public_html`)
+- `FTP_PORT` *(opsional)*: port FTP (default: `21`)
