@@ -19,9 +19,13 @@ import com.hafalan.quranmutun.data.local.SurahProgressEntity
 import com.hafalan.quranmutun.data.local.SyncPreferences
 import com.hafalan.quranmutun.data.local.UserPreferences
 import com.hafalan.quranmutun.data.model.AudioTargetType
+import com.hafalan.quranmutun.data.model.BelajarMutunBab
+import com.hafalan.quranmutun.data.model.BelajarMutunKitab
+import com.hafalan.quranmutun.data.model.BelajarMutunMatan
 import com.hafalan.quranmutun.data.model.LoopMode
 import com.hafalan.quranmutun.data.model.MemorizationStatus
 import com.hafalan.quranmutun.data.repository.HafalanRepository
+import com.hafalan.quranmutun.data.seed.BelajarMutunCatalog
 import com.hafalan.quranmutun.data.sync.AuthChangePasswordResult
 import com.hafalan.quranmutun.data.sync.AuthLoginResult
 import com.hafalan.quranmutun.data.sync.AuthStatusResult
@@ -56,6 +60,7 @@ data class MainUiState(
     val mutunItems: List<MutunItemEntity> = emptyList(),
     val sectionsByMutunId: Map<Long, List<MutunSectionEntity>> = emptyMap(),
     val audios: List<DriveAudioEntity> = emptyList(),
+    val belajarMutunMatans: List<BelajarMutunMatan> = emptyList(),
     val summary: DashboardSummary = ProgressSummaryCalculator.calculate(emptyList(), emptyList()),
     val listeningPrefs: ListeningPreferences = ListeningPreferences(),
     val isFetchingFolder: Boolean = false
@@ -94,7 +99,8 @@ class MainViewModel(
     private val playerManager: AudioPlayerManager,
     private val userPreferences: UserPreferences,
     private val cloudSyncManager: CloudSyncManager,
-    private val appUpdateManager: AppUpdateManager
+    private val appUpdateManager: AppUpdateManager,
+    private val belajarMutunMatans: List<BelajarMutunMatan>
 ) : ViewModel() {
 
     private val _isInitialized = MutableStateFlow(false)
@@ -172,6 +178,7 @@ class MainViewModel(
             mutunItems = mutun,
             sectionsByMutunId = sections.groupBy { it.mutunId },
             audios = audios,
+            belajarMutunMatans = belajarMutunMatans,
             summary = ProgressSummaryCalculator.calculate(surahs, mutun),
             listeningPrefs = prefs,
             isFetchingFolder = fetchingFolder
@@ -179,7 +186,7 @@ class MainViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = MainUiState()
+        initialValue = MainUiState(belajarMutunMatans = belajarMutunMatans)
     )
 
     init {
@@ -189,17 +196,36 @@ class MainViewModel(
             val prefs = userPreferences.state.value
             val lastId = prefs.lastActiveAudioId
             if (lastId != null) {
-                val allAudios = repository.observeAudios().first()
-                val lastAudio = allAudios.find { it.id == lastId }
-                if (lastAudio != null) {
-                    val playlist = SequentialLockPolicy.orderedPlaylistForCategory(
-                        allAudios = allAudios,
-                        targetType = lastAudio.targetType,
-                        minHafalanSurah = prefs.minHafalanSurah,
-                        maxHafalanSurah = prefs.maxHafalanSurah
-                    ).ifEmpty { listOf(lastAudio) }
-                    val savedPos = userPreferences.getSavedPositionMs(lastId)
-                    playerManager.restorePausedSessionIfIdle(lastAudio, playlist, savedPos)
+                if (BelajarMutunCatalog.isBelajarMutunAudioId(lastId)) {
+                    val found = BelajarMutunCatalog.findKitabAndBabByAudioId(belajarMutunMatans, lastId)
+                    if (found != null) {
+                        val (kitab, bab) = found
+                        val playlist = kitab.babs.map { it.toDriveAudioEntity(kitab.arabicTitle) }
+                        val lastAudio = playlist.find { it.id == bab.stableAudioId }
+                        if (lastAudio != null) {
+                            val savedPos = userPreferences.getSavedPositionMs(lastId)
+                            playerManager.restorePausedSessionIfIdle(
+                                audio = lastAudio,
+                                playlist = playlist,
+                                savedPositionMs = savedPos,
+                                isFreeStudySession = true,
+                                autoAdvanceOverride = prefs.belajarMutunProgress.autoAdvanceBab
+                            )
+                        }
+                    }
+                } else {
+                    val allAudios = repository.observeAudios().first()
+                    val lastAudio = allAudios.find { it.id == lastId }
+                    if (lastAudio != null) {
+                        val playlist = SequentialLockPolicy.orderedPlaylistForCategory(
+                            allAudios = allAudios,
+                            targetType = lastAudio.targetType,
+                            minHafalanSurah = prefs.minHafalanSurah,
+                            maxHafalanSurah = prefs.maxHafalanSurah
+                        ).ifEmpty { listOf(lastAudio) }
+                        val savedPos = userPreferences.getSavedPositionMs(lastId)
+                        playerManager.restorePausedSessionIfIdle(lastAudio, playlist, savedPos)
+                    }
                 }
             }
             _isInitialized.value = true
@@ -833,12 +859,46 @@ class MainViewModel(
         }
     }
 
+    fun playBelajarMutunBab(kitab: BelajarMutunKitab, bab: BelajarMutunBab) {
+        val playlist = kitab.babs.map { it.toDriveAudioEntity(kitab.arabicTitle) }
+        val target = playlist.find { it.id == bab.stableAudioId } ?: return
+        val autoAdvanceBab = uiState.value.listeningPrefs.belajarMutunProgress.autoAdvanceBab
+        playerManager.playAudio(
+            audio = target,
+            playlist = playlist,
+            isFreeStudySession = true,
+            autoAdvanceOverride = autoAdvanceBab
+        )
+    }
+
+    fun toggleBelajarMutunBabMemorized(babId: String) {
+        userPreferences.toggleBelajarMutunBabMemorized(babId)
+        cloudSyncManager.scheduleAutoSync()
+    }
+
+    fun saveBelajarMutunBabNote(babId: String, note: String) {
+        userPreferences.setBelajarMutunBabNote(babId, note)
+        cloudSyncManager.scheduleAutoSync()
+        _toastMessage.tryEmit("Catatan bab disimpan")
+    }
+
+    fun setBelajarMutunArabicFontScale(scale: Float) {
+        userPreferences.setBelajarMutunArabicFontScale(scale)
+        cloudSyncManager.scheduleAutoSync()
+    }
+
+    fun setBelajarMutunAutoAdvanceBab(enabled: Boolean) {
+        userPreferences.setBelajarMutunAutoAdvanceBab(enabled)
+        playerManager.setAutoAdvanceOverrideIfFreeStudy(enabled)
+        cloudSyncManager.scheduleAutoSync()
+    }
+
     fun togglePlayPause() = playerManager.togglePlayPause()
     fun setPlaybackSpeed(speed: Float) = playerManager.setPlaybackSpeed(speed)
     fun setLoopMode(loopMode: LoopMode) = playerManager.setLoopMode(loopMode)
     fun cycleLoopMode() = playerManager.cycleLoopMode()
     fun playNextInPlaylist() {
-        if (!playerManager.playNextInPlaylist()) {
+        if (!playerManager.playNextInPlaylist() && !playerManager.state.value.isFreeStudySession) {
             _toastMessage.tryEmit("Selesaikan audio ini dulu untuk membuka urutan berikutnya")
         }
     }
@@ -984,7 +1044,8 @@ class MainViewModel(
         private val playerManager: AudioPlayerManager,
         private val userPreferences: UserPreferences,
         private val cloudSyncManager: CloudSyncManager,
-        private val appUpdateManager: AppUpdateManager
+        private val appUpdateManager: AppUpdateManager,
+        private val belajarMutunMatans: List<BelajarMutunMatan>
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -993,7 +1054,8 @@ class MainViewModel(
                 playerManager,
                 userPreferences,
                 cloudSyncManager,
-                appUpdateManager
+                appUpdateManager,
+                belajarMutunMatans
             ) as T
         }
     }

@@ -3,7 +3,9 @@ package com.hafalan.quranmutun
 import android.app.Application
 import com.hafalan.quranmutun.data.local.AppDatabase
 import com.hafalan.quranmutun.data.local.UserPreferences
+import com.hafalan.quranmutun.data.model.BelajarMutunMatan
 import com.hafalan.quranmutun.data.repository.HafalanRepository
+import com.hafalan.quranmutun.data.seed.BelajarMutunCatalog
 import com.hafalan.quranmutun.data.sync.CloudSyncManager
 import com.hafalan.quranmutun.data.update.AppUpdateManager
 import com.hafalan.quranmutun.player.AudioPlayerManager
@@ -26,6 +28,9 @@ class HafalanApp : Application() {
             scope = appScope
         )
     }
+    val belajarMutunMatans: List<BelajarMutunMatan> by lazy {
+        runCatching { BelajarMutunCatalog.loadFromAssets(this) }.getOrDefault(emptyList())
+    }
     val appUpdateManager: AppUpdateManager by lazy { AppUpdateManager(this) }
     val audioPlayerManager: AudioPlayerManager by lazy {
         AudioPlayerManager(
@@ -36,10 +41,20 @@ class HafalanApp : Application() {
             onSavePosition = { audioId, posMs -> userPreferences.saveAudioPosition(audioId, posMs) },
             onClearPosition = { audioId -> userPreferences.clearAudioPosition(audioId) },
             onAudioPlayFinished = { audioId ->
-                userPreferences.incrementAudioPlayCount(audioId)
+                if (BelajarMutunCatalog.isBelajarMutunAudioId(audioId)) {
+                    val found = BelajarMutunCatalog.findKitabAndBabByAudioId(belajarMutunMatans, audioId)
+                    if (found != null) {
+                        userPreferences.incrementBelajarMutunBabPlayCount(found.second.id)
+                    }
+                } else {
+                    userPreferences.incrementAudioPlayCount(audioId)
+                }
                 cloudSyncManager.scheduleAutoSync()
             },
             onAudioSequenceCompleted = { audio ->
+                if (BelajarMutunCatalog.isBelajarMutunAudioId(audio.id)) {
+                    return@AudioPlayerManager
+                }
                 val prefsBefore = userPreferences.state.value
                 val completedBefore = prefsBefore.completedAudioIds
                 userPreferences.markAudioCompleted(audio.id)

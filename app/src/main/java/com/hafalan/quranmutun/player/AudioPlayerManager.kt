@@ -36,6 +36,8 @@ data class AudioPlayerState(
     val loopMode: LoopMode = LoopMode.ONCE,
     val currentLoopIteration: Int = 1,
     val autoAdvancePlaylist: Boolean = true,
+    val isFreeStudySession: Boolean = false,
+    val autoAdvanceOverride: Boolean? = null,
     val errorMessage: String? = null
 )
 
@@ -171,7 +173,9 @@ class AudioPlayerManager(
     fun restorePausedSessionIfIdle(
         audio: DriveAudioEntity,
         playlist: List<DriveAudioEntity>,
-        savedPositionMs: Long
+        savedPositionMs: Long,
+        isFreeStudySession: Boolean = false,
+        autoAdvanceOverride: Boolean? = null
     ) {
         if (_state.value.currentAudio != null || exoPlayer != null) return
         _state.update {
@@ -181,6 +185,8 @@ class AudioPlayerManager(
                 isPlaying = false,
                 isBuffering = false,
                 currentLoopIteration = 1,
+                isFreeStudySession = isFreeStudySession,
+                autoAdvanceOverride = autoAdvanceOverride,
                 errorMessage = null
             )
         }
@@ -205,13 +211,24 @@ class AudioPlayerManager(
         )
     }
 
-    fun playAudio(audio: DriveAudioEntity, playlist: List<DriveAudioEntity> = listOf(audio)) {
+    fun playAudio(
+        audio: DriveAudioEntity,
+        playlist: List<DriveAudioEntity> = listOf(audio),
+        isFreeStudySession: Boolean = false,
+        autoAdvanceOverride: Boolean? = null
+    ) {
         val current = _state.value.currentAudio
         if (current?.id == audio.id && current.streamUrl == audio.streamUrl && exoPlayer != null) {
             if (_state.value.errorMessage != null) {
-                startNewTrack(audio, playlist)
+                startNewTrack(audio, playlist, isFreeStudySession, autoAdvanceOverride)
             } else {
-                _state.update { it.copy(playlist = playlist) }
+                _state.update {
+                    it.copy(
+                        playlist = playlist,
+                        isFreeStudySession = isFreeStudySession,
+                        autoAdvanceOverride = autoAdvanceOverride
+                    )
+                }
                 togglePlayPause()
             }
             return
@@ -219,10 +236,15 @@ class AudioPlayerManager(
         if (current != null && current.id != audio.id) {
             persistCurrentPositionNow()
         }
-        startNewTrack(audio, playlist)
+        startNewTrack(audio, playlist, isFreeStudySession, autoAdvanceOverride)
     }
 
-    private fun startNewTrack(audio: DriveAudioEntity, playlist: List<DriveAudioEntity>) {
+    private fun startNewTrack(
+        audio: DriveAudioEntity,
+        playlist: List<DriveAudioEntity>,
+        isFreeStudySession: Boolean = _state.value.isFreeStudySession,
+        autoAdvanceOverride: Boolean? = _state.value.autoAdvanceOverride
+    ) {
         val resumeMs = savedPositionProvider(audio.id).coerceAtLeast(0L)
         _state.update {
             it.copy(
@@ -230,6 +252,8 @@ class AudioPlayerManager(
                 playlist = playlist,
                 isBuffering = true,
                 currentLoopIteration = 1,
+                isFreeStudySession = isFreeStudySession,
+                autoAdvanceOverride = autoAdvanceOverride,
                 errorMessage = null
             )
         }
@@ -307,11 +331,20 @@ class AudioPlayerManager(
         _state.update { it.copy(autoAdvancePlaylist = enabled) }
     }
 
+    fun setAutoAdvanceOverrideIfFreeStudy(enabled: Boolean) {
+        _state.update {
+            if (it.isFreeStudySession) it.copy(autoAdvanceOverride = enabled) else it
+        }
+    }
+
     fun cycleLoopMode() {
         val modes = LoopMode.entries
         val nextIndex = (modes.indexOf(_state.value.loopMode) + 1) % modes.size
         setLoopMode(modes[nextIndex])
     }
+
+    private fun effectiveSequentialLockEnabled(): Boolean =
+        if (_state.value.isFreeStudySession) false else sequentialLockEnabledProvider()
 
     fun hasNextInPlaylist(): Boolean {
         val list = _state.value.playlist
@@ -321,7 +354,7 @@ class AudioPlayerManager(
             list,
             idx,
             completedAudioIdsProvider(),
-            sequentialLockEnabledProvider()
+            effectiveSequentialLockEnabled()
         )
     }
 
@@ -333,7 +366,7 @@ class AudioPlayerManager(
             list,
             idx,
             completedAudioIdsProvider(),
-            sequentialLockEnabledProvider()
+            effectiveSequentialLockEnabled()
         )
     }
 
@@ -345,7 +378,7 @@ class AudioPlayerManager(
                 list,
                 idx,
                 completedAudioIdsProvider(),
-                sequentialLockEnabledProvider()
+                effectiveSequentialLockEnabled()
             )
         ) {
             return false
@@ -363,7 +396,7 @@ class AudioPlayerManager(
                 list,
                 idx,
                 completedAudioIdsProvider(),
-                sequentialLockEnabledProvider()
+                effectiveSequentialLockEnabled()
             )
         ) {
             return false
@@ -411,14 +444,14 @@ class AudioPlayerManager(
         onClearPosition(currentAudio.id)
         onAudioPlayFinished(currentAudio.id)
 
-        if (target != null && snapshot.currentLoopIteration >= target) {
+        if (!snapshot.isFreeStudySession && target != null && snapshot.currentLoopIteration >= target) {
             onAudioSequenceCompleted(currentAudio)
         }
 
         val action = LoopRepeatTracker.onTrackEnded(
             loopMode = snapshot.loopMode,
             currentIteration = snapshot.currentLoopIteration,
-            autoAdvancePlaylist = snapshot.autoAdvancePlaylist,
+            autoAdvancePlaylist = snapshot.autoAdvanceOverride ?: snapshot.autoAdvancePlaylist,
             hasNextTrack = hasNextInPlaylist()
         )
         when (action) {

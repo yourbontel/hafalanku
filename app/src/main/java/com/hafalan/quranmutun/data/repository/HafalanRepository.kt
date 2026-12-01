@@ -158,7 +158,10 @@ class HafalanRepository(private val db: AppDatabase) {
             listeningPrefs.mutunCycleCount > 0 ||
             listeningPrefs.minHafalanSurah != 1 ||
             listeningPrefs.maxHafalanSurah != 9 ||
-            listeningPrefs.audioPositionsMs.isNotEmpty()
+            listeningPrefs.audioPositionsMs.isNotEmpty() ||
+            listeningPrefs.belajarMutunProgress.memorizedBabIds.isNotEmpty() ||
+            listeningPrefs.belajarMutunProgress.babPlayCounts.isNotEmpty() ||
+            listeningPrefs.belajarMutunProgress.babNotes.isNotEmpty()
         ) {
             return true
         }

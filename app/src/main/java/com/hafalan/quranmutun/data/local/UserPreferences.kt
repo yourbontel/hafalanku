@@ -2,7 +2,9 @@ package com.hafalan.quranmutun.data.local
 
 import android.content.Context
 import com.hafalan.quranmutun.data.model.AudioTargetType
+import com.hafalan.quranmutun.data.model.BelajarMutunProgress
 import com.hafalan.quranmutun.data.sync.MySqlSyncClient
+import com.hafalan.quranmutun.data.sync.SimpleJson
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,7 +33,8 @@ data class ListeningPreferences(
     val quranCycleCount: Int = 0,
     val mutunCycleCount: Int = 0,
     val lastActiveAudioId: Long? = null,
-    val audioPositionsMs: Map<Long, Long> = emptyMap()
+    val audioPositionsMs: Map<Long, Long> = emptyMap(),
+    val belajarMutunProgress: BelajarMutunProgress = BelajarMutunProgress()
 )
 
 class UserPreferences(context: Context) {
@@ -123,7 +126,10 @@ class UserPreferences(context: Context) {
             .putInt(KEY_QURAN_CYCLE_COUNT, synced.quranCycleCount.coerceAtLeast(0))
             .putInt(KEY_MUTUN_CYCLE_COUNT, synced.mutunCycleCount.coerceAtLeast(0))
             .putString(KEY_AUDIO_POSITIONS_MS, encodeLongMap(synced.audioPositionsMs))
+            .putString(KEY_BELAJAR_MUTUN_PROGRESS, encodeBelajarMutunProgress(synced.belajarMutunProgress))
         if (synced.lastActiveAudioId != null && synced.lastActiveAudioId > 0L) {
+            editor.putLong(KEY_LAST_ACTIVE_AUDIO_ID, synced.lastActiveAudioId)
+        } else if (synced.lastActiveAudioId != null && synced.lastActiveAudioId <= -10_001L) {
             editor.putLong(KEY_LAST_ACTIVE_AUDIO_ID, synced.lastActiveAudioId)
         } else {
             editor.remove(KEY_LAST_ACTIVE_AUDIO_ID)
@@ -144,7 +150,11 @@ class UserPreferences(context: Context) {
         val completedIds = completedRaw.mapNotNull { it.toLongOrNull() }.toSet()
         val playCounts = decodeIntMap(prefs.getString(KEY_AUDIO_PLAY_COUNTS, "").orEmpty())
         val positions = decodeLongMap(prefs.getString(KEY_AUDIO_POSITIONS_MS, "").orEmpty())
-        val lastAudioId = prefs.getLong(KEY_LAST_ACTIVE_AUDIO_ID, -1L).takeIf { it > 0L }
+        val lastAudioId = prefs.getLong(KEY_LAST_ACTIVE_AUDIO_ID, 0L)
+            .takeIf { it > 0L || it <= -10_001L }
+        val belajarMutun = decodeBelajarMutunProgress(
+            prefs.getString(KEY_BELAJAR_MUTUN_PROGRESS, "").orEmpty()
+        )
         return ListeningPreferences(
             minHafalanSurah = minSurah,
             maxHafalanSurah = maxSurah,
@@ -156,7 +166,8 @@ class UserPreferences(context: Context) {
             quranCycleCount = prefs.getInt(KEY_QURAN_CYCLE_COUNT, 0).coerceAtLeast(0),
             mutunCycleCount = prefs.getInt(KEY_MUTUN_CYCLE_COUNT, 0).coerceAtLeast(0),
             lastActiveAudioId = lastAudioId,
-            audioPositionsMs = positions
+            audioPositionsMs = positions,
+            belajarMutunProgress = belajarMutun
         )
     }
 
@@ -282,6 +293,112 @@ class UserPreferences(context: Context) {
         _state.update { it.copy(completedAudioIds = ids) }
     }
 
+    fun toggleBelajarMutunBabMemorized(babId: String) {
+        updateBelajarMutunProgress { current ->
+            val updated = if (babId in current.memorizedBabIds) {
+                current.memorizedBabIds - babId
+            } else {
+                current.memorizedBabIds + babId
+            }
+            current.copy(memorizedBabIds = updated)
+        }
+    }
+
+    fun incrementBelajarMutunBabPlayCount(babId: String) {
+        updateBelajarMutunProgress { current ->
+            val updated = current.babPlayCounts.toMutableMap()
+            updated[babId] = (updated[babId] ?: 0) + 1
+            current.copy(babPlayCounts = updated)
+        }
+    }
+
+    fun setBelajarMutunBabNote(babId: String, note: String) {
+        updateBelajarMutunProgress { current ->
+            val updated = current.babNotes.toMutableMap()
+            val trimmed = note.trim()
+            if (trimmed.isEmpty()) {
+                updated.remove(babId)
+            } else {
+                updated[babId] = trimmed
+            }
+            current.copy(babNotes = updated)
+        }
+    }
+
+    fun setBelajarMutunArabicFontScale(scale: Float) {
+        val clamped = scale.coerceIn(
+            BelajarMutunProgress.MIN_FONT_SCALE,
+            BelajarMutunProgress.MAX_FONT_SCALE
+        )
+        updateBelajarMutunProgress { it.copy(arabicFontScale = clamped) }
+    }
+
+    fun setBelajarMutunAutoAdvanceBab(enabled: Boolean) {
+        updateBelajarMutunProgress { it.copy(autoAdvanceBab = enabled) }
+    }
+
+    private fun updateBelajarMutunProgress(transform: (BelajarMutunProgress) -> BelajarMutunProgress) {
+        val next = transform(_state.value.belajarMutunProgress)
+        prefs.edit()
+            .putString(KEY_BELAJAR_MUTUN_PROGRESS, encodeBelajarMutunProgress(next))
+            .apply()
+        _state.update { it.copy(belajarMutunProgress = next) }
+    }
+
+    private fun encodeBelajarMutunProgress(progress: BelajarMutunProgress): String =
+        SimpleJson.stringify(
+            linkedMapOf<String, Any?>(
+                "memorizedBabIds" to progress.memorizedBabIds.sorted(),
+                "babPlayCounts" to progress.babPlayCounts,
+                "babNotes" to progress.babNotes,
+                "arabicFontScale" to progress.arabicFontScale,
+                "autoAdvanceBab" to progress.autoAdvanceBab
+            )
+        )
+
+    private fun decodeBelajarMutunProgress(raw: String): BelajarMutunProgress {
+        if (raw.isBlank()) return BelajarMutunProgress()
+        return runCatching {
+            val obj = SimpleJson.parseObject(raw)
+            val memorized = (obj["memorizedBabIds"] as? List<*>)
+                ?.mapNotNull { it?.toString()?.takeIf { s -> s.isNotBlank() } }
+                ?.toSet()
+                ?: emptySet()
+            val playCounts = (obj["babPlayCounts"] as? Map<*, *>)
+                ?.entries
+                ?.mapNotNull { (k, v) ->
+                    val key = k?.toString()?.takeIf { it.isNotBlank() }
+                    val count = (v as? Number)?.toInt() ?: v?.toString()?.toIntOrNull()
+                    if (key != null && count != null && count > 0) key to count else null
+                }
+                ?.toMap()
+                ?: emptyMap()
+            val notes = (obj["babNotes"] as? Map<*, *>)
+                ?.entries
+                ?.mapNotNull { (k, v) ->
+                    val key = k?.toString()?.takeIf { it.isNotBlank() }
+                    val value = v?.toString()?.takeIf { it.isNotBlank() }
+                    if (key != null && value != null) key to value else null
+                }
+                ?.toMap()
+                ?: emptyMap()
+            val scale = ((obj["arabicFontScale"] as? Number)?.toFloat()
+                ?: obj["arabicFontScale"]?.toString()?.toFloatOrNull()
+                ?: 1.0f).coerceIn(
+                BelajarMutunProgress.MIN_FONT_SCALE,
+                BelajarMutunProgress.MAX_FONT_SCALE
+            )
+            val autoAdvance = (obj["autoAdvanceBab"] as? Boolean) ?: false
+            BelajarMutunProgress(
+                memorizedBabIds = memorized,
+                babPlayCounts = playCounts,
+                babNotes = notes,
+                arabicFontScale = scale,
+                autoAdvanceBab = autoAdvance
+            )
+        }.getOrDefault(BelajarMutunProgress())
+    }
+
     private fun encodeIntMap(map: Map<Long, Int>): String =
         map.entries.joinToString(",") { "${it.key}:${it.value}" }
 
@@ -328,6 +445,7 @@ class UserPreferences(context: Context) {
         const val KEY_MUTUN_CYCLE_COUNT = "mutun_cycle_count"
         const val KEY_LAST_ACTIVE_AUDIO_ID = "last_active_audio_id"
         const val KEY_AUDIO_POSITIONS_MS = "audio_positions_ms"
+        const val KEY_BELAJAR_MUTUN_PROGRESS = "belajar_mutun_progress"
         const val KEY_SYNC_ENDPOINT_URL = "sync_endpoint_url"
         const val KEY_SYNC_API_TOKEN = "sync_api_token"
         const val KEY_SYNC_AUTO_ENABLED = "sync_auto_enabled"

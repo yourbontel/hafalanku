@@ -1,0 +1,4295 @@
+{
+  "matans": [
+    {
+      "id": "nazmul_jaly_ibadah",
+      "arabicTitle": "النَّظْمُ الْجَلِيُّ فِي الْفِقْهِ الْحَنْبَلِيِّ",
+      "indonesianTitle": "Nazmul Jaly — Bagian Ibadah",
+      "subtitle": "أَبْوَابُ الْعِبَادَاتِ • 7 Kitab • 68 Bab (Bebas Urutan)",
+      "kitabs": [
+        {
+          "id": "nj_ibadah_01",
+          "orderIndex": 0,
+          "numberLabel": "01",
+          "arabicTitle": "كِتَابُ الطَّهَارَةِ",
+          "indonesianSubtitle": "Kitab Bersuci (Thaharah)",
+          "babs": [
+            {
+              "id": "nj_ibadah_01_01",
+              "orderIndex": 0,
+              "globalOrder": 1,
+              "numberLabel": "01",
+              "arabicTitle": "الْمِيَاهُ",
+              "indonesianSubtitle": "Hukum Air",
+              "driveAudioFileId": "1r7qifEq4i5tfH-s3ja5jbU3DdLhiml1S",
+              "drivePdfFileId": "1QW-HIdHVVyEqWe-upZJU3QHlx2XvpTjj",
+              "audioTitle": "01 - المياه.mp3",
+              "baits": [
+                {
+                  "number": "9",
+                  "isAddition": false,
+                  "shadr": "الْمَاءُ أَنْوَاعٌ: طَهُورٌ وَهْوَ مَا",
+                  "ajuz": "يَبْقَى عَلَى الْأَصْلِ الَّذِي تَقَوَّمَا",
+                  "highlightTerms": [
+                    "طَهُورٌ"
+                  ]
+                },
+                {
+                  "number": "10",
+                  "isAddition": false,
+                  "shadr": "لَا يَحْصُلُ الطُّهْرُ مِنَ الْأَحْدَاثِ",
+                  "ajuz": "إِلَّا بِهِ كَذَاكَ مِنْ أَخْبَاثِ"
+                },
+                {
+                  "number": "11",
+                  "isAddition": false,
+                  "shadr": "وَفَضْلُ مَرْأَةٍ خَلَتْ بِالطُّهْرِ لَا",
+                  "ajuz": "يَرْفَعُ أَحْدَاثَ الرِّجَالِ فَاعْقِلَا"
+                },
+                {
+                  "number": "12",
+                  "isAddition": false,
+                  "shadr": "وَطَاهِرٌ وَهْوَ الَّذِي تَغَيَّرَا",
+                  "ajuz": "مِنْ خَلْطِ طَاهِرٍ بِهِ فَأَثَّرَا",
+                  "highlightTerms": [
+                    "وَطَاهِرٌ"
+                  ]
+                },
+                {
+                  "number": "13",
+                  "isAddition": false,
+                  "shadr": "وَمِنْهُ مَا اسْتُعْمِلَ فِي فَرْضٍ لَدَى",
+                  "ajuz": "جُمْهُورِ أَهْلِ الْعِلْمِ مِمَّنْ يُقْتَدَى"
+                },
+                {
+                  "number": "14",
+                  "isAddition": false,
+                  "shadr": "قَلِيلَ مَغْمُوسٍ لِكَفِّ مُسْلِمِ",
+                  "ajuz": "عَنْ نَوْمِ لَيْلٍ نَاقِضٍ بِهِ سِمِ"
+                },
+                {
+                  "number": "15",
+                  "isAddition": false,
+                  "shadr": "وَثَالِثُ الْأَقْسَامِ مَا تَنَجَّسَا",
+                  "ajuz": "قَلِيلُهُ حَيْثُ يُلَاقِي نَجَسَا",
+                  "highlightTerms": [
+                    "مَا تَنَجَّسَا"
+                  ]
+                },
+                {
+                  "number": "16",
+                  "isAddition": false,
+                  "shadr": "أَوْ بِتَغَيُّرٍ وَلَوْ يَسِيرَا",
+                  "ajuz": "حَيْثُ يَكُونُ مَاؤُهُ كَثِيرَا"
+                },
+                {
+                  "number": "17",
+                  "isAddition": false,
+                  "shadr": "يَنْجُسُ مَاءٌ مُطْلَقًا فِي قَوْلِ",
+                  "ajuz": "بِغَائِطِ الْإِنْسَانِ أَوْ بِبَوْلِ"
+                },
+                {
+                  "number": "1",
+                  "isAddition": true,
+                  "shadr": "قُلْتُ: الْكَثِيرُ قَدْرُ قُلَّتَيْنِ",
+                  "ajuz": "وَدُونَهُ الْيَسِيرُ دُونَ مَيْنِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_02",
+              "orderIndex": 1,
+              "globalOrder": 2,
+              "numberLabel": "02",
+              "arabicTitle": "الْآنِيَةُ",
+              "indonesianSubtitle": "Hukum Bejana",
+              "driveAudioFileId": "1zwxdB7UBCrl7MOPxgulm45vdqoU0SCU1",
+              "drivePdfFileId": "120bG2DToUoQFvWz2oKtvI47shovo_X4u",
+              "audioTitle": "02 - الآنية.mp3",
+              "baits": [
+                {
+                  "number": "18",
+                  "isAddition": false,
+                  "shadr": "كُلُّ إِنَاءٍ طَاهِرٍ مُبَاحُ",
+                  "ajuz": "إِلَّا مِنَ النَّقْدَيْنِ لَكِنْ بَاحُوا",
+                  "highlightTerms": [
+                    "مُبَاحُ"
+                  ]
+                },
+                {
+                  "number": "19",
+                  "isAddition": false,
+                  "shadr": "بِحِلِّ ضَبَّةٍ يَسِيرَةٍ مِنَ الْـ",
+                  "ajuz": "ـفِضَّةِ حَيْثُ غَرَضٌ لَهَا حَصَلْ"
+                },
+                {
+                  "number": "2",
+                  "isAddition": true,
+                  "shadr": "وَالْأَصْلُ فِي آنِيَةِ الْكُفَّارِ",
+                  "ajuz": "طَهَارَةٌ حِلٌّ عَلَى الْمُخْتَارِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_03",
+              "orderIndex": 2,
+              "globalOrder": 3,
+              "numberLabel": "03",
+              "arabicTitle": "النَّجَاسَةُ",
+              "indonesianSubtitle": "Najis",
+              "driveAudioFileId": "1AlDzjkyBLdT2tFL7TWGto8ONUyLC3i2X",
+              "drivePdfFileId": "1He8g-CfKybtEzMcjbWG8SJVOmQmV8QQ-",
+              "audioTitle": "03 - النجاسة.mp3",
+              "baits": [
+                {
+                  "number": "20",
+                  "isAddition": false,
+                  "shadr": "بَوْلٌ وَغَائِطٌ لِمَا لَا يُؤْكَلُ",
+                  "ajuz": "وَالدَّمُ وَالْمَيْتُ وَقَيْءٌ يَحْصُلُ"
+                },
+                {
+                  "number": "21",
+                  "isAddition": false,
+                  "shadr": "مِنْ مِعْدَةٍ وَالْمَذْيُ وَالْوَدْيُ وَمَا",
+                  "ajuz": "يَفُوقُ قِطًّا خِلْقَةً مُحَرَّمَا",
+                  "highlightTerms": [
+                    "مُحَرَّمَا"
+                  ]
+                },
+                {
+                  "number": "22",
+                  "isAddition": false,
+                  "shadr": "وَمَائِعٌ مِنْ مُسْكِرٍ لَا شَعَرُ",
+                  "ajuz": "مَيْتٍ وَلَا حُوتٌ جَرَادٌ بَشَرُ"
+                },
+                {
+                  "number": "23",
+                  "isAddition": false,
+                  "shadr": "وَكُلُّ أَنْجَاسٍ فَلَا تُطَهَّرُ",
+                  "ajuz": "إِلَّا تَخَلُّلٌ لِمَا يُخَمَّرُ"
+                },
+                {
+                  "number": "24",
+                  "isAddition": false,
+                  "shadr": "مَدْبُوغُ جِلْدِ الْمَيْتِ رِجْسٌ فَيَضُرّْ",
+                  "ajuz": "وَاعْمِلْهُ فِي الْيَابِسِ إِنْ حَيًّا طَهُرْ"
+                },
+                {
+                  "number": "3",
+                  "isAddition": true,
+                  "shadr": "فِي يَابِسٍ يُعْفَى يَسِيرٌ مِنْ دَمِ",
+                  "ajuz": "مِنْ طَاهِرِ الْحَيَوَانِ لَا فِي مَطْعَمِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_04",
+              "orderIndex": 3,
+              "globalOrder": 4,
+              "numberLabel": "04",
+              "arabicTitle": "التَّطْهِيرُ",
+              "indonesianSubtitle": "Menyucikan Najis",
+              "driveAudioFileId": "1a7-dArYPUZIhTeqoTfxR8MxLL4_Hk-1y",
+              "drivePdfFileId": "1TnI38pXcV3-Dec9QyTOM4geHDOEHqgHO",
+              "audioTitle": "04 - التطهير.mp3",
+              "baits": [
+                {
+                  "number": "25",
+                  "isAddition": false,
+                  "shadr": "مَا غَارَ فِي أَرْضٍ فَغَسْلَةٌ وَفِي",
+                  "ajuz": "كَلْبٍ وَخِنْزِيرٍ لَسَبْعٍ تَقْتَفِي",
+                  "highlightTerms": [
+                    "فَغَسْلَةٌ",
+                    "لَسَبْعٍ"
+                  ]
+                },
+                {
+                  "number": "26",
+                  "isAddition": false,
+                  "shadr": "بِشَرْطِ تَتْرِيبٍ بِإِحْدَاهَا وَفِي",
+                  "ajuz": "بَوْلِ الْغُلَامِ الرَّشُّ بِالْمَاءِ اكْتَفِي",
+                  "highlightTerms": [
+                    "بِشَرْطِ",
+                    "الرَّشُّ"
+                  ]
+                },
+                {
+                  "number": "27",
+                  "isAddition": false,
+                  "shadr": "فِي غَيْرِ هَذِهِ فَسَبْعٌ قُرِّرَتْ",
+                  "ajuz": "مِنْ غَيْرِ تَتْرِيبٍ كَذَا قَدْ حُرِّرَتْ",
+                  "highlightTerms": [
+                    "فَسَبْعٌ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_05",
+              "orderIndex": 4,
+              "globalOrder": 5,
+              "numberLabel": "05",
+              "arabicTitle": "آدَابُ قَضَاءِ الْحَاجَةِ",
+              "indonesianSubtitle": "Adab Buang Hajat",
+              "driveAudioFileId": "1cBKQY7fpLOV5gM-ELcDbT-Iv15nCaDws",
+              "drivePdfFileId": "1H2XHLnPgD4WyjcXG4re1ND__eulCxyTA",
+              "audioTitle": "05 - آداب قضاء الحاجة.mp3",
+              "baits": [
+                {
+                  "number": "28",
+                  "isAddition": false,
+                  "shadr": "تَسْمِيَةٌ تَعَوُّذٌ بِمَا عُهِدْ",
+                  "ajuz": "تَقْدِيمُكَ الْيُسْرَى دُخُولًا وَابْتَعِدْ"
+                },
+                {
+                  "number": "29",
+                  "isAddition": false,
+                  "shadr": "كَذَا انْتَعِلْ وَقَدِّمِ الْيُمْنَى لَدَى الْـ",
+                  "ajuz": "ـخُرُوجِ وَاسْتَغْفِرْ بِحَمْدِ اللَّهِ جَلّْ"
+                },
+                {
+                  "number": "30",
+                  "isAddition": false,
+                  "shadr": "وَيُكْرَهُ اسْتِصْحَابُ شَيْءٍ مُحْتَرَمْ",
+                  "ajuz": "كَالذِّكْرِ غَيْرَ مُصْحَفٍ فَذَا حَرُمْ",
+                  "highlightTerms": [
+                    "وَيُكْرَهُ",
+                    "حَرُمْ"
+                  ]
+                },
+                {
+                  "number": "31",
+                  "isAddition": false,
+                  "shadr": "كَذَا كَلَامٌ وَاشْتِغَالُ الْيُمْنَى",
+                  "ajuz": "مَسًّا وَتَطْهِيرًا كَذَا أَنْ يُعْنَى"
+                },
+                {
+                  "number": "32",
+                  "isAddition": false,
+                  "shadr": "بِالْبَوْلِ فِي شَقٍّ وَنَحْوِهِ وَفِي",
+                  "ajuz": "نَحْوِ إِنَاءٍ دُونَ حَاجَةٍ تَفِي"
+                },
+                {
+                  "number": "33",
+                  "isAddition": false,
+                  "shadr": "وَيَحْرُمُ اسْتِدْبَارُ اسْتِقْبَالُ",
+                  "ajuz": "لِقِبْلَةٍ إِلَّا إِذَا يُحَالُ",
+                  "highlightTerms": [
+                    "وَيَحْرُمُ"
+                  ]
+                },
+                {
+                  "number": "34",
+                  "isAddition": false,
+                  "shadr": "بِحَائِلٍ وَتَحْتَ مُثْمِرٍ طُرُقْ",
+                  "ajuz": "أَوْ مُتَحَدَّثٍ وَظِلٍّ يُرْتَفَقْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_06",
+              "orderIndex": 5,
+              "globalOrder": 6,
+              "numberLabel": "06",
+              "arabicTitle": "الِاسْتِجْمَارُ",
+              "indonesianSubtitle": "Istijmar",
+              "driveAudioFileId": "1ULI9oyWmEbPN4rrgBEbhVKvyVdm4baSU",
+              "drivePdfFileId": "1yegIZiQABU1806ctTMjgZd_wcEB2YuNs",
+              "audioTitle": "06 - الاستجمار.mp3",
+              "baits": [
+                {
+                  "number": "35",
+                  "isAddition": false,
+                  "shadr": "وَكَوْنُ مَا اسْتَجْمَرْتَ مِنْهُ طَاهِرَا",
+                  "ajuz": "مُنَقِّيًا شَرْطًا يُرَى بِلَا مِرَا",
+                  "highlightTerms": [
+                    "شَرْطًا"
+                  ]
+                },
+                {
+                  "number": "4",
+                  "isAddition": true,
+                  "shadr": "وَلَمْ يُجَاوِزْ خَارِجٌ مَحَلَّهُ",
+                  "ajuz": "وَمَا يُجَاوِزْ أَوْجِبَنَّ غَسْلَهُ"
+                },
+                {
+                  "number": "36",
+                  "isAddition": false,
+                  "shadr": "لَا يُجْزِئُ الرَّوْثُ وَلَا الْعِظَامُ",
+                  "ajuz": "وَلَا مُعَظَّمٌ وَلَا طَعَامُ",
+                  "highlightTerms": [
+                    "لَا يُجْزِئُ"
+                  ]
+                },
+                {
+                  "number": "37",
+                  "isAddition": false,
+                  "shadr": "وَاشْتَرِطِ الثَّلَاثَ مِنْ مَرَّاتِ",
+                  "ajuz": "وَسُنَّ أَنْ يُوتَرَ بِالْمَسْحَاتِ",
+                  "highlightTerms": [
+                    "وَاشْتَرِطِ",
+                    "وَسُنَّ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_07",
+              "orderIndex": 6,
+              "globalOrder": 7,
+              "numberLabel": "07",
+              "arabicTitle": "الْوُضُوءُ",
+              "indonesianSubtitle": "Wudhu",
+              "driveAudioFileId": "1V-aGD95YrptaPnG3VcGm52Muitac_AnB",
+              "drivePdfFileId": "14O7pBQVI-gSS37D_ejB5LMfeHVXX9cxq",
+              "audioTitle": "07 - الوضوء.mp3",
+              "baits": [
+                {
+                  "number": "38",
+                  "isAddition": false,
+                  "shadr": "وَحَدُّهُ اسْتِعْمَالُ مَاءٍ قَدْ طَهُرْ",
+                  "ajuz": "بِنِيَّةٍ فِي كُلِّ عُضْوٍ قَدْ شُهِرْ",
+                  "highlightTerms": [
+                    "وَحَدُّهُ"
+                  ]
+                },
+                {
+                  "number": "39",
+                  "isAddition": false,
+                  "shadr": "فِي آيَةِ الْوُضُوءِ عَلَى مَا بَيَّنُوا",
+                  "ajuz": "لَهُ شُرُوطٌ وَفُرُوضٌ سُنَنُ"
+                },
+                {
+                  "number": "40",
+                  "isAddition": false,
+                  "shadr": "شُرُوطُهُ الْإِسْلَامُ ثُمَّ الْعَقْلُ",
+                  "ajuz": "طَهَارَةُ الْمَاءِ كَذَاكَ الْحِلُّ",
+                  "highlightTerms": [
+                    "شُرُوطُهُ"
+                  ]
+                },
+                {
+                  "number": "41",
+                  "isAddition": false,
+                  "shadr": "وَعَدَمُ الْمَانِعِ فِي الْأَعْضَاءِ",
+                  "ajuz": "كَذَا فَرَاغُهُ مِنِ اسْتِنْجَاءِ"
+                },
+                {
+                  "number": "42",
+                  "isAddition": false,
+                  "shadr": "وَنِيَّةٌ ثُمَّ لِدَائِمِ الْحَدَثْ",
+                  "ajuz": "دُخُولُ وَقْتِ فَرْضِهِ شَرْطٌ حَدَثْ"
+                },
+                {
+                  "number": "43",
+                  "isAddition": false,
+                  "shadr": "فُرُوضُهُ الْأَغْسَالُ وَالْمَسْحُ مَعَ الْـ",
+                  "ajuz": "ـوَلَاءِ وَالتَّرْتِيبِ تُحْسِنِ الْعَمَلْ",
+                  "highlightTerms": [
+                    "فُرُوضُهُ"
+                  ]
+                },
+                {
+                  "number": "44",
+                  "isAddition": false,
+                  "shadr": "وَاجِبُهُ تَسْمِيَةٌ فِي أَوَّلِ",
+                  "ajuz": "أَيْ: غَسْلِ كَفَّيْهِ عَلَى الْقَوْلِ الْجَلِيْ",
+                  "highlightTerms": [
+                    "وَاجِبُهُ"
+                  ]
+                },
+                {
+                  "number": "45",
+                  "isAddition": false,
+                  "shadr": "وَالْفَمُ وَالْأَنْفُ لَدَيْهِمْ دَخَلَا",
+                  "ajuz": "فِي الْوَجْهِ، ثُمَّ الْأُذْنَ فِي الرَّأْسِ اجْعَلَا"
+                },
+                {
+                  "number": "46",
+                  "isAddition": false,
+                  "shadr": "فَهْيَ مِنَ الْفُرُوضِ لَكِنْ قَدْ نُدِبْ",
+                  "ajuz": "تَقْدِيمُ هَذَيْنِ عَلَى الْوَجْهِ تُصِبْ",
+                  "highlightTerms": [
+                    "الْفُرُوضِ",
+                    "نُدِبْ"
+                  ]
+                },
+                {
+                  "number": "47",
+                  "isAddition": false,
+                  "shadr": "كَذَا السِّوَاكُ غَسْلُكَ الْكَفَّيْنِ",
+                  "ajuz": "وَالْبَدْءُ بِالْيُمْنَى كَذَاكَ تَعْنِي"
+                },
+                {
+                  "number": "48",
+                  "isAddition": false,
+                  "shadr": "إِطَالَةُ الْغُرَّةِ وَالتَّحْجِيلِ",
+                  "ajuz": "وَصُحْبَةُ النِّيَّةِ لِلتَّكْمِيلِ"
+                },
+                {
+                  "number": "49",
+                  "isAddition": false,
+                  "shadr": "وَالدَّلْكُ وَالتَّثْلِيثُ وَالتَّخْلِيلُ لِلْـ",
+                  "ajuz": "ـمَغْسُولِ ثُمَّ الذِّكْرَ بَعْدَهُ فَنِلْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_08",
+              "orderIndex": 7,
+              "globalOrder": 8,
+              "numberLabel": "08",
+              "arabicTitle": "مَسْحُ الْخُفَّيْنِ وَالْعِمَامَةِ وَالْجَبِيرَةِ",
+              "indonesianSubtitle": "Mengusap Khuf, Surban, dan Perban",
+              "driveAudioFileId": "1MPGUQj4aLg99K7N2Gu-gfIzaqt-7CmIv",
+              "drivePdfFileId": "1XBQjoeyeol3rVrkyfoH3-MdoaEcMjim3",
+              "audioTitle": "08 - مسح الخفين والعمامة والجبيرة.mp3",
+              "baits": [
+                {
+                  "number": "50",
+                  "isAddition": false,
+                  "shadr": "الْمَسْحُ لِلْخُفَّيْنِ فِي الْوُضُوءِ لَا",
+                  "ajuz": "فِي الْغُسْلِ حِلٌّ بِشُرُوطٍ فَاعْقِلَا",
+                  "highlightTerms": [
+                    "بِشُرُوطٍ"
+                  ]
+                },
+                {
+                  "number": "51",
+                  "isAddition": false,
+                  "shadr": "إِبَاحَةٌ طَهَارَةٌ سَتْرُ مَحَلّْ",
+                  "ajuz": "فَرْضٍ ثُبُوتٌ فِيهِ ثُمَّ مَا انْتَقَلْ"
+                },
+                {
+                  "number": "52",
+                  "isAddition": false,
+                  "shadr": "وَلُبْسُهُ بَعْدَ وُضُوءٍ كَامِلِ",
+                  "ajuz": "وَلَوْ بِمَسْحٍ فِيهِ نَحْوَ حَائِلِ"
+                },
+                {
+                  "number": "53",
+                  "isAddition": false,
+                  "shadr": "يَوْمًا وَلَيْلَةً أَبِحْ لِلْحَاضِرِ",
+                  "ajuz": "ثَلَاثَةَ الْأَيَّامِ لِلْمُسَافِرِ",
+                  "highlightTerms": [
+                    "أَبِحْ"
+                  ]
+                },
+                {
+                  "number": "54",
+                  "isAddition": false,
+                  "shadr": "مِنْ حِينِ مَا أَحْدَثَ بَعْدَ اللُّبْسِ",
+                  "ajuz": "وَقِيلَ: مِنْ مَسْحٍ فَصُنْ عَنْ لَبْسِ"
+                },
+                {
+                  "number": "55",
+                  "isAddition": false,
+                  "shadr": "عِمَامَةٌ كَالْخُفِّ حَيْثُ حُنِّكَتْ",
+                  "ajuz": "أَوْ بِذُؤَابَةٍ عَلَى مَا بُيِّنَتْ"
+                },
+                {
+                  "number": "56",
+                  "isAddition": false,
+                  "shadr": "وَامْسَحْ جَبِيرَةً خَلَتْ عَنْ عَبَثِ",
+                  "ajuz": "مِنْ دُونِ تَوْقِيتٍ لِكُلِّ حَدَثِ"
+                },
+                {
+                  "number": "5",
+                  "isAddition": true,
+                  "shadr": "وَالْمَسْحُ فِي الْخُفِّ لِجُلِّ الظَّاهِرِ",
+                  "ajuz": "عِمَامَةٌ لِأَكْثَرِ الدَّوَائِرِ"
+                },
+                {
+                  "number": "6",
+                  "isAddition": true,
+                  "shadr": "وَيَبْطُلُ الْمَسْحُ بِبُرْءِ الدَّاءِ",
+                  "ajuz": "وَكَشْفِ عُضْوٍ وَبِالِانْتِهَاءِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_09",
+              "orderIndex": 8,
+              "globalOrder": 9,
+              "numberLabel": "09",
+              "arabicTitle": "نَوَاقِضُ الْوُضُوءِ",
+              "indonesianSubtitle": "Pembatal Wudhu",
+              "driveAudioFileId": "1MqB8MrutDXM3kbf6SfbD0LskHqYhHXDm",
+              "drivePdfFileId": "1VScibtFrCZW_DYnTqPFlcz6u8n624lYb",
+              "audioTitle": "09 - نواقض الوضوء.mp3",
+              "baits": [
+                {
+                  "number": "57",
+                  "isAddition": false,
+                  "shadr": "يَنْتَقِضُ الْوُضُوءُ مِنْ ثَمَانِ",
+                  "ajuz": "كَثِيرُ خَارِجٍ مِنَ الْأَبْدَانِ",
+                  "highlightTerms": [
+                    "ثَمَانِ"
+                  ]
+                },
+                {
+                  "number": "58",
+                  "isAddition": false,
+                  "shadr": "مِنْ نَجِسٍ وَكُلُّ شَيْءٍ ظَهَرَا",
+                  "ajuz": "مِنَ السَّبِيلَيْنِ وَلَوْ مَا نَدَرَا"
+                },
+                {
+                  "number": "59",
+                  "isAddition": false,
+                  "shadr": "وَمَسُّ فَرْجٍ وَزَوَالُ الْعَقْلِ",
+                  "ajuz": "لَمْسٌ بِشَهْوَةٍ، تَوَلِّي الْغَسْلِ"
+                },
+                {
+                  "number": "60",
+                  "isAddition": false,
+                  "shadr": "لِمَيِّتٍ وَأَكْلُ لَحْمِ الْإِبِلِ",
+                  "ajuz": "وَكُلُّ مَا يُوجِبُ غُسْلًا فَاعْقِلِ"
+                },
+                {
+                  "number": "61",
+                  "isAddition": false,
+                  "shadr": "مَسٌّ لِمُصْحَفٍ صَلَاةٌ حُرِّمَا",
+                  "ajuz": "لِمُحْدِثٍ، كَذَا طَوَافٌ عُلِمَا",
+                  "highlightTerms": [
+                    "حُرِّمَا"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_10",
+              "orderIndex": 9,
+              "globalOrder": 10,
+              "numberLabel": "10",
+              "arabicTitle": "الْغُسْلُ",
+              "indonesianSubtitle": "Mandi Wajib",
+              "driveAudioFileId": "1NOqislAT37gX0mU5k3pxkI2ZmFh8htiR",
+              "drivePdfFileId": "1sKtkVt7xPOgHCcwZYnVfJhsjZbABX8Aq",
+              "audioTitle": "10 - الغسل.mp3",
+              "baits": [
+                {
+                  "number": "62",
+                  "isAddition": false,
+                  "shadr": "مُوجِبُ غُسْلٍ سِتَّةٌ: أَنْ يَنْزِلَ الْـ",
+                  "ajuz": "ـمَنِيُّ بِاللَّذَّةِ أَوْ إِنِ انْتَقَلْ",
+                  "highlightTerms": [
+                    "سِتَّةٌ"
+                  ]
+                },
+                {
+                  "number": "63",
+                  "isAddition": false,
+                  "shadr": "تَغَيُّبُ الْحَشَفَةِ وَالْإِسْلَامُ وَالْـ",
+                  "ajuz": "ـمَوْتُ وَحَيْضٌ وَنِفَاسٌ اكْتَمَلْ"
+                },
+                {
+                  "number": "64",
+                  "isAddition": false,
+                  "shadr": "وَوَاجِبَاتُ الْغُسْلِ أَنْ يُنْوَى وَأَنْ",
+                  "ajuz": "يَعُمَّ مَرَّةً بِغَسْلٍ لِلْبَدَنْ",
+                  "highlightTerms": [
+                    "وَوَاجِبَاتُ"
+                  ]
+                },
+                {
+                  "number": "65",
+                  "isAddition": false,
+                  "shadr": "تَسْمِيَةٌ تَنْظِيفُ أَنْفٍ وَفَمِ",
+                  "ajuz": "شُرُوطُهُ مِثْلُ الْوُضُوءِ فَافْهَمِ",
+                  "highlightTerms": [
+                    "شُرُوطُهُ"
+                  ]
+                },
+                {
+                  "number": "66",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ أَنْ يُزِيلَ قَبْلَهُ الْأَذَى",
+                  "ajuz": "ثُمَّ وُضُوءٌ دَلْكُ أَعْضَاءٍ كَذَا",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "67",
+                  "isAddition": false,
+                  "shadr": "بَدْءٌ بِرَأْسٍ وَتَيَامُنٌ وَتَثْـ",
+                  "ajuz": "ـلِيثٌ تَعَهُّدُ الْغُضُونِ كَالشَّعَثْ"
+                },
+                {
+                  "number": "68",
+                  "isAddition": false,
+                  "shadr": "وَكُلُّ مَنْ يَلْزَمُهُ الْغُسْلُ حَرُمْ",
+                  "ajuz": "تِلَاوَةٌ وَمَسْجِدٌ فَلَا تَرُمْ",
+                  "highlightTerms": [
+                    "حَرُمْ"
+                  ]
+                },
+                {
+                  "number": "69",
+                  "isAddition": false,
+                  "shadr": "إِلَّا عُبُورًا أَوْ مَعَ الْوُضُو وَمَا",
+                  "ajuz": "يَجْتَنِبُ الْمُحْدِثُ مِمَّا حَرُمَا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_11",
+              "orderIndex": 10,
+              "globalOrder": 11,
+              "numberLabel": "11",
+              "arabicTitle": "التَّيَمُّمُ",
+              "indonesianSubtitle": "Tayammum",
+              "driveAudioFileId": "1mYjhgyYETfTVMFUFB275G2D2y-K19_Dx",
+              "drivePdfFileId": "1GwrDmCoOM2P0Rxvm3Jk2VRnHO3IW1En-",
+              "audioTitle": "11 - التيمم.mp3",
+              "baits": [
+                {
+                  "number": "70",
+                  "isAddition": false,
+                  "shadr": "الْمَسْحُ لِلْوَجْهِ وَلِلْيَدَيْنِ",
+                  "ajuz": "بِتُرْبَةٍ يُشْرَعُ عَنْ شَرْطَيْنِ:",
+                  "highlightTerms": [
+                    "شَرْطَيْنِ"
+                  ]
+                },
+                {
+                  "number": "71",
+                  "isAddition": false,
+                  "shadr": "دُخُولُ وَقْتٍ لِلصَّلَاةِ وَعُدِمْ",
+                  "ajuz": "مَاءٌ لِفَقْدٍ أَوْ تَعَذُّرٍ عُلِمْ"
+                },
+                {
+                  "number": "72",
+                  "isAddition": false,
+                  "shadr": "فَهْوَ عَنِ الْأَحْدَاثِ مُطْلَقًا وَعَنْ",
+                  "ajuz": "نَجَاسَةٍ بَدِيلُ مَاءٍ فِي الْبَدَنْ"
+                },
+                {
+                  "number": "73",
+                  "isAddition": false,
+                  "shadr": "حِلٌّ وَطُهْرٌ وَغُبَارٌ نِيَّةُ",
+                  "ajuz": "مِنْ شَرْطِهِ، وَوَاجِبٌ: تَسْمِيَةُ",
+                  "highlightTerms": [
+                    "شَرْطِهِ",
+                    "وَوَاجِبٌ"
+                  ]
+                },
+                {
+                  "number": "74",
+                  "isAddition": false,
+                  "shadr": "فُرُوضُهُ: مَسْحُ جَمِيعِ الْوَجْهِ وَالْـ",
+                  "ajuz": "ـكَفَّيْنِ لِلْكُوعَيْنِ حَسْبُ فَاكْتَمَلْ",
+                  "highlightTerms": [
+                    "فُرُوضُهُ"
+                  ]
+                },
+                {
+                  "number": "75",
+                  "isAddition": false,
+                  "shadr": "كَذَا مُوَالَاةٌ وَتَرْتِيبٌ إِذَا",
+                  "ajuz": "كَانَ عَنِ الْأَصْغَرِ أَيْضًا نُفِّذَا"
+                },
+                {
+                  "number": "76",
+                  "isAddition": false,
+                  "shadr": "خُرُوجُ وَقْتٍ مُبْطِلُ التَّيَمُّمِ",
+                  "ajuz": "وَمُوجِبُ الْأَحْدَاثِ أَيْضًا فَاعْمِمِ",
+                  "highlightTerms": [
+                    "مُبْطِلُ"
+                  ]
+                },
+                {
+                  "number": "77",
+                  "isAddition": false,
+                  "shadr": "حُصُولُ مَاءٍ أَوْ زَوَالُ الْعُذْرِ",
+                  "ajuz": "لَا بَعْدَ مَا صَلَّى فَخُذْ بِالْيُسْرِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_01_12",
+              "orderIndex": 11,
+              "globalOrder": 12,
+              "numberLabel": "12",
+              "arabicTitle": "الْحَيْضُ وَالنِّفَاسُ وَالِاسْتِحَاضَةُ",
+              "indonesianSubtitle": "Haid, Nifas, dan Istihadhah",
+              "driveAudioFileId": "1DzAc0_rmtmltVCc1xJiCx4hR2CHASB2n",
+              "drivePdfFileId": "1wC9anXozfvAz86_nJpqsK5QhZ1Cjah-n",
+              "audioTitle": "12 - الحيض والنفاس والاستحاضة.mp3",
+              "baits": [
+                {
+                  "number": "78",
+                  "isAddition": false,
+                  "shadr": "دَمُ طَبِيعَةٍ وَتُرْخِيهِ الرَّحِمْ",
+                  "ajuz": "فِي بَعْضِ أَيَّامٍ بِحَيْضٍ قَدْ رُسِمْ",
+                  "highlightTerms": [
+                    "بِحَيْضٍ"
+                  ]
+                },
+                {
+                  "number": "79",
+                  "isAddition": false,
+                  "shadr": "أَقَلُّ عُمْرِ الْحَيْضِ تِسْعٌ وَأَقَلّْ",
+                  "ajuz": "مُدَّتِهِ يَوْمًا وَلَيْلَةً حَصَلْ"
+                },
+                {
+                  "number": "80",
+                  "isAddition": false,
+                  "shadr": "غَالِبُهُ سِتٌّ وَسَبْعٌ لَوْ وَفَرْ",
+                  "ajuz": "مُدَّتُهُ لَمْ تَعْدُ خَمْسَةَ عَشَرْ"
+                },
+                {
+                  "number": "81",
+                  "isAddition": false,
+                  "shadr": "أَقَلُّ طُهْرٍ بَيْنَ حَيْضَيْنِ اسْتَقَرّْ",
+                  "ajuz": "فِي أَرْجَحِ الْقَوْلِ ثَلَاثَةَ عَشَرْ"
+                },
+                {
+                  "number": "82",
+                  "isAddition": false,
+                  "shadr": "وَيَمْنَعُ الصَّلَاةَ وَالصِّيَامَا",
+                  "ajuz": "وَلَا تَصِحَّانِ زَمَانَ دَامَا",
+                  "highlightTerms": [
+                    "وَيَمْنَعُ"
+                  ]
+                },
+                {
+                  "number": "83",
+                  "isAddition": false,
+                  "shadr": "وَالْوَطْءَ وَالطَّلَاقَ وَالَّذِي حُظِرْ",
+                  "ajuz": "لِجُنُبٍ ثُمَّ قَضَا الصَّوْمِ أُقِرّْ"
+                },
+                {
+                  "number": "84",
+                  "isAddition": false,
+                  "shadr": "وَيُوجِبُ الْبُلُوغَ وَالْغُسْلَ وَأَنْ",
+                  "ajuz": "يُعْتَدَّ بِالْأَقْرَاءِ فِيهَا الْخُلْفُ عَنّْ",
+                  "highlightTerms": [
+                    "وَيُوجِبُ"
+                  ]
+                },
+                {
+                  "number": "85",
+                  "isAddition": false,
+                  "shadr": "أَمَّا النِّفَاسُ فَدَمٌ يُرْخِي الرَّحِمْ",
+                  "ajuz": "لِلْوَضْعِ ذَا بِأَرْبَعِينَ يَخْتَتِمْ",
+                  "highlightTerms": [
+                    "النِّفَاسُ"
+                  ]
+                },
+                {
+                  "number": "86",
+                  "isAddition": false,
+                  "shadr": "ذِي غَالِبٌ أَيْضًا وَلَحْظَةٌ أَقَلّْ",
+                  "ajuz": "وَالْحَمْلُ مَانِعٌ لِحَيْضٍ مُذْ حَصَلْ",
+                  "highlightTerms": [
+                    "مَانِعٌ"
+                  ]
+                },
+                {
+                  "number": "87",
+                  "isAddition": false,
+                  "shadr": "وَحُكْمُهُ كَالْحَيْضِ مُطْلَقًا سِوَى",
+                  "ajuz": "عِدَّةِ قُرْءٍ وَبُلُوغِ الْمُسْتَوَى"
+                },
+                {
+                  "number": "88",
+                  "isAddition": false,
+                  "shadr": "سِوَاهُمَا اسْتِحَاضَةٌ لَا تَمْنَعُ",
+                  "ajuz": "شَيْئًا سِوَى مَا جَاءَ لَا تُسْتَمْتَعُ",
+                  "highlightTerms": [
+                    "اسْتِحَاضَةٌ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nj_ibadah_02",
+          "orderIndex": 1,
+          "numberLabel": "02",
+          "arabicTitle": "كِتَابُ الصَّلَاةِ",
+          "indonesianSubtitle": "Kitab Shalat",
+          "babs": [
+            {
+              "id": "nj_ibadah_02_01",
+              "orderIndex": 0,
+              "globalOrder": 13,
+              "numberLabel": "01",
+              "arabicTitle": "كِتَابُ الصَّلَاةِ",
+              "indonesianSubtitle": "Pengantar Kitab Shalat",
+              "driveAudioFileId": "12t57rUW4uYs5SpgWqjq3lAivLNznCkgE",
+              "drivePdfFileId": "1EPjKABI-2aOjltBZbiywZnjxKeCztvP1",
+              "audioTitle": "01 - مقدمة كتاب الصلاة.mp3",
+              "baits": [
+                {
+                  "number": "89",
+                  "isAddition": false,
+                  "shadr": "وَحَدُّهَا شَرْعًا عَلَى مَا قَالُوا",
+                  "ajuz": "بِأَنَّهَا الْأَقْوَالُ وَالْأَفْعَالُ",
+                  "highlightTerms": [
+                    "وَحَدُّهَا"
+                  ]
+                },
+                {
+                  "number": "90",
+                  "isAddition": false,
+                  "shadr": "مَفْتُوحَةً تَكْبِيرَةً وَتَخْتَتِمْ",
+                  "ajuz": "تَسْلِيمَةً، وَالْخَمْسُ مِنْهَا تَنْحَتِمْ",
+                  "highlightTerms": [
+                    "تَنْحَتِمْ"
+                  ]
+                },
+                {
+                  "number": "91",
+                  "isAddition": false,
+                  "shadr": "فِي كُلِّ مُسْلِمٍ مُكَلَّفٍ عَدَا",
+                  "ajuz": "حَيْضٍ نِفَاسٍ مِنْهُمَا لَا تُفْتَدَى"
+                },
+                {
+                  "number": "92",
+                  "isAddition": false,
+                  "shadr": "وَيَكْفُرُ الْجَاحِدُ لِلْوُجُوبِ أَوْ",
+                  "ajuz": "تَارِكُهَا تَهَاوُنًا فِيمَا رَأَوْا",
+                  "highlightTerms": [
+                    "وَيَكْفُرُ"
+                  ]
+                },
+                {
+                  "number": "7",
+                  "isAddition": true,
+                  "shadr": "إِنْ ضَاقَ ثَانِي الْوَقْتِ بَعْدَمَا دَعَا",
+                  "ajuz": "لِفِعْلِهَا الْإِمَامُ شَرْطَانِ مَعَا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_02",
+              "orderIndex": 1,
+              "globalOrder": 14,
+              "numberLabel": "02",
+              "arabicTitle": "الْأَذَانُ وَالْإِقَامَةُ",
+              "indonesianSubtitle": "Adzan dan Iqamah",
+              "driveAudioFileId": "1835N9Jyo2qZzDVZlPTDjjfLne7C4ULBO",
+              "drivePdfFileId": "1nTUm6It8xRKUSoRkLr2XEeOrs30K8Q2h",
+              "audioTitle": "02 - الأذان والإقامة.mp3",
+              "baits": [
+                {
+                  "number": "93",
+                  "isAddition": false,
+                  "shadr": "حُكْمُ الْأَذَانِ وَالْإِقَامَةِ اسْتَقَرْ",
+                  "ajuz": "فَرْضَ كِفَايَةٍ عَلَى مَنْ قَدْ حَضَرْ",
+                  "highlightTerms": [
+                    "فَرْضَ كِفَايَةٍ"
+                  ]
+                },
+                {
+                  "number": "94",
+                  "isAddition": false,
+                  "shadr": "مِنَ الرِّجَالِ فِي أَدَاءِ مَا كُتِبْ",
+                  "ajuz": "فِي سَفَرٍ وَلِلْقَضَا مِمَّا نُدِبْ"
+                },
+                {
+                  "number": "95",
+                  "isAddition": false,
+                  "shadr": "وَكِلْمَةُ الْأَذَانِ خَمْسَةَ عَشَرْ",
+                  "ajuz": "إِقَامَةُ إِحْدَى وَعَشْرَةٌ تُقَرْ"
+                },
+                {
+                  "number": "96",
+                  "isAddition": false,
+                  "shadr": "وَيَحْرُمُ الْأَجْرُ عَلَى الْأَذَانِ",
+                  "ajuz": "لَا رِزْقُ بَيْتِ الْمَالِ يَا إِخْوَانِي",
+                  "highlightTerms": [
+                    "وَيَحْرُمُ"
+                  ]
+                },
+                {
+                  "number": "97",
+                  "isAddition": false,
+                  "shadr": "يُشْتَرَطُ التَّرْتِيبُ وَالتَّوَالِي",
+                  "ajuz": "وَكَوْنُهُ عَدْلًا مِنَ الرِّجَالِ",
+                  "highlightTerms": [
+                    "يُشْتَرَطُ"
+                  ]
+                },
+                {
+                  "number": "98",
+                  "isAddition": false,
+                  "shadr": "وَالْوَقْتُ فِي غَيْرِ أَذَانِ الْفَجْرِ",
+                  "ajuz": "وَيُسْتَحَبُّ صَيِّتٌ ذُو سَتْرِ",
+                  "highlightTerms": [
+                    "وَيُسْتَحَبُّ"
+                  ]
+                },
+                {
+                  "number": "99",
+                  "isAddition": false,
+                  "shadr": "وَمُتْقِنُ الْوَقْتِ الْأَمِينُ وَكَذَا",
+                  "ajuz": "كَوْنُ الْأَذَانِ فِي عُلُوٍّ يُحْتَذَى"
+                },
+                {
+                  "number": "100",
+                  "isAddition": false,
+                  "shadr": "وَرَتِّلِ الْأَذَانَ غَطِّ الْأُذُنَا",
+                  "ajuz": "وَاحْذَرْ إِقَامَةً تُرَى ذِي سُنَنَا",
+                  "highlightTerms": [
+                    "سُنَنَا"
+                  ]
+                },
+                {
+                  "number": "101",
+                  "isAddition": false,
+                  "shadr": "كَذَا الْتِفَاتُ الْحَيْعَلَاتِ، وَلْيُتَمْ",
+                  "ajuz": "مُسْتَقْبِلًا، يَقُومُ فِي طُهْرٍ أَتَمْ"
+                },
+                {
+                  "number": "102",
+                  "isAddition": false,
+                  "shadr": "إِجَابَةُ الْأَذَانِ وَالْإِقَامَةِ",
+                  "ajuz": "وَالنَّهْضُ لِلصَّلَاةِ فِي «قَدْ قَامَتِ»"
+                },
+                {
+                  "number": "103",
+                  "isAddition": false,
+                  "shadr": "وَقَوْلُهُ بَعْدَ الْفَرَاغِ مَا وَرَدْ",
+                  "ajuz": "كَذَاكَ كُلُّ سَامِعٍ فَلَا يُرَدْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_03",
+              "orderIndex": 2,
+              "globalOrder": 15,
+              "numberLabel": "03",
+              "arabicTitle": "شُرُوطُ الصَّلَاةِ",
+              "indonesianSubtitle": "Syarat-Syarat Shalat",
+              "driveAudioFileId": "1XtkeaB6oxxVZvbwvfdfZ2RKCywrTFWYE",
+              "drivePdfFileId": "1yNrbz95foYpLWxbrT3SVQfHJCHJY3xYl",
+              "audioTitle": "03 - شروط الصلاة.mp3",
+              "baits": [
+                {
+                  "number": "104",
+                  "isAddition": false,
+                  "shadr": "الْعَقْلُ وَالتَّمْيِيزُ وَالْإِسْلَامُ",
+                  "ajuz": "شُرُوطُ كُلِّ عَمَلٍ يُرَامُ",
+                  "highlightTerms": [
+                    "شُرُوطُ"
+                  ]
+                },
+                {
+                  "number": "105",
+                  "isAddition": false,
+                  "shadr": "وَلِلصَّلَاةِ: الْوَقْتُ وَالطَّهَارَةْ",
+                  "ajuz": "عَنْ حَدَثٍ وَنَجَسٍ سِتَارَةْ",
+                  "highlightTerms": [
+                    "وَلِلصَّلَاةِ:"
+                  ]
+                },
+                {
+                  "number": "106",
+                  "isAddition": false,
+                  "shadr": "وَقِبْلَةٌ وَنِيَّةٌ بِكُلِّهَا",
+                  "ajuz": "جَاؤُوا عَلَى التَّفْصِيلِ فِي مَحَلِّهَا"
+                },
+                {
+                  "number": "8",
+                  "isAddition": true,
+                  "shadr": "فَوَقْتُ ظُهْرٍ مِنْ زَوَالٍ اسْتَمَرْ",
+                  "ajuz": "إِلَى مَصِيرِ الظِّلِّ مِثْلَهُ اسْتَقَرْ"
+                },
+                {
+                  "number": "9",
+                  "isAddition": true,
+                  "shadr": "أَيْ: غَيْرِ ظِلِّ الِاسْتِوَاءِ إِنْ وُجِدْ",
+                  "ajuz": "فَوَقْتُ عَصْرٍ لِلْغُرُوبِ قَدْ أُمِدْ"
+                },
+                {
+                  "number": "10",
+                  "isAddition": true,
+                  "shadr": "فَمَغْرِبٌ إِلَى مَغِيبِ الْأَحْمَرِ",
+                  "ajuz": "مِنْ شَفَقٍ ثُمَّ الْعِشَاءَ فَاقْدِرِ"
+                },
+                {
+                  "number": "11",
+                  "isAddition": true,
+                  "shadr": "إِلَى طُلُوعِ الْفَجْرِ أَعْنِي الصَّادِقَا",
+                  "ajuz": "فَوَقْتُ فَجْرٍ لِلْطُلُوعِ شَارِقَا"
+                },
+                {
+                  "number": "12",
+                  "isAddition": true,
+                  "shadr": "وَالْعَصْرُ لِلْمِثْلَيْنِ الِاخْتِيَارُ",
+                  "ajuz": "كَذَا الْعِشَا لِلثُّلْثِ الْمُخْتَارُ"
+                },
+                {
+                  "number": "13",
+                  "isAddition": true,
+                  "shadr": "وَالسَّتْرُ لِلرِّجَالِ أَوْ لِأَمَةِ",
+                  "ajuz": "مَا كَانَ بَيْنَ سُرَّةٍ وَرُكْبَةِ"
+                },
+                {
+                  "number": "14",
+                  "isAddition": true,
+                  "shadr": "وَمَا عَدَا الْوَجْهَ فَقَطْ لِلْحُرَّةِ",
+                  "ajuz": "بِغَيْرِ مَا يَصِفُ لَوْنَ الْبَشَرَةِ"
+                },
+                {
+                  "number": "15",
+                  "isAddition": true,
+                  "shadr": "وَفَرْضُ اسْتِقْبَالُهُ لِلْجِهَةِ",
+                  "ajuz": "فِي الْبُعْدِ، وَالْقَرِيبُ عَيْنُ الْكَعْبَةِ"
+                },
+                {
+                  "number": "16",
+                  "isAddition": true,
+                  "shadr": "إِلَّا بِنَفْلِ سَائِرٍ فِي سَفَرِ",
+                  "ajuz": "مِنْ بَعْدِ إِحْرَامٍ عَلَى الْمُقْتَدِرِ"
+                },
+                {
+                  "number": "17",
+                  "isAddition": true,
+                  "shadr": "وَنِيَّةُ التَّعْيِينِ، الِائْتِمَامِ",
+                  "ajuz": "شَرْطٌ، كَذَا إِمَامَةُ الْإِمَامِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_04",
+              "orderIndex": 3,
+              "globalOrder": 16,
+              "numberLabel": "04",
+              "arabicTitle": "مَوَاضِعُ لَا تَصِحُّ الصَّلَاةُ فِيهَا",
+              "indonesianSubtitle": "Tempat yang Tidak Sah untuk Shalat",
+              "driveAudioFileId": "1Z_WRpH9q17dMXS1SULVouUinLYMWM3TQ",
+              "drivePdfFileId": "1Zsl3Ymmex7p3i-Tx24rSk2QiVXZDDUuM",
+              "audioTitle": "04 - مواضع لا تصح الصلاة فيها.mp3",
+              "baits": [
+                {
+                  "number": "107",
+                  "isAddition": false,
+                  "shadr": "هَذِي الْمَوَاضِعُ الَّتِي لَا تَصْلُحُ",
+                  "ajuz": "صَلَاتُنَا فِيهَا وَلَا تُصَحَّحُ",
+                  "highlightTerms": [
+                    "لَا تَصْلُحُ",
+                    "وَلَا تُصَحَّحُ"
+                  ]
+                },
+                {
+                  "number": "108",
+                  "isAddition": false,
+                  "shadr": "مَزْبَلَةٌ حُشٌّ كَذَاكَ مَقْبَرَةْ",
+                  "ajuz": "أَعْطَانُ إِبِلٍ مُسْتَحَمٌّ مَجْزَرَةْ"
+                },
+                {
+                  "number": "109",
+                  "isAddition": false,
+                  "shadr": "قَارِعَةُ الطَّرِيقِ وَالْمَغْصُوبَةْ",
+                  "ajuz": "وَكَعْبَةٌ ذِي فِي سِوَى الْمَنْدُوبَةْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_05",
+              "orderIndex": 4,
+              "globalOrder": 17,
+              "numberLabel": "05",
+              "arabicTitle": "أَرْكَانُ الصَّلَاةِ",
+              "indonesianSubtitle": "Rukun-Rukun Shalat",
+              "driveAudioFileId": "1CVQotQlHoAaze-Swvt41KESsMv4AbSWB",
+              "drivePdfFileId": "1R43JFWBHzKqBSsB-lpEjrcsQDNC7liwn",
+              "audioTitle": "05 - أركان الصلاة.mp3",
+              "baits": [
+                {
+                  "number": "110",
+                  "isAddition": false,
+                  "shadr": "أَرْكَانُهَا أَرْبَعَةٌ وَعَشْرُ",
+                  "ajuz": "فَلَيْسَ فِي الْإِسْقَاطِ مِنْهَا جَبْرُ",
+                  "highlightTerms": [
+                    "أَرْكَانُهَا أَرْبَعَةٌ وَعَشْرُ"
+                  ]
+                },
+                {
+                  "number": "111",
+                  "isAddition": false,
+                  "shadr": "تَحْرِيمَةٌ فَاتِحَةٌ قِيَامُ",
+                  "ajuz": "ثُمَّ رُكُوعٌ وَاعْتِدَالٌ تَامُ"
+                },
+                {
+                  "number": "112",
+                  "isAddition": false,
+                  "shadr": "وَبَعْدَهُ السُّجُودُ مَرَّتَيْنِ",
+                  "ajuz": "وَالرَّفْعُ وَالْجُلُوسُ بَيْنَ ذَيْنِ"
+                },
+                {
+                  "number": "113",
+                  "isAddition": false,
+                  "shadr": "وَتَطْمَئِنُّ وَالتَّحِيَّاتُ الَّتِي",
+                  "ajuz": "فِي آخِرِ الصَّلَاةِ ذِي فِي الْجَلْسَةِ"
+                },
+                {
+                  "number": "114",
+                  "isAddition": false,
+                  "shadr": "ثُمَّ الصَّلَاةُ أَيْ عَلَى النَّبِيِّ مَعْ",
+                  "ajuz": "تَرْتِيبِهَا ثُمَّ السَّلَامُ يُتَّبَعْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_06",
+              "orderIndex": 5,
+              "globalOrder": 18,
+              "numberLabel": "06",
+              "arabicTitle": "وَاجِبَاتُ الصَّلَاةِ",
+              "indonesianSubtitle": "Wajib-Wajib Shalat",
+              "driveAudioFileId": "1B9XnMwp1qYbI0kZ3Y603axlHz1IGQ8uD",
+              "drivePdfFileId": "1NLsUMqN66YC5sBTlf26Db3CTXpp65obb",
+              "audioTitle": "06 - واجبات الصلاة.mp3",
+              "baits": [
+                {
+                  "number": "115",
+                  "isAddition": false,
+                  "shadr": "وَوَاجِبَاتُهَا ثَمَانِيًا أَتَتْ",
+                  "ajuz": "لَوْ فَاتَ مِنْهَا دُونَ عَمْدٍ جُبِرَتْ",
+                  "highlightTerms": [
+                    "وَوَاجِبَاتُهَا ثَمَانِيًا"
+                  ]
+                },
+                {
+                  "number": "116",
+                  "isAddition": false,
+                  "shadr": "أَيْ بِسُجُودِ السَّهْوِ، أَمَّا الْعَمْدُ",
+                  "ajuz": "لِتَرْكِهَا فَمُبْطِلٌ ذَا الْحَدُّ",
+                  "highlightTerms": [
+                    "فَمُبْطِلٌ"
+                  ]
+                },
+                {
+                  "number": "117",
+                  "isAddition": false,
+                  "shadr": "وَهُنَّ: تَكْبِيرَاتُ الِانْتِقَالِ",
+                  "ajuz": "وَالْحَمْدُ وَالتَّسْمِيعُ لِاعْتِدَالِ",
+                  "highlightTerms": [
+                    "وَهُنَّ:"
+                  ]
+                },
+                {
+                  "number": "118",
+                  "isAddition": false,
+                  "shadr": "تَحْمِيدَةٌ تَسْبِيحَةُ الرُّكُوعِ وَالسُّـ",
+                  "ajuz": "ـجُودِ «رَبِّ اغْفِرْ» يُقَالُ إِنْ جَلَسْ"
+                },
+                {
+                  "number": "119",
+                  "isAddition": false,
+                  "shadr": "تَشَهُّدٌ أَوَّلُ وَالْجُلُوسُ",
+                  "ajuz": "لَهُ، وَكُلُّ هَذِهِ مَأْنُوسُ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_07",
+              "orderIndex": 6,
+              "globalOrder": 19,
+              "numberLabel": "07",
+              "arabicTitle": "سُنَنُ الصَّلَاةِ",
+              "indonesianSubtitle": "Sunah-Sunah Shalat",
+              "driveAudioFileId": "1aJWd81kKH3uDIMj9XXvihOiTw7WTFfCA",
+              "drivePdfFileId": "1VI1-X5WmVQqqkS6kaLgEtsFBqibAJHq-",
+              "audioTitle": "07 - سنن الصلاة.mp3",
+              "baits": [
+                {
+                  "number": "120",
+                  "isAddition": false,
+                  "shadr": "رَفْعُ الْيَدَيْنِ سُنَّ فِي الْمَوَاضِعِ",
+                  "ajuz": "مَضْمُومَةً مَمْدُودَةَ الْأَصَابِعِ",
+                  "highlightTerms": [
+                    "سُنَّ"
+                  ]
+                },
+                {
+                  "number": "121",
+                  "isAddition": false,
+                  "shadr": "وَالْقَبْضُ بِالْيُمْنَى لِكُوعِ الْيُسْرَى",
+                  "ajuz": "وَالْوَضْعُ تَحْتَ سُرَّةٍ ذَا أَحْرَى"
+                },
+                {
+                  "number": "122",
+                  "isAddition": false,
+                  "shadr": "وَانْظُرْ إِلَى الْمَسْجِدِ وَاسْتَفْتِحْ فَقُلْ",
+                  "ajuz": "تَعَوُّذًا بَسْمَلَةً سِرًّا فَضُلْ"
+                },
+                {
+                  "number": "123",
+                  "isAddition": false,
+                  "shadr": "وَالْجَهْرُ بِالْمَقْرُوءِ فِي الْجَهْرِيَّةْ",
+                  "ajuz": "كَذَاكَ تَأْمِينٌ بُعَيْدَ سَكْتَةْ"
+                },
+                {
+                  "number": "124",
+                  "isAddition": false,
+                  "shadr": "وَسُورَةً فِي الْأُولَيَيْنِ تَقْتَفِي",
+                  "ajuz": "أَوْ آيَةً طَوِيلَةً بِهَا اكْتَفِ"
+                },
+                {
+                  "number": "125",
+                  "isAddition": false,
+                  "shadr": "وَوَضْعُ كَفَّيْهِ بِرُكْبَتَيْهِ مَعْ",
+                  "ajuz": "تَسْوِيَةٍ لِظَهْرِهِ إِذَا رَكَعْ"
+                },
+                {
+                  "number": "126",
+                  "isAddition": false,
+                  "shadr": "وَفِي السُّجُودِ يُجَافِي الْعَضُدُ",
+                  "ajuz": "وَالْبَطْنُ عَنْ فَخْذَيْهِ أَيْضًا يَبْعُدُ"
+                },
+                {
+                  "number": "127",
+                  "isAddition": false,
+                  "shadr": "تَفْرِيقُ رِجْلَيْهِ كَذَا تَوْجِيهُ",
+                  "ajuz": "لِقِبْلَةٍ أَصَابِعًا وَجِيهُ"
+                },
+                {
+                  "number": "128",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ الِافْتِرَاشُ فِي الْجِلْسَاتِ",
+                  "ajuz": "إِلَّا الَّتِي فِي آخِرِ الصَّلَاةِ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "129",
+                  "isAddition": false,
+                  "shadr": "فِيهَا تَوَرُّكٌ، وَقَبْضُ خِنْصِرِ",
+                  "ajuz": "وَبِنْصِرٍ، سَبَّابَةً فَأَشِرِ"
+                },
+                {
+                  "number": "130",
+                  "isAddition": false,
+                  "shadr": "مُحَلِّقَ الْوُسْطَى مَعَ الْإِبْهَامِ",
+                  "ajuz": "فِي الْجِلْسَتَيْنِ، ذَا إِلَى السَّلَامِ"
+                },
+                {
+                  "number": "131",
+                  "isAddition": false,
+                  "shadr": "وَيَبْسُطُ الْيُسْرَى قَرِيبَ الرُّكْبَةِ",
+                  "ajuz": "مُوَجِّهًا أُصْبُوعَهَا لِلْقِبْلَةِ"
+                },
+                {
+                  "number": "132",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ أَنْ يَدْعُوَ مِمَّا وَرَدَا",
+                  "ajuz": "قَبْلَ السَّلَامِ لَا بِكُلِّ مَا بَدَا",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "133",
+                  "isAddition": false,
+                  "shadr": "وَنِيَّةُ الْخُرُوجِ بِالسَّلَامِ",
+                  "ajuz": "كَذَا الْتِفَاتٌ فِيهِ بِالْخِتَامِ"
+                },
+                {
+                  "number": "134",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ فِيهَا رَدُّ مَنْ يَمُرُّ",
+                  "ajuz": "وَسُتْرَةٌ، وَبَعْدَهَا فَالذِّكْرُ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_08",
+              "orderIndex": 7,
+              "globalOrder": 20,
+              "numberLabel": "08",
+              "arabicTitle": "مَكْرُوهَاتُ الصَّلَاةِ",
+              "indonesianSubtitle": "Hal-Hal Makruh dalam Shalat",
+              "driveAudioFileId": "1rWU3MRyAzHQbulfkj8KjgFIJTE1UC0Pt",
+              "drivePdfFileId": "19-RTNIFA3SnExn5Sta4SduqyyuK2xLki",
+              "audioTitle": "08 - مكروهات الصلاة.mp3",
+              "baits": [
+                {
+                  "number": "135",
+                  "isAddition": false,
+                  "shadr": "مِنْهَا: الْتِفَاتٌ غَمْضُ عَيْنٍ نَظَرُ",
+                  "ajuz": "نَحْوَ السَّمَا وَعَبَثٌ تَخَصُّرُ",
+                  "highlightTerms": [
+                    "مِنْهَا:"
+                  ]
+                },
+                {
+                  "number": "136",
+                  "isAddition": false,
+                  "shadr": "وَالسَّدْلُ وَالصَّمَّا وَسَتْرُ وَجْهِهِ",
+                  "ajuz": "كَذَا لِثَامٌ كَفُّ نَحْوِ ثَوْبِهِ"
+                },
+                {
+                  "number": "137",
+                  "isAddition": false,
+                  "shadr": "تَرَوُّحٌ فَرْقَعَةٌ لِلْأَصْبُعِ",
+                  "ajuz": "تَشْبِيكُهَا كَذَا افْتِرَاشُ السَّبُعِ"
+                },
+                {
+                  "number": "138",
+                  "isAddition": false,
+                  "shadr": "تَمَغُّطٌ وَوَضْعُ شَيْءٍ فِي الْفَمِ",
+                  "ajuz": "وَفَتْحُهُ وَكُلُّ مُلْهٍ فَاعْلَمِ"
+                },
+                {
+                  "number": "139",
+                  "isAddition": false,
+                  "shadr": "وَالرَّمْزُ بِالْعَيْنِ وَكُلُّ مَا شَغَلْ",
+                  "ajuz": "مِنْ عَمَلِ الْيَسِيرِ عُرْفًا يُعْتَزَلْ"
+                },
+                {
+                  "number": "140",
+                  "isAddition": false,
+                  "shadr": "تَخْصِيصُ شَيْءٍ لِلسُّجُودِ يُكْرَهُ",
+                  "ajuz": "تَكْرَارُهُ فَاتِحَةً فَلْيَنْتَهُوا",
+                  "highlightTerms": [
+                    "يُكْرَهُ"
+                  ]
+                },
+                {
+                  "number": "141",
+                  "isAddition": false,
+                  "shadr": "إِنْ تَاقَ لِلطَّعَامِ أَوْ إِنْ يَحْتَقِنْ",
+                  "ajuz": "وَقِسْ عَلَيْهِ كُلَّ مَا لَا يَطْمَئِنْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_09",
+              "orderIndex": 8,
+              "globalOrder": 21,
+              "numberLabel": "09",
+              "arabicTitle": "مُبْطِلَاتُ الصَّلَاةِ",
+              "indonesianSubtitle": "Pembatal-Pembatal Shalat",
+              "driveAudioFileId": "1RBc-LT3JRIgnZlPusfmy7dqEz9MRRR0s",
+              "drivePdfFileId": "1USIOu-uw0oWrnAUJct491IouK9RFwc_s",
+              "audioTitle": "09 - مبطلات الصلاة.mp3",
+              "baits": [
+                {
+                  "number": "142",
+                  "isAddition": false,
+                  "shadr": "وَتَرْكُ رُكْنٍ أَوْ زِيَادَةٌ إِذَا",
+                  "ajuz": "كَانَ بِعَمْدٍ مُبْطِلٌ فَانْتَبِذَا",
+                  "highlightTerms": [
+                    "مُبْطِلٌ"
+                  ]
+                },
+                {
+                  "number": "143",
+                  "isAddition": false,
+                  "shadr": "تَرْكُ بِعَمْدٍ وَاجِبًا أَوْ شَرْطَا",
+                  "ajuz": "وَقَطْعُ نِيَّةٍ سَلَامٌ وَسْطَا"
+                },
+                {
+                  "number": "144",
+                  "isAddition": false,
+                  "shadr": "تَكَلُّمٌ قَهْقَهَةٌ وَفِعْلُ",
+                  "ajuz": "مُسْتَكْثَرٌ عُرْفًا كَذَاكَ أَكْلُ"
+                },
+                {
+                  "number": "145",
+                  "isAddition": false,
+                  "shadr": "وَأَسْوَدٌ مِنَ الْكِلَابِ يَقْطَعُ",
+                  "ajuz": "لَا غَيْرُ لَوْ بَيْنَ يَدَيْهِ يَقْطَعُ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_10",
+              "orderIndex": 9,
+              "globalOrder": 22,
+              "numberLabel": "10",
+              "arabicTitle": "سُجُودُ السَّهْوِ",
+              "indonesianSubtitle": "Sujud Sahwi",
+              "driveAudioFileId": "1jGmB1amlfd5ddCzRPXnmUi5czBCq-NnX",
+              "drivePdfFileId": "1gnu81C0tzrILXVhcu5P8sKc6TzShN8L_",
+              "audioTitle": "10 - سجود السهو.mp3",
+              "baits": [
+                {
+                  "number": "146",
+                  "isAddition": false,
+                  "shadr": "زِيَادَةً نَقْصًا وَشَكًّا تَعْتَبِرْ",
+                  "ajuz": "مِنْ مُقْتَضِي السُّجُودِ حَتَّى تَنْجَبِرْ",
+                  "highlightTerms": [
+                    "زِيَادَةً نَقْصًا وَشَكًّا"
+                  ]
+                },
+                {
+                  "number": "147",
+                  "isAddition": false,
+                  "shadr": "مَنْ زَادَ فِعْلًا كَرُكُوعٍ سَاهِيَا",
+                  "ajuz": "أَوْ كَانَ نَاقِصًا لِشَيْءٍ نَاسِيَا"
+                },
+                {
+                  "number": "148",
+                  "isAddition": false,
+                  "shadr": "أَوْ شَكَّ فِي تَرْكٍ لِرُكْنٍ أَوْ عَدَدْ",
+                  "ajuz": "رَكْعَاتِهَا فَبِأَقَلِّهَا اعْتَمَدْ"
+                },
+                {
+                  "number": "149",
+                  "isAddition": false,
+                  "shadr": "أَوْ نَاسِيًا سَلَّمَ قَبْلَ أَنْ يُتِمْ",
+                  "ajuz": "صَلَاتَهُ وَعَنْ قَرِيبٍ قَدْ عَلِمْ"
+                },
+                {
+                  "number": "150",
+                  "isAddition": false,
+                  "shadr": "فَوَاجِبٌ فِي كُلِّهَا أَنْ يَسْجُدَا",
+                  "ajuz": "فَتَرْكُهُ عَمْدًا يَكُونُ مُفْسِدَا",
+                  "highlightTerms": [
+                    "فَوَاجِبٌ"
+                  ]
+                },
+                {
+                  "number": "18",
+                  "isAddition": true,
+                  "shadr": "إِنْ يَكُنِ النَّقْصُ مِنَ الْأَرْكَانِ",
+                  "ajuz": "وَذَكَرَ الْمَنْقُوصَ ذُو النِّسْيَانِ"
+                },
+                {
+                  "number": "19",
+                  "isAddition": true,
+                  "shadr": "مِنْ قَبْلِ أَنْ يَشْرَعَ فِي الْقِرَاءَهْ",
+                  "ajuz": "عَادَ وُجُوبًا يَطْلُبُ الْبَرَاءَهْ"
+                },
+                {
+                  "number": "20",
+                  "isAddition": true,
+                  "shadr": "أَوْ كَانَ نَقْصُهُ لِوَاجِبٍ فَلَا",
+                  "ajuz": "يَعُودُ مِنْ رُكْنٍ إِذَا مَا اعْتَدَلَا"
+                },
+                {
+                  "number": "151",
+                  "isAddition": false,
+                  "shadr": "وَإِنْ أَتَى بِالْقَوْلِ فِي غَيْرِ مَحَلْ",
+                  "ajuz": "لَهُ كَذِكْرٍ فِي قِيَامٍ احْتَمَلْ"
+                },
+                {
+                  "number": "152",
+                  "isAddition": false,
+                  "shadr": "كَرَاهَةً فِيهِ السُّجُودُ يُنْدَبُ",
+                  "ajuz": "وَفِي قَلِيلِ عَمَلٍ لَا يُطْلَبُ",
+                  "highlightTerms": [
+                    "يُنْدَبُ"
+                  ]
+                },
+                {
+                  "number": "153",
+                  "isAddition": false,
+                  "shadr": "سُجُودُهُ قَبْلَ السَّلَامِ فُضِّلَا",
+                  "ajuz": "إِلَّا لِتَسْلِيمٍ بِلَا أَنْ يُكْمِلَا"
+                },
+                {
+                  "number": "154",
+                  "isAddition": false,
+                  "shadr": "لَا يَسْجُدُ الْمَأْمُومُ إِلَّا تَابِعَا",
+                  "ajuz": "إِمَامَهُ حَيْثُ يُرَى مُتَابِعَا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_11",
+              "orderIndex": 10,
+              "globalOrder": 23,
+              "numberLabel": "11",
+              "arabicTitle": "صَلَاةُ التَّطَوُّعِ",
+              "indonesianSubtitle": "Shalat Sunah (Tathawwu')",
+              "driveAudioFileId": "15-sbzRzO0JP6e0r_Ln4QEHuZ7YdyXYQY",
+              "drivePdfFileId": "1yWQqlVHucUFPusTM0MJyUxsYr_Duxzlx",
+              "audioTitle": "11 - صلاة التطوع.mp3",
+              "baits": [
+                {
+                  "number": "155",
+                  "isAddition": false,
+                  "shadr": "آكَدُهَا الْكُسُوفُ فَاسْتِسْقَاؤُنَا",
+                  "ajuz": "ثُمَّ التَّرَاوِيحُ فَوِتْرٌ جَاءَنَا",
+                  "highlightTerms": [
+                    "آكَدُهَا"
+                  ]
+                },
+                {
+                  "number": "156",
+                  "isAddition": false,
+                  "shadr": "رَوَاتِبُ الْفُرُوضِ بَعْدُ فَالضُّحَى",
+                  "ajuz": "فَمُطْلَقُ النَّفْلِ وَلَيْلٌ يُنْتَحَى"
+                },
+                {
+                  "number": "21",
+                  "isAddition": true,
+                  "shadr": "رَوَاتِبُ الْفُرُوضِ: قَبْلَ الْفَجْرِ،",
+                  "ajuz": "فَقَبْلَ ظُهْرٍ، ثُمَّ بَعْدَ الظُّهْرِ"
+                },
+                {
+                  "number": "22",
+                  "isAddition": true,
+                  "shadr": "وَمَغْرِبٍ، عِشَا وَكُلٌّ مَثْنَى",
+                  "ajuz": "وَمِثْلُهَا الضُّحَى وَذِي فِي الْأَدْنَى"
+                },
+                {
+                  "number": "23",
+                  "isAddition": true,
+                  "shadr": "وَصَلِّهَا ثَمَانِيًا فِي الْعَالِي",
+                  "ajuz": "مِنِ ارْتِفَاعِ الشَّمْسِ لِلْزَّوَالِ"
+                },
+                {
+                  "number": "24",
+                  "isAddition": true,
+                  "shadr": "أَمَّا التَّرَاوِيحُ فَعِشْرُونَ أَتَتْ",
+                  "ajuz": "مَعْ وِتْرِهَا بَعْدَ الْعِشَاءِ ثَبَتَتْ"
+                },
+                {
+                  "number": "25",
+                  "isAddition": true,
+                  "shadr": "جَمَاعَةً تُسَنُّ أَمَّا الْوِتْرُ",
+                  "ajuz": "أَكْثَرُهُ وَاحِدَةٌ وَعَشْرُ"
+                },
+                {
+                  "number": "26",
+                  "isAddition": true,
+                  "shadr": "بِرَكْعَةٍ يَجُوزُ فِي الْأَقَلِّ",
+                  "ajuz": "أَدْنَى الْكَمَالِ بِالثَّلَاثِ صَلِّ"
+                },
+                {
+                  "number": "27",
+                  "isAddition": true,
+                  "shadr": "وَيَسْجُدُ الْقَارِئُ وَالْمُسْتَمِعُ",
+                  "ajuz": "لِآيَةِ السَّجْدَةِ فَلْتَسْتَمِعُوا"
+                },
+                {
+                  "number": "28",
+                  "isAddition": true,
+                  "shadr": "مُكَبِّرًا فِي خَفْضِهِ وَرَفْعِهِ",
+                  "ajuz": "مُسَلِّمًا بِلَا تَشَهُّدٍ عِهِ"
+                },
+                {
+                  "number": "29",
+                  "isAddition": true,
+                  "shadr": "يَسْجُدُ لِلشُّكْرِ لَدَى دَفْعِ النِّقَمْ",
+                  "ajuz": "غَيْرُ الْمُصَلِّي وَتَجَدُّدِ النِّعَمْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_12",
+              "orderIndex": 11,
+              "globalOrder": 24,
+              "numberLabel": "12",
+              "arabicTitle": "أَوْقَاتُ النَّهْيِ عَنِ الصَّلَاةِ",
+              "indonesianSubtitle": "Waktu-Waktu Terlarang untuk Shalat",
+              "driveAudioFileId": "1UqMSiTmHioDl2V_8OvvnELiVXgkyONZW",
+              "drivePdfFileId": "1xRyIUDT2HviUNqaUmpU0OlJbAcxa-LrW",
+              "audioTitle": "12 - أوقات النهي عن الصلاة.mp3",
+              "baits": [
+                {
+                  "number": "157",
+                  "isAddition": false,
+                  "shadr": "طُلُوعُ شَمْسٍ وَغُرُوبٌ وَاسْتِوَا",
+                  "ajuz": "وَبَعْدَ فَجْرٍ ثُمَّ مِنْ عَصْرٍ سَوَا"
+                },
+                {
+                  "number": "158",
+                  "isAddition": false,
+                  "shadr": "نَوَافِلُ الصَّلَاةِ فِيهَا تُمْنَعُ",
+                  "ajuz": "لَا سُنَّةُ الطَّوَافِ فَهْيَ تُشْرَعُ",
+                  "highlightTerms": [
+                    "تُمْنَعُ",
+                    "تُشْرَعُ"
+                  ]
+                },
+                {
+                  "number": "30",
+                  "isAddition": true,
+                  "shadr": "وَهَكَذَا إِعَادَةُ الْجَمَاعَهْ",
+                  "ajuz": "قَضَاءُ فَرْضِهِ بِأَيِّ سَاعَهْ"
+                },
+                {
+                  "number": "31",
+                  "isAddition": true,
+                  "shadr": "وَفِي سِوَى مُغَلَّظٍ مُجَازَهْ",
+                  "ajuz": "صَلَاةُ مُسْلِمٍ عَلَى الْجَنَازَهْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_13",
+              "orderIndex": 12,
+              "globalOrder": 25,
+              "numberLabel": "13",
+              "arabicTitle": "صَلَاةُ الْجَمَاعَةِ",
+              "indonesianSubtitle": "Shalat Berjamaah",
+              "driveAudioFileId": "1biNjE0eUZf_cs7D73Tl5WwsvYWZD4tIt",
+              "drivePdfFileId": "1HXzbFAUcPej3_G5prsiz6X-byilchzYZ",
+              "audioTitle": "13 - صلاة الجماعة.mp3",
+              "baits": [
+                {
+                  "number": "159",
+                  "isAddition": false,
+                  "shadr": "وَتَلْزَمُ الْجَمَاعَةُ الرِّجَالَا",
+                  "ajuz": "لَيْسَتْ بِشَرْطٍ فَاحْفَظِ الْمَقَالَا",
+                  "highlightTerms": [
+                    "وَتَلْزَمُ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_14",
+              "orderIndex": 13,
+              "globalOrder": 26,
+              "numberLabel": "14",
+              "arabicTitle": "الْأَوْلَى بِالْإِمَامَةِ",
+              "indonesianSubtitle": "Orang yang Paling Berhak Menjadi Imam",
+              "driveAudioFileId": "1XSuq5lLv9BlintXi1iRSdPaLznnPZhOI",
+              "drivePdfFileId": "1njGbZhfWEYUvLAImhZYv6jw75FVFX42c",
+              "audioTitle": "14 - الأولى بالإمامة.mp3",
+              "baits": [
+                {
+                  "number": "160",
+                  "isAddition": false,
+                  "shadr": "وَأَقْرَأُ فَأَفْقَهُ ثُمَّ أَسَنُّ",
+                  "ajuz": "فَأَشْرَفُ فَأَقْدَمُ بِهَا قَمَنْ"
+                },
+                {
+                  "number": "161",
+                  "isAddition": false,
+                  "shadr": "وَبَعْدَهُ الْأَتْقَى وَذُو حَقٍّ أَحَقُّ",
+                  "ajuz": "وَحَاضِرٌ حُرٌّ مُقِيمٌ اسْتَحَقُّ"
+                },
+                {
+                  "number": "162",
+                  "isAddition": false,
+                  "shadr": "كَذَاكَ مَخْتُونٌ بَصِيرٌ قُدِّمُوا",
+                  "ajuz": "مِنْ ضِدِّهِمْ وَاقْرَعْ مَتَى يَخْتَصِمُوا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_15",
+              "orderIndex": 14,
+              "globalOrder": 27,
+              "numberLabel": "15",
+              "arabicTitle": "مَنْ لَا تَصِحُّ إِمَامَتُهُ",
+              "indonesianSubtitle": "Orang yang Tidak Sah Menjadi Imam",
+              "driveAudioFileId": "1KlXn06SHZ64xpHySGkCgfMWXo-S4RH6S",
+              "drivePdfFileId": "1WVXfhQSsopskFwR0tzTOtBFkwqheuieh",
+              "audioTitle": "15 - من لا تصح إمامته.mp3",
+              "baits": [
+                {
+                  "number": "163",
+                  "isAddition": false,
+                  "shadr": "لَا يَصْلُحُ الْفَاسِقُ مُطْلَقًا وَلَا",
+                  "ajuz": "أُنْثَى وَخُنْثَى لِلرِّجَالِ أَكْمَلَا",
+                  "highlightTerms": [
+                    "لَا يَصْلُحُ"
+                  ]
+                },
+                {
+                  "number": "164",
+                  "isAddition": false,
+                  "shadr": "وَأَخْرَسٌ وَمُحْدِثٌ ذُو نَجَسِ",
+                  "ajuz": "كَذَاكَ أُمِّيٌّ قِرَاءَةً يُسِي"
+                },
+                {
+                  "number": "165",
+                  "isAddition": false,
+                  "shadr": "وَعَاجِزٌ عَنْ بَعْضِ قَوْلٍ أَوْ عَمَلْ",
+                  "ajuz": "مِنْ وَاجِبِ الصَّلَاةِ أَيْضًا يُعْتَزَلْ"
+                },
+                {
+                  "number": "166",
+                  "isAddition": false,
+                  "shadr": "إِلَّا لِمِثْلِهِ أَوِ الْأَدْنَى فَلَا",
+                  "ajuz": "تَمْنَعْ إِمَامَةً بِهَا يُرْجَى الْعَلَا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_16",
+              "orderIndex": 15,
+              "globalOrder": 28,
+              "numberLabel": "16",
+              "arabicTitle": "مَنْ تُكْرَهُ إِمَامَتُهُ",
+              "indonesianSubtitle": "Orang yang Dimakruhkan Menjadi Imam",
+              "driveAudioFileId": "1okjajXzmo6WkkK4RbbIC_vA3TLY0rOgN",
+              "drivePdfFileId": "1ouvM6_PuGEjl8Y1Rx8JVdJx-58dRETg8",
+              "audioTitle": "16 - من تكره إمامته.mp3",
+              "baits": [
+                {
+                  "number": "167",
+                  "isAddition": false,
+                  "shadr": "وَنَحْوُ فَأْفَاءٍ وَتَمْتَامٍ وَمَنْ",
+                  "ajuz": "لَا يُفْصِحُ الْحَرْفَ كَذَاكَ مَنْ لَحَنْ"
+                },
+                {
+                  "number": "168",
+                  "isAddition": false,
+                  "shadr": "وَأَقْطَعُ وَأَقْلَفُ أَعْمَى أَصَمٌّ",
+                  "ajuz": "إِمَامَةٌ مِنْهُمْ كَرَاهَةٌ تُعَمٌّ",
+                  "highlightTerms": [
+                    "كَرَاهَةٌ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_17",
+              "orderIndex": 16,
+              "globalOrder": 29,
+              "numberLabel": "17",
+              "arabicTitle": "شُرُوطُ الْقُدْوَةِ",
+              "indonesianSubtitle": "Syarat-Syarat Bermakmum",
+              "driveAudioFileId": "1y8ce50IB3eggRF4wq5zTRKKROw-xftQJ",
+              "drivePdfFileId": "1rsW51IU7ubdMOImOgFpY0vQcTVsAb3BA",
+              "audioTitle": "17 - شروط القدوة.mp3",
+              "baits": [
+                {
+                  "number": "169",
+                  "isAddition": false,
+                  "shadr": "هَاكَ شُرُوطَ قُدْوَةٍ قَدْ فُصِّلَتْ",
+                  "ajuz": "فَتَبْطُلُ الصَّلَاةُ إِذْ مَا أُهْمِلَتْ",
+                  "highlightTerms": [
+                    "شُرُوطَ",
+                    "فَتَبْطُلُ"
+                  ]
+                },
+                {
+                  "number": "170",
+                  "isAddition": false,
+                  "shadr": "أَهْلِيَّةُ الْإِمَامِ وَالْوُقُوفُ عَنْ",
+                  "ajuz": "يَمِينِهِ إِنْ كَانَ فَذًّا لَمْ يُعَنْ"
+                },
+                {
+                  "number": "171",
+                  "isAddition": false,
+                  "shadr": "رُؤْيَتُهُ أَوْ بَعْضِ صَفٍّ إِنْ يَقِفْ",
+                  "ajuz": "فِي غَيْرِ مَسْجِدٍ وَأَلَّا يَخْتَلِفْ"
+                },
+                {
+                  "number": "172",
+                  "isAddition": false,
+                  "shadr": "عَلَيْهِ سَبْقًا وَتَخَلُّفًا وَلَا",
+                  "ajuz": "يُلْفَى بِنَهْرٍ أَوْ طَرِيقٍ مُفْصَلَا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_18",
+              "orderIndex": 17,
+              "globalOrder": 30,
+              "numberLabel": "18",
+              "arabicTitle": "أَعْذَارُ تَرْكِ الْجُمْعَةِ وَالْجَمَاعَةِ",
+              "indonesianSubtitle": "Udzur Meninggalkan Shalat Jumat dan Jamaah",
+              "driveAudioFileId": "19ApVjKd7sTpjfDjFiactzOTkrBsNnQ5U",
+              "drivePdfFileId": "1x-qVY7e_4KvGkiRNPn0ZRr02VKEZm6UE",
+              "audioTitle": "18 - أعذار ترك الجمعة والجماعة.mp3",
+              "baits": [
+                {
+                  "number": "173",
+                  "isAddition": false,
+                  "shadr": "وَاعْذُرْ بِتَرْكِ جُمْعَةٍ جَمَاعَهْ",
+                  "ajuz": "صَاحِبَ أَمْرٍ خَائِفًا ضَيَاعَهْ"
+                },
+                {
+                  "number": "174",
+                  "isAddition": false,
+                  "shadr": "وَبِأَذًى مِنْ رِيحِ لَيْلٍ أَوْ مَطَرْ",
+                  "ajuz": "أَوْ كَانَ تَائِقًا إِلَى أَكْلٍ حَضَرْ"
+                },
+                {
+                  "number": "175",
+                  "isAddition": false,
+                  "shadr": "مُدَافِعًا مُمَرِّضًا وَمِنْ مَرَضْ",
+                  "ajuz": "وَخَائِفًا مِنْ أَيِّ ضُرٍّ قَدْ عَرَضْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_19",
+              "orderIndex": 18,
+              "globalOrder": 31,
+              "numberLabel": "19",
+              "arabicTitle": "الْقَصْرُ وَالْجَمْعُ وَصَلَاةُ الْخَوْفِ",
+              "indonesianSubtitle": "Qashar, Jama', dan Shalat Khauf",
+              "driveAudioFileId": "1cJyool3mJBSXrFYZdTCTOWJonY2Xleeu",
+              "drivePdfFileId": "1h5Gs6vhc0dBFU_C5c6pmKaMbr0Jjd2ZJ",
+              "audioTitle": "19 - القصر والجمع وصلاة الخوف.mp3",
+              "baits": [
+                {
+                  "number": "176",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ قَصْرٌ لِلرُّبَاعِيَّاتِ",
+                  "ajuz": "لَا غَيْرِهِنَّ بِشُرُوطٍ تَاتِي",
+                  "highlightTerms": [
+                    "وَسُنَّ",
+                    "بِشُرُوطٍ"
+                  ]
+                },
+                {
+                  "number": "177",
+                  "isAddition": false,
+                  "shadr": "فِي سَفَرِ الْمَرْحَلَتَيْنِ وَهْوَ حَلّْ",
+                  "ajuz": "وَفَارَقَ الْعَامِرَ ثُمَّ قَدْ حَصَلْ"
+                },
+                {
+                  "number": "178",
+                  "isAddition": false,
+                  "shadr": "قَصْرُ إِمَامِهِ إِذَا كَانَ اقْتَدَى",
+                  "ajuz": "وَنِيَّةُ الْقَصْرِ تَكُونُ فِي ابْتِدَا"
+                },
+                {
+                  "number": "179",
+                  "isAddition": false,
+                  "shadr": "وَالْجَمْعُ بَيْنَ الظُّهْرِ وَالْعَصْرِ كَمَا",
+                  "ajuz": "بَيْنَ الْعِشَاءَيْنِ مُبَاحٌ فَاعْلَمَا",
+                  "highlightTerms": [
+                    "مُبَاحٌ"
+                  ]
+                },
+                {
+                  "number": "180",
+                  "isAddition": false,
+                  "shadr": "فِي مَرَضٍ يَشُقُّ أَوْ فِي سَفَرِ",
+                  "ajuz": "بَيْنَ الْعِشَاءَيْنِ اخْصُصَنْ فِي الْمَطَرِ"
+                },
+                {
+                  "number": "181",
+                  "isAddition": false,
+                  "shadr": "شُرُوطُ تَقْدِيمٍ: مُوَالَاةٌ وَأَنْ",
+                  "ajuz": "يَكُونَ عُذْرٌ وَكَذَا التَّرْتِيبُ عَنْ",
+                  "highlightTerms": [
+                    "شُرُوطُ تَقْدِيمٍ"
+                  ]
+                },
+                {
+                  "number": "182",
+                  "isAddition": false,
+                  "shadr": "نِيَّةُ جَمْعٍ وَسِوَى الْمُوَالَا",
+                  "ajuz": "شُرُوطُ تَأْخِيرٍ فَعِ الْمَقَالَا",
+                  "highlightTerms": [
+                    "شُرُوطُ تَأْخِيرٍ"
+                  ]
+                },
+                {
+                  "number": "32",
+                  "isAddition": true,
+                  "shadr": "زِدْتُ: بَقَاءُ الْعُذْرِ فِي التَّقْدِيمِ",
+                  "ajuz": "مُشْتَرَطٌ لِآخِرِ التَّسْلِيمِ"
+                },
+                {
+                  "number": "33",
+                  "isAddition": true,
+                  "shadr": "إِلَّا بِجَمْعِ مَطَرٍ إِنْ يَنْزِلِ",
+                  "ajuz": "فَفِي افْتِتَاحَيْنِ سَلَامِ أَوَّلِ"
+                },
+                {
+                  "number": "34",
+                  "isAddition": true,
+                  "shadr": "وَشَرْطُ تَأْخِيرٍ: بَقَاءُ الْعُذْرِ",
+                  "ajuz": "لِبَدْءِ مِيقَاتِ الْعِشَا وَالْعَصْرِ"
+                },
+                {
+                  "number": "35",
+                  "isAddition": true,
+                  "shadr": "وَمَوْضِعُ النِّيَّةِ فِي التَّقْدِيمِ",
+                  "ajuz": "فِي أَوَّلِ الْأُولَى لَدَى التَّحْرِيمِ"
+                },
+                {
+                  "number": "36",
+                  "isAddition": true,
+                  "shadr": "وَقَبْلَ أَنْ يَضِيقَ وَقْتُ الْأُولَى",
+                  "ajuz": "نِيَّةُ تَأْخِيرٍ فَعِ الْمَقُولَا"
+                },
+                {
+                  "number": "183",
+                  "isAddition": false,
+                  "shadr": "وَجَازَتِ الصَّلَاةُ فِي الْخَوْفِ عَلَى",
+                  "ajuz": "جَمِيعِ وَجْهٍ فِي الْحَدِيثِ وَصَلَا",
+                  "highlightTerms": [
+                    "وَجَازَتِ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_20",
+              "orderIndex": 19,
+              "globalOrder": 32,
+              "numberLabel": "20",
+              "arabicTitle": "الْجُمْعَةُ",
+              "indonesianSubtitle": "Shalat Jumat",
+              "driveAudioFileId": "1WTHsOHKjsvOSxfaE9Nv22upwlomU_PdO",
+              "drivePdfFileId": "1roXdHgx-8TCOwjEKJCJjgkEmlswnvllz",
+              "audioTitle": "20 - الجمعة.mp3",
+              "baits": [
+                {
+                  "number": "184",
+                  "isAddition": false,
+                  "shadr": "وَتَلْزَمُ الْجُمْعَةُ كُلَّ مُسْلِمِ",
+                  "ajuz": "حُرٍّ مُكَلَّفٍ مُقِيمٍ مُفْصَمِ",
+                  "highlightTerms": [
+                    "وَتَلْزَمُ"
+                  ]
+                },
+                {
+                  "number": "185",
+                  "isAddition": false,
+                  "shadr": "عَنْ كُلِّ عُذْرٍ مُسْقِطٍ فَلَا تَصِحّْ",
+                  "ajuz": "ظُهْرٌ لَهُ مِنْ قَبْلِهَا وَلَا تُبِحْ",
+                  "highlightTerms": [
+                    "فَلَا تَصِحّْ",
+                    "وَلَا تُبِحْ"
+                  ]
+                },
+                {
+                  "number": "186",
+                  "isAddition": false,
+                  "shadr": "شُرُوطُهَا الْوَقْتُ وَأَرْبَعُونَ مِنْ",
+                  "ajuz": "أَهْلِ الْوُجُوبِ وَبِقَرْيَةٍ قَمِنْ",
+                  "highlightTerms": [
+                    "شُرُوطُهَا"
+                  ]
+                },
+                {
+                  "number": "187",
+                  "isAddition": false,
+                  "shadr": "كَذَا تَقَدُّمٌ لِخُطْبَتَيْنِ",
+                  "ajuz": "هُمَا بَدِيلَانِ لِرَكْعَتَيْنِ"
+                },
+                {
+                  "number": "188",
+                  "isAddition": false,
+                  "shadr": "شَرْطُهُمَا حَمْدٌ صَلَاةٌ وَقِرَا",
+                  "ajuz": "ءَةٌ وَصِيَّةٌ بِتَقْوَى وَاجْهَرَا",
+                  "highlightTerms": [
+                    "شَرْطُهُمَا"
+                  ]
+                },
+                {
+                  "number": "189",
+                  "isAddition": false,
+                  "shadr": "وَعَرَبِيَّةٌ عَلَى مَنْ قَدَرَا",
+                  "ajuz": "حُضُورُ أَرْبَعِينَ مِمَّنْ ذُكِرَا"
+                },
+                {
+                  "number": "190",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ سَتْرُ عَوْرَةٍ تَطَهُّرُ",
+                  "ajuz": "وَمَوْضِعٌ عَالٍ وَأَوْلَى مِنْبَرُ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "191",
+                  "isAddition": false,
+                  "shadr": "تَسْلِيمُهُ بَعْدَ الصُّعُودِ مُقْبِلَا",
+                  "ajuz": "جُلُوسُهُ وَقْتَ الْأَذَانِ مُكْمِلَا"
+                },
+                {
+                  "number": "192",
+                  "isAddition": false,
+                  "shadr": "وَبَيْنَ خُطْبَتَيْنِ وَاعْتِمَادُ",
+                  "ajuz": "عَلَى عَصًا أَوْ نَحْوُهُ يُرَادُ"
+                },
+                {
+                  "number": "193",
+                  "isAddition": false,
+                  "shadr": "وَقَصْرُ خُطْبَةٍ وَرَفْعُ الصَّوْتِ",
+                  "ajuz": "دُعَاؤُهُ فِيهَا فَصُنْ عَنْ فَوْتِ"
+                },
+                {
+                  "number": "194",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ أَنْ يَقْرَأَ فِي الصَّلَاةِ بِالْـ",
+                  "ajuz": "«جُمْعَةِ» وَ«الْمُنَافِقُونَ» وَنُقِلْ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "195",
+                  "isAddition": false,
+                  "shadr": "بِـ«سَبِّحِ اسْمَ»، «هَلْ أَتَاكَ» وَأَتَى",
+                  "ajuz": "فِي فَجْرِهَا «السَّجْدَةُ»، ثُمَّ «هَلْ أَتَى»"
+                },
+                {
+                  "number": "196",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ غُسْلٌ وَتَطَيُّبٌ وَأَنْ",
+                  "ajuz": "يُحْسِنَ لُبْسًا وَابْتِكَارٌ وَاطْمَأَنّْ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "197",
+                  "isAddition": false,
+                  "shadr": "قِرَاءَةُ «الْكَهْفِ» وَإِكْثَارُ الصَّلَا",
+                  "ajuz": "عَلَى النَّبِيِّ وَالدُّعَا تَرْجُو الْعُلَا"
+                },
+                {
+                  "number": "198",
+                  "isAddition": false,
+                  "shadr": "وَلَا تُقِمْ عَنِ الْمَكَانِ قَاعِدَا",
+                  "ajuz": "وَلِلرِّقَابِ لَا تَخَطَّ جَاهِدَا"
+                },
+                {
+                  "number": "199",
+                  "isAddition": false,
+                  "shadr": "وَلَا تَحَدَّثْ وَاسْتَمِعْ لِلْخُطْبَةِ",
+                  "ajuz": "وَارْكَعْ تَحِيَّةً فَذِي مِنْ سُنَّةِ",
+                  "highlightTerms": [
+                    "سُنَّةِ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_21",
+              "orderIndex": 20,
+              "globalOrder": 33,
+              "numberLabel": "21",
+              "arabicTitle": "صَلَاةُ الْعِيدَيْنِ",
+              "indonesianSubtitle": "Shalat Dua Hari Raya (Idul Fitri & Adha)",
+              "driveAudioFileId": "1tKe2VY45ylPbr-HKR17C1_-uYSCNyHwO",
+              "drivePdfFileId": "1jeEgOTs3EhdJEetG4JAEcAafhLef4Vz4",
+              "audioTitle": "21 - صلاة العيدين.mp3",
+              "baits": [
+                {
+                  "number": "200",
+                  "isAddition": false,
+                  "shadr": "فَرْضُ كِفَايَةٍ صَلَاةُ الْعِيدِ",
+                  "ajuz": "وَهْيَ كَجُمْعَةٍ وَفِي صَعِيدِ",
+                  "highlightTerms": [
+                    "فَرْضُ كِفَايَةٍ"
+                  ]
+                },
+                {
+                  "number": "201",
+                  "isAddition": false,
+                  "shadr": "مِنِ ارْتِفَاعِ الشَّمْسِ لِلزَّوَالِ",
+                  "ajuz": "وَسُنَّ تَبْكِيرٌ مَعَ الْجَمَالِ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "202",
+                  "isAddition": false,
+                  "shadr": "بِرَكْعَتَيْنِ زِدْ مِنَ التَّكْبِيرِ",
+                  "ajuz": "سِتًّا وَخَمْسًا ذَا مِنَ الشَّهِيرِ"
+                },
+                {
+                  "number": "203",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ «سَبِّحِ اسْمَ»، «هَلْ أَتَاكَ»",
+                  "ajuz": "فِيهَا بِجَهْرٍ فَارْعَ مَا أَتَاكَ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "204",
+                  "isAddition": false,
+                  "shadr": "وَخُطْبَتَانِ بَعْدَهَا فَكَبِّرَا",
+                  "ajuz": "تِسْعًا وَسَبْعًا أَوَّلًا وَذَكِّرَا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_22",
+              "orderIndex": 21,
+              "globalOrder": 34,
+              "numberLabel": "22",
+              "arabicTitle": "التَّكْبِيرُ",
+              "indonesianSubtitle": "Takbir Hari Raya",
+              "driveAudioFileId": "1gp7dlEzbaJszmTOXPh4q_akUQSX5WXf0",
+              "drivePdfFileId": "1Pg5lGOpg0DDU8Y4-2fgrPhi0DEFUN5c4",
+              "audioTitle": "22 - التكبير.mp3",
+              "baits": [
+                {
+                  "number": "205",
+                  "isAddition": false,
+                  "shadr": "فِي لَيْلَةِ الْعِيدَيْنِ كَبِّرْ مُطْلَقَا",
+                  "ajuz": "وَعَشْرِ ذِي الْحِجَّةِ أَيْضًا أُطْلِقَا",
+                  "highlightTerms": [
+                    "مُطْلَقَا"
+                  ]
+                },
+                {
+                  "number": "206",
+                  "isAddition": false,
+                  "shadr": "عَقِيبَ كُلٍّ مِنْ فُرُوضٍ عُرِفَهْ",
+                  "ajuz": "مُقَيَّدًا مِنْ فَجْرِ يَوْمِ عَرَفَهْ",
+                  "highlightTerms": [
+                    "مُقَيَّدًا"
+                  ]
+                },
+                {
+                  "number": "207",
+                  "isAddition": false,
+                  "shadr": "لِآخِرِ التَّشْرِيقِ إِلَّا مَنْ بِحَجّْ",
+                  "ajuz": "مِنْ ظُهْرِ يَوْمِ النَّحْرِ وَقْتُهُ وَلَجْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_23",
+              "orderIndex": 22,
+              "globalOrder": 35,
+              "numberLabel": "23",
+              "arabicTitle": "صَلَاةُ الْكُسُوفَيْنِ",
+              "indonesianSubtitle": "Shalat Gerhana Matahari & Bulan",
+              "driveAudioFileId": "1vuqzCaR4RpblF482G4X2tGYg0vy-plp4",
+              "drivePdfFileId": "1LDqffweY2s-XS3sKeqPJaPtza1ZHR0qP",
+              "audioTitle": "23 - صلاة الكسوفين.mp3",
+              "baits": [
+                {
+                  "number": "208",
+                  "isAddition": false,
+                  "shadr": "وَلِلْكُسُوفَيْنِ صَلَاةٌ تُسْتَحَبّْ",
+                  "ajuz": "مُنْفَرِدًا وَفِي جَمَاعَةٍ أَحَبّْ",
+                  "highlightTerms": [
+                    "تُسْتَحَبّْ"
+                  ]
+                },
+                {
+                  "number": "209",
+                  "isAddition": false,
+                  "shadr": "مَعَ الْقِيَامَيْنِ رُكُوعَيْنِ عَلَى",
+                  "ajuz": "طُولِهِمَا حَيْثُ الْكُسُوفُ مَا انْجَلَى"
+                },
+                {
+                  "number": "210",
+                  "isAddition": false,
+                  "shadr": "وَجَازَ أَنْ يُزَادَ فِي الرُّكُوعِ",
+                  "ajuz": "وَلَيْسَ أَنْ يُخْطَبَ بِالْمَشْرُوعِ",
+                  "highlightTerms": [
+                    "وَجَازَ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_02_24",
+              "orderIndex": 23,
+              "globalOrder": 36,
+              "numberLabel": "24",
+              "arabicTitle": "صَلَاةُ الِاسْتِسْقَاءِ",
+              "indonesianSubtitle": "Shalat Istisqa' (Meminta Hujan)",
+              "driveAudioFileId": "1-4wScDqtBfs2a3k2Sintfnh7KU1GLp6q",
+              "drivePdfFileId": "1NLLRPvcxIPhUL8UjcKQOfBuJWG88hCg9",
+              "audioTitle": "24 - صلاة الاستسقاء.mp3",
+              "baits": [
+                {
+                  "number": "211",
+                  "isAddition": false,
+                  "shadr": "لِقَحْطِ غَيْثٍ وَلِجَدْبِ أَرْضِ",
+                  "ajuz": "صَلَاةُ الِاسْتِسْقَاءِ غَيْرَ فَرْضِ",
+                  "highlightTerms": [
+                    "غَيْرَ فَرْضِ"
+                  ]
+                },
+                {
+                  "number": "212",
+                  "isAddition": false,
+                  "shadr": "مِثْلُ صَلَاةِ الْعِيدِ فِيمَا ذُكِرَا",
+                  "ajuz": "لَكِنْ بِخُطْبَةٍ كَمَا قَدْ حُرِّرَا"
+                },
+                {
+                  "number": "213",
+                  "isAddition": false,
+                  "shadr": "وَاحْضُرْ نَقِيًّا مِنْ مَعَاصٍ خَاضِعَا",
+                  "ajuz": "تَذَلُّلًا وَصَائِمًا وَخَاشِعَا"
+                },
+                {
+                  "number": "214",
+                  "isAddition": false,
+                  "shadr": "وَأَكْثِرِ الدُّعَاءَ وَاسْتِغْفَارَا",
+                  "ajuz": "حَوِّلْ رِدَاءً رَاجِيًا مِدْرَارَا"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nj_ibadah_03",
+          "orderIndex": 2,
+          "numberLabel": "03",
+          "arabicTitle": "كِتَابُ الْجَنَائِزِ",
+          "indonesianSubtitle": "Kitab Jenazah",
+          "babs": [
+            {
+              "id": "nj_ibadah_03_01",
+              "orderIndex": 0,
+              "globalOrder": 37,
+              "numberLabel": "01",
+              "arabicTitle": "كِتَابُ الْجَنَائِزِ",
+              "indonesianSubtitle": "Pengantar Kitab Jenazah",
+              "driveAudioFileId": "1idTovJfTWF9BhodlVM8ta7k6gT6dIbMz",
+              "drivePdfFileId": "1IVjgWu3kJ8oIsmaEyVtGIdpECXq74bWa",
+              "audioTitle": "01 - مقدمة كتاب الجنائز.mp3",
+              "baits": [
+                {
+                  "number": "215",
+                  "isAddition": false,
+                  "shadr": "مِنْ سُنَنٍ: تَعَهُّدُ الْمُحْتَضَرِ",
+                  "ajuz": "بِبَلِّ حَلْقٍ وَشِفَاهٍ فَابْدُرِ",
+                  "highlightTerms": [
+                    "مِنْ سُنَنٍ"
+                  ]
+                },
+                {
+                  "number": "216",
+                  "isAddition": false,
+                  "shadr": "تَوْجِيهُهُ الْقِبْلَةَ وَالتَّلْقِينَا",
+                  "ajuz": "فَاتِحَةً فَاقْرَأْ كَذَا يَاسِينَا"
+                },
+                {
+                  "number": "217",
+                  "isAddition": false,
+                  "shadr": "وَبَعْدَ مَوْتٍ غَمِّضِ الْعَيْنَ وَشُدّْ",
+                  "ajuz": "لَحْيَيْهِ لَيِّنِ الْمَفَاصِلَ وَمُدّْ"
+                },
+                {
+                  "number": "218",
+                  "isAddition": false,
+                  "shadr": "وَاغْسِلْهُ وَاكْفِنْ صَلِّ وَاحْمِلْ وَادْفِنِ",
+                  "ajuz": "فَرْضَ كِفَايَةٍ تُرَى ذِي فَاعْتَنِ",
+                  "highlightTerms": [
+                    "فَرْضَ كِفَايَةٍ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_03_02",
+              "orderIndex": 1,
+              "globalOrder": 38,
+              "numberLabel": "02",
+              "arabicTitle": "تَغْسِيلُ الْمَيِّتِ وَتَكْفِينُهُ",
+              "indonesianSubtitle": "Memandikan dan Mengkafani Jenazah",
+              "driveAudioFileId": "1zrs5O8GGlXZyFDmJ0puOCXEtmEOeqs-4",
+              "drivePdfFileId": "1OFeiuE62DbxyQXrf-rp9cd4GxoooLsOv",
+              "audioTitle": "02 - تغسيل الميت وتكفينه.mp3",
+              "baits": [
+                {
+                  "number": "219",
+                  "isAddition": false,
+                  "shadr": "أَوْلَاهُمُ بِغَسْلِهِ الْوَصِيُّ",
+                  "ajuz": "ثُمَّ أَبٌ فَجَدُّهُ الْحَفِيُّ",
+                  "highlightTerms": [
+                    "أَوْلَاهُمُ بِغَسْلِهِ"
+                  ]
+                },
+                {
+                  "number": "220",
+                  "isAddition": false,
+                  "shadr": "فَأَقْرَبٌ فَأَقْرَبٌ مِنْ عَصَبَهْ",
+                  "ajuz": "فَغَيْرُهُمْ فَزَوْجَةٌ مُحَبَّبَهْ"
+                },
+                {
+                  "number": "221",
+                  "isAddition": false,
+                  "shadr": "وَغَسْلِهَا: وَصِيَّةٌ فَالْأُمُّ فَالْـ",
+                  "ajuz": "ـجَدَّةُ فَالْبِنْتُ وَقِسْ مَا لَمْ يُقَلْ",
+                  "highlightTerms": [
+                    "وَغَسْلِهَا"
+                  ]
+                },
+                {
+                  "number": "222",
+                  "isAddition": false,
+                  "shadr": "وَجَازَ لِلزَّوْجِ كَعَكْسِهِ وَفِي",
+                  "ajuz": "وُجُودِ عُذْرٍ بِالتَّيَمُّمِ اكْتَفِ",
+                  "highlightTerms": [
+                    "وَجَازَ"
+                  ]
+                },
+                {
+                  "number": "223",
+                  "isAddition": false,
+                  "shadr": "وَاسْتُرْهُ وَاغْسِلْهُ عَلَى سَرِيرِ",
+                  "ajuz": "تُنْجِيهِ بِالْخِرْقَةِ لِلتَّطْهِيرِ"
+                },
+                {
+                  "number": "224",
+                  "isAddition": false,
+                  "shadr": "وَضِّئْهُ وَاغْسِلْ شَعْرَهُ بِالسِّدْرِ",
+                  "ajuz": "وَابْدَأْ بِشِقٍّ أَيْمَنٍ فَالْأَيْسَرِ"
+                },
+                {
+                  "number": "225",
+                  "isAddition": false,
+                  "shadr": "بِالْمَا ثَلَاثًا ثُمَّ نَشِّفْ طَيِّبِ",
+                  "ajuz": "وَجَمِّرِ الْأَكْفَانَ وَافْرُشْ رَتِّبِ"
+                },
+                {
+                  "number": "226",
+                  "isAddition": false,
+                  "shadr": "لِرَجُلٍ ثَلَاثَةٌ وَالْأُنْثَى",
+                  "ajuz": "فِي خَمْسَةٍ نَدْبًا كَذَاكَ الْخُنْثَى",
+                  "highlightTerms": [
+                    "نَدْبًا"
+                  ]
+                },
+                {
+                  "number": "227",
+                  "isAddition": false,
+                  "shadr": "وَمُحْرِمٌ كَغَيْرِهِ لَكِنْ بِلَا",
+                  "ajuz": "طِيبٍ وَتَخْمِيرٍ كَمَا قَدْ نُقِلَا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_03_03",
+              "orderIndex": 2,
+              "globalOrder": 39,
+              "numberLabel": "03",
+              "arabicTitle": "الصَّلَاةُ وَالْحَمْلُ وَالدَّفْنُ",
+              "indonesianSubtitle": "Shalat, Membawa, dan Menguburkan Jenazah",
+              "driveAudioFileId": "1cGzOrdSc0YQpzhZf7v1-uz9L6lEkJMy-",
+              "drivePdfFileId": "1fhIuZWeass6r0beK8hjAkV-lDkWCMRxT",
+              "audioTitle": "03 - الصلاة والحمل والدفن.mp3",
+              "baits": [
+                {
+                  "number": "228",
+                  "isAddition": false,
+                  "shadr": "أَوْلَاهُمُ إِمَامَةً وَصِيُّ",
+                  "ajuz": "عَدْلٌ فَسُلْطَانٌ فَمَنْ حَرِيُّ",
+                  "highlightTerms": [
+                    "أَوْلَاهُمُ إِمَامَةً"
+                  ]
+                },
+                {
+                  "number": "229",
+                  "isAddition": false,
+                  "shadr": "بِغَسْلِهِ وَلِلصَّلَاةِ تَبْدُرُ",
+                  "ajuz": "تَنْوِي تَقُومُ أَرْبَعًا تُكَبِّرُ"
+                },
+                {
+                  "number": "230",
+                  "isAddition": false,
+                  "shadr": "فَاتِحَةً تَقْرَأُ فَالصَّلَاةُ",
+                  "ajuz": "تَدْعُو فَسَلِّمْ تِلْكَ وَاجِبَاتُ",
+                  "highlightTerms": [
+                    "وَاجِبَاتُ"
+                  ]
+                },
+                {
+                  "number": "231",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ أَنْ يُحْمَلَ تَرْبِيعًا كَذَا الْـ",
+                  "ajuz": "ـإِسْرَاعُ ثُمَّ اللَّحْدُ لِلدَّفْنِ أَجَلّْ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "232",
+                  "isAddition": false,
+                  "shadr": "وَوَاجِبٌ تَوْجِيهُهُ لِلْقِبْلَةِ",
+                  "ajuz": "فِي شِقِّهِ الْأَيْمَنِ ذَا مِنْ سُنَّةِ",
+                  "highlightTerms": [
+                    "وَوَاجِبٌ",
+                    "سُنَّةِ"
+                  ]
+                },
+                {
+                  "number": "233",
+                  "isAddition": false,
+                  "shadr": "وَحَثْوُهُمْ مِنَ الثَّرَى بِالْقَبْرِ",
+                  "ajuz": "وَرَفْعُهُ مُسَنَّمًا بِشِبْرِ"
+                },
+                {
+                  "number": "234",
+                  "isAddition": false,
+                  "shadr": "وَيُكْرَهُ التَّجْصِيصُ وَالْبِنَاءُ",
+                  "ajuz": "وَالْكَتْبُ وَالْجُلُوسُ وَاتِّكَاءُ",
+                  "highlightTerms": [
+                    "وَيُكْرَهُ"
+                  ]
+                },
+                {
+                  "number": "235",
+                  "isAddition": false,
+                  "shadr": "زِيَارَةٌ تُسَنُّ لِلرِّجَالِ",
+                  "ajuz": "كُرْهٌ لِأُنْثَى أَرْجَحُ الْأَقْوَالِ",
+                  "highlightTerms": [
+                    "تُسَنُّ",
+                    "كُرْهٌ"
+                  ]
+                },
+                {
+                  "number": "236",
+                  "isAddition": false,
+                  "shadr": "جَازَ الْبُكَاءُ حَسْبُ دُونَ نَدْبِ",
+                  "ajuz": "تَعْزِيَةُ الْمُصَابِ ذِي مِنْ نَدْبِ",
+                  "highlightTerms": [
+                    "جَازَ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nj_ibadah_04",
+          "orderIndex": 3,
+          "numberLabel": "04",
+          "arabicTitle": "كِتَابُ الزَّكَاةِ",
+          "indonesianSubtitle": "Kitab Zakat",
+          "babs": [
+            {
+              "id": "nj_ibadah_04_01",
+              "orderIndex": 0,
+              "globalOrder": 40,
+              "numberLabel": "01",
+              "arabicTitle": "حَدُّ الزَّكَاةِ وَمَا تَجِبُ فِيهَا",
+              "indonesianSubtitle": "Definisi Zakat dan Harta yang Wajib Dizakati",
+              "driveAudioFileId": "18Av5e1twoNkCIdfUZSLxIk4WR9Miek7P",
+              "drivePdfFileId": "1mO-X8dnB9N19Zdk4_cc0gcOsYpTVOEeE",
+              "audioTitle": "01 - حد الزكاة وما تجب فيها.mp3",
+              "baits": [
+                {
+                  "number": "237",
+                  "isAddition": false,
+                  "shadr": "حَقٌّ وَوَاجِبٌ بِبَعْضِ مَالِ",
+                  "ajuz": "يُصْرَفُ لِلْأَصْنَافِ فِي أَحْوَالِ"
+                },
+                {
+                  "number": "238",
+                  "isAddition": false,
+                  "shadr": "كَذَاكَ عَرَّفُوا الزَّكَاةَ وَهْيَ فِي",
+                  "ajuz": "أَرْبَعَةِ الْأَصْنَافِ مِنْ مَالٍ تَفِي",
+                  "highlightTerms": [
+                    "أَرْبَعَةِ الْأَصْنَافِ"
+                  ]
+                },
+                {
+                  "number": "239",
+                  "isAddition": false,
+                  "shadr": "بَهِيمَةِ الْأَنْعَامِ وَالْأَثْمَانِ وَالْـ",
+                  "ajuz": "ـخَارِجِ مِنْ أَرْضٍ وَعَرْضٍ اسْتَقَلّْ"
+                },
+                {
+                  "number": "240",
+                  "isAddition": false,
+                  "shadr": "شَرْطُ الْوُجُوبِ خَمْسَةٌ: إِسْلَامُ",
+                  "ajuz": "حُرِّيَّةٌ مِلْكُ نِصَابٍ تَامُ",
+                  "highlightTerms": [
+                    "شَرْطُ الْوُجُوبِ خَمْسَةٌ"
+                  ]
+                },
+                {
+                  "number": "241",
+                  "isAddition": false,
+                  "shadr": "مُضِيُّ حَوْلٍ فِي سِوَى الْمُعَشَّرِ",
+                  "ajuz": "وَالرِّبْحَ وَالنِّتَاجَ فَاحْسُبْ وَاحْشُرِ"
+                },
+                {
+                  "number": "242",
+                  "isAddition": false,
+                  "shadr": "وَفِي الْمَوَاشِي كَوْنُهَا تَسُومُ فِي",
+                  "ajuz": "أَكْثَرِ حَوْلٍ فِي سِوَاهَا تَنْتَفِي"
+                },
+                {
+                  "number": "243",
+                  "isAddition": false,
+                  "shadr": "وَالدَّيْنُ إِنْ يَنْقُصْ نِصَابًا يَمْنَعُ",
+                  "ajuz": "وُجُوبَهَا ذَا الْقَوْلُ عَنْهُمْ أَوْقَعُ",
+                  "highlightTerms": [
+                    "يَمْنَعُ",
+                    "وُجُوبَهَا"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_04_02",
+              "orderIndex": 1,
+              "globalOrder": 41,
+              "numberLabel": "02",
+              "arabicTitle": "زَكَاةُ الْإِبِلِ",
+              "indonesianSubtitle": "Zakat Unta",
+              "driveAudioFileId": "1a91tlRgi6kh23mLmqHNx7PvM5y6rfG39",
+              "drivePdfFileId": "1tanEY1zKTs2qcQYtBo78hql2p0JjFlUG",
+              "audioTitle": "02 - زكاة الإبل.mp3",
+              "baits": [
+                {
+                  "number": "244",
+                  "isAddition": false,
+                  "shadr": "فِي كُلِّ خَمْسِ إِبِلٍ فَشَاةُ",
+                  "ajuz": "لِلْخَمْسِ وَالْعِشْرِينَ فَالزَّكَاةُ",
+                  "highlightTerms": [
+                    "فَشَاةُ"
+                  ]
+                },
+                {
+                  "number": "245",
+                  "isAddition": false,
+                  "shadr": "بِنْتُ مَخَاضٍ وَلِسِتٍّ وَثَلَا",
+                  "ajuz": "ثِينَ فَبِنْتَا لِلَبُونٍ فَاجْعَلَا",
+                  "highlightTerms": [
+                    "بِنْتُ مَخَاضٍ",
+                    "فَبِنْتَا لِلَبُونٍ"
+                  ]
+                },
+                {
+                  "number": "246",
+                  "isAddition": false,
+                  "shadr": "سِتٌّ وَأَرْبَعُونَ فِيهَا حِقَّةُ",
+                  "ajuz": "إِحْدَى وَسِتُّونَ فَمُسْتَحَقَّةُ",
+                  "highlightTerms": [
+                    "حِقَّةُ"
+                  ]
+                },
+                {
+                  "number": "247",
+                  "isAddition": false,
+                  "shadr": "بِجَذَعَةٍ، سِتٌّ وَسَبْعُونَ اقْتَضَتْ",
+                  "ajuz": "بِنْتَيْ لَبُونٍ وَلِتِسْعِينَ ارْتَقَتْ",
+                  "highlightTerms": [
+                    "بِجَذَعَةٍ",
+                    "بِنْتَيْ لَبُونٍ"
+                  ]
+                },
+                {
+                  "number": "248",
+                  "isAddition": false,
+                  "shadr": "بِوَاحِدٍ فَحِقَّتَيْنِ أَثْبِتِ",
+                  "ajuz": "إِحْدَى وَعِشْرُونَ بُعَيْدَ الْمِئَةِ",
+                  "highlightTerms": [
+                    "فَحِقَّتَيْنِ"
+                  ]
+                },
+                {
+                  "number": "249",
+                  "isAddition": false,
+                  "shadr": "فِيهَا بَنَاتُ لِلَبُونٍ عَدُّهَا",
+                  "ajuz": "ثَلَاثَةٌ فَيَسْتَقِرُّ حَدُّهَا",
+                  "highlightTerms": [
+                    "بَنَاتُ لِلَبُونٍ",
+                    "ثَلَاثَةٌ"
+                  ]
+                },
+                {
+                  "number": "250",
+                  "isAddition": false,
+                  "shadr": "بِنْتُ لَبُونٍ فَرْضُ أَرْبَعِينَا",
+                  "ajuz": "وَحِقَّةٌ تُخْرَجُ عَنْ خَمْسِينَا",
+                  "highlightTerms": [
+                    "بِنْتُ لَبُونٍ",
+                    "وَحِقَّةٌ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_04_03",
+              "orderIndex": 2,
+              "globalOrder": 42,
+              "numberLabel": "03",
+              "arabicTitle": "زَكَاةُ الْبَقَرِ",
+              "indonesianSubtitle": "Zakat Sapi",
+              "driveAudioFileId": "102bFFW9f-2XysarqLmKEGJMZE6OaxGmm",
+              "drivePdfFileId": "1Do9xy8pRR26taowOF_N4KeBklAz4-H17",
+              "audioTitle": "03 - زكاة البقر.mp3",
+              "baits": [
+                {
+                  "number": "251",
+                  "isAddition": false,
+                  "shadr": "وَفِي ثَلَاثِينَ مِنَ الْأَبْقَارِ",
+                  "ajuz": "تَبِيعُ اوْ أُنْثَى عَلَى الْخِيَارِ",
+                  "highlightTerms": [
+                    "تَبِيعُ"
+                  ]
+                },
+                {
+                  "number": "252",
+                  "isAddition": false,
+                  "shadr": "وَأَرْبَعُونَ فَرْضُهَا مُسِنَّهْ",
+                  "ajuz": "فَيَسْتَقِرُّ الْفَرْضُ فِي ذِي السُّنَّهْ",
+                  "highlightTerms": [
+                    "مُسِنَّهْ"
+                  ]
+                },
+                {
+                  "number": "253",
+                  "isAddition": false,
+                  "shadr": "وَتُجْزِئُ الذُّكُورُ فِي ثَلَاثِ",
+                  "ajuz": "مَسَائِلٍ وَالْبَاقِ بِالْإِنَاثِ",
+                  "highlightTerms": [
+                    "ثَلَاثِ",
+                    "مَسَائِلٍ"
+                  ],
+                  "sectionHeading": "تَنْبِيهٌ"
+                },
+                {
+                  "number": "254",
+                  "isAddition": false,
+                  "shadr": "ابْنُ لَبُونٍ مُجْزِئٌ لِفَقْدِ",
+                  "ajuz": "بِنْتِ مَخَاضٍ وَتَبِيعًا أَبْدِ"
+                },
+                {
+                  "number": "255",
+                  "isAddition": false,
+                  "shadr": "عَنِ الثَّلَاثِينَ وَفِيمَا كَانَا",
+                  "ajuz": "نِصَابُهُ الذُّكُورَ فَهْوَ هَانَا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_04_04",
+              "orderIndex": 3,
+              "globalOrder": 43,
+              "numberLabel": "04",
+              "arabicTitle": "زَكَاةُ الْغَنَمِ",
+              "indonesianSubtitle": "Zakat Kambing / Domba",
+              "driveAudioFileId": "1nUeu41DRZPdWrhE6uQQ1URj943Ja6rrM",
+              "drivePdfFileId": "1vtplTbDzVTKLar4aJ31l4GvlA256SNpY",
+              "audioTitle": "04 - زكاة الغنم.mp3",
+              "baits": [
+                {
+                  "number": "256",
+                  "isAddition": false,
+                  "shadr": "زَكَاةُ أَرْبَعِينَ شَاةٌ مُجْزِئَهْ",
+                  "ajuz": "إِحْدَى وَعِشْرُونَ تَزِيدُ عَنْ مِئَهْ",
+                  "highlightTerms": [
+                    "شَاةٌ"
+                  ]
+                },
+                {
+                  "number": "257",
+                  "isAddition": false,
+                  "shadr": "فِيهَا اثْنَتَانِ، وَثَلَاثٌ تُلْتَزَمْ",
+                  "ajuz": "فِي وَاحِدٍ وَمِئَتَيْنِ مِنْ غَنَمْ",
+                  "highlightTerms": [
+                    "اثْنَتَانِ",
+                    "وَثَلَاثٌ"
+                  ]
+                },
+                {
+                  "number": "258",
+                  "isAddition": false,
+                  "shadr": "وَبَعْدَهَا شَاةٌ لِكُلِّ مِئَةِ",
+                  "ajuz": "وَالْوَقْصُ عَفْوٌ بَيْنَ كُلِّ عِدَّةِ",
+                  "highlightTerms": [
+                    "شَاةٌ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_04_05",
+              "orderIndex": 4,
+              "globalOrder": 44,
+              "numberLabel": "05",
+              "arabicTitle": "الْخُلْطَةُ",
+              "indonesianSubtitle": "Harta Campuran (Khulthah)",
+              "driveAudioFileId": "1DushuS28j3s8LThIZQIs0rnBPt9Mc03V",
+              "drivePdfFileId": "1WEKbb5O572vSdJQgwKmm-YQLC1pWNwva",
+              "audioTitle": "05 - الخلطة.mp3",
+              "baits": [
+                {
+                  "number": "259",
+                  "isAddition": false,
+                  "shadr": "تُؤَثِّرُ الْخُلْطَةُ فِي الْأَنْعَامِ",
+                  "ajuz": "تُجْعَلُ كَالْوَاحِدِ فِي الْأَحْكَامِ"
+                },
+                {
+                  "number": "260",
+                  "isAddition": false,
+                  "shadr": "إِنْ كَانَ مِنْ أَهْلِ الزَّكَاةِ وَاشْتُرِطْ",
+                  "ajuz": "كَذَاكَ كَوْنُ كُلِّ مَالٍ اخْتُلِطْ",
+                  "highlightTerms": [
+                    "وَاشْتُرِطْ"
+                  ]
+                },
+                {
+                  "number": "261",
+                  "isAddition": false,
+                  "shadr": "مَرْعًى مُرَاحًا أَيْ: مَبِيتًا لَيْلَا",
+                  "ajuz": "وَمَسْرَحًا وَمَحْلَبًا وَفَحْلَا"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_04_06",
+              "orderIndex": 5,
+              "globalOrder": 45,
+              "numberLabel": "06",
+              "arabicTitle": "زَكَاةُ الْخَارِجِ مِنَ الْأَرْضِ",
+              "indonesianSubtitle": "Zakat Hasil Bumi",
+              "driveAudioFileId": "12yJa0bhlyh3V0s3EdnMswsK87q-xYtbG",
+              "drivePdfFileId": "1ufc85TEapkR7n19BGm0htMnmII96hlU_",
+              "audioTitle": "06 - زكاة الخارج من الأرض.mp3",
+              "baits": [
+                {
+                  "number": "262",
+                  "isAddition": false,
+                  "shadr": "فِي كُلِّ مَا يُكَالُ ثُمَّ يُدَّخَرْ",
+                  "ajuz": "زَكَاةُ عُشْرٍ مِنْ نِصَابٍ مُعْتَبَرْ",
+                  "highlightTerms": [
+                    "زَكَاةُ عُشْرٍ"
+                  ]
+                },
+                {
+                  "number": "263",
+                  "isAddition": false,
+                  "shadr": "أَوْ نِصْفِهِ إِنْ كَانَ لِلنَّصَابِ",
+                  "ajuz": "مَؤُونَةٌ فِي السَّقْيِ كَالدُّولَابِ",
+                  "highlightTerms": [
+                    "أَوْ نِصْفِهِ"
+                  ]
+                },
+                {
+                  "number": "264",
+                  "isAddition": false,
+                  "shadr": "بِشَرْطِ مِلْكِهِ لَدَى الْوُجُوبِ",
+                  "ajuz": "لَا بَعْدُ كَاللَّقَاطِ لِلْحُبُوبِ",
+                  "highlightTerms": [
+                    "بِشَرْطِ"
+                  ]
+                },
+                {
+                  "number": "265",
+                  "isAddition": false,
+                  "shadr": "وَهُوَ ثَلَاثُمِئَةٍ مِنْ صَاعِ",
+                  "ajuz": "وَلَوْ عَلَى تَعَدُّدِ الْأَنْوَاعِ",
+                  "highlightTerms": [
+                    "ثَلَاثُمِئَةٍ"
+                  ]
+                },
+                {
+                  "number": "266",
+                  "isAddition": false,
+                  "shadr": "وَالْعُشْرُ حَتْمٌ فِي النِّصَابِ مِنْ عَسَلْ",
+                  "ajuz": "سِتِّينَ بَعْدَ مِئَةٍ رِطْلًا حَصَلْ",
+                  "highlightTerms": [
+                    "وَالْعُشْرُ"
+                  ]
+                },
+                {
+                  "number": "267",
+                  "isAddition": false,
+                  "shadr": "وَكُلُّ مَا اسْتَخْرَجَهُ مِنْ مَعْدِنِ",
+                  "ajuz": "نَقْدَيْنِ أَوْ غَيْرِهِمَا فَلْيُعْلِنِ"
+                },
+                {
+                  "number": "268",
+                  "isAddition": false,
+                  "shadr": "زَكَاتَهُ إِنْ يَبْلُغِ النِّصَابَا",
+                  "ajuz": "مِنْ دُونِ حَوْلٍ فَاقْدِرِ الْحِسَابَا"
+                },
+                {
+                  "number": "269",
+                  "isAddition": false,
+                  "shadr": "وَفِي الرِّكَازِ مُطْلَقًا خُمْسٌ وَفِي",
+                  "ajuz": "مَصَارِفِ الْفَيْءِ فَضَعْهُ وَاكْتَفِ",
+                  "highlightTerms": [
+                    "الرِّكَازِ",
+                    "خُمْسٌ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_04_07",
+              "orderIndex": 6,
+              "globalOrder": 46,
+              "numberLabel": "07",
+              "arabicTitle": "زَكَاةُ النَّقْدَيْنِ",
+              "indonesianSubtitle": "Zakat Emas dan Perak (Naqdain)",
+              "driveAudioFileId": "1TQktZ0-h6Yd8tEPf9YFQNLQObM1t4xkU",
+              "drivePdfFileId": "1KzMZlWerhcNubk9FZj1uUA7OJwZhc7K-",
+              "audioTitle": "07 - زكاة النقدين.mp3",
+              "baits": [
+                {
+                  "number": "270",
+                  "isAddition": false,
+                  "shadr": "عِشْرُونَ مِثْقَالًا نِصَابُ الذَّهَبِ",
+                  "ajuz": "وَمِئَتَا دِرْهَمٍ فِضٍّ فَاحْسُبِ",
+                  "highlightTerms": [
+                    "عِشْرُونَ مِثْقَالًا",
+                    "وَمِئَتَا دِرْهَمٍ"
+                  ]
+                },
+                {
+                  "number": "271",
+                  "isAddition": false,
+                  "shadr": "زَكَاةُ كُلٍّ رُبْعُ عُشْرٍ وَتُضَمّْ",
+                  "ajuz": "قِيمَةُ أَعْرَاضٍ إِلَيْهِمَا تُتَمّْ",
+                  "highlightTerms": [
+                    "رُبْعُ عُشْرٍ"
+                  ]
+                },
+                {
+                  "number": "272",
+                  "isAddition": false,
+                  "shadr": "وَلَا زَكَاةَ فِي مُبَاحٍ مِنْ حُلِيّْ",
+                  "ajuz": "إِعَارَةً أُعِدَّ أَوْ مُسْتَعْمَلِ",
+                  "highlightTerms": [
+                    "وَلَا زَكَاةَ"
+                  ]
+                },
+                {
+                  "number": "273",
+                  "isAddition": false,
+                  "shadr": "وَكُلُّ حِلْيَةٍ مِنَ النَّقْدَيْنِ قَدْ",
+                  "ajuz": "حُرِّمَ لِلرِّجَالِ إِلَّا مَا وَرَدْ",
+                  "highlightTerms": [
+                    "حُرِّمَ"
+                  ],
+                  "sectionHeading": "تَنْبِيهٌ"
+                },
+                {
+                  "number": "274",
+                  "isAddition": false,
+                  "shadr": "مِنْ فِضَّةٍ: قَبِيعَةٌ تَخَتُّمُ",
+                  "ajuz": "وَنَحْوُ حِلْيَةِ النِّطَاقِ فَاحْكُمُوا",
+                  "highlightTerms": [
+                    "فِضَّةٍ"
+                  ]
+                },
+                {
+                  "number": "275",
+                  "isAddition": false,
+                  "shadr": "وَذَهَبٍ: قَبِيعَةٌ وَمَا دَعَتْ",
+                  "ajuz": "ضَرُورَةٌ لَهُ كَسِنٍّ أُحْكِمَتْ",
+                  "highlightTerms": [
+                    "وَذَهَبٍ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_04_08",
+              "orderIndex": 7,
+              "globalOrder": 47,
+              "numberLabel": "08",
+              "arabicTitle": "زَكَاةُ الْعُرُوضِ",
+              "indonesianSubtitle": "Zakat Barang Dagangan",
+              "driveAudioFileId": "1V4doKK3w3BJ59ko80qWcWVM2IQv4XdkA",
+              "drivePdfFileId": "10GaaMHMZMGHZvz4LZke8NdtUaGEvipIe",
+              "audioTitle": "08 - زكاة العروض.mp3",
+              "baits": [
+                {
+                  "number": "276",
+                  "isAddition": false,
+                  "shadr": "عَرْضُ تِجَارَةٍ بِفِعْلٍ مَلَكَا",
+                  "ajuz": "يَنْوِي تِجَارَةً فَأَوْجِبِ الزَّكَا",
+                  "highlightTerms": [
+                    "فَأَوْجِبِ"
+                  ]
+                },
+                {
+                  "number": "277",
+                  "isAddition": false,
+                  "shadr": "إِنْ تَمَّ حَوْلٌ قَوِّمِ الْأَعْرَاضَ بِالْـ",
+                  "ajuz": "ـأَحَظِّ لِلْفَقِيرِ مِنْ نَقْدٍ عُقِلْ"
+                },
+                {
+                  "number": "278",
+                  "isAddition": false,
+                  "shadr": "وَأَخْرِجِ الزَّكَاةَ رُبْعَ الْعُشْرِ مِنْ",
+                  "ajuz": "قِيمَتِهِ - لَا عَيْنِهِ - فِيمَا زُكِنْ",
+                  "highlightTerms": [
+                    "رُبْعَ الْعُشْرِ"
+                  ]
+                },
+                {
+                  "number": "37",
+                  "isAddition": true,
+                  "shadr": "وَحَوْلُ نَقْدٍ مُبْدَلٍ بِعَرْضِ",
+                  "ajuz": "عَلَيْهِ يُبْنَى فَالْحِسَابُ يَمْضِي"
+                },
+                {
+                  "number": "38",
+                  "isAddition": true,
+                  "shadr": "وَهَكَذَا الْمَالُ بِجِنْسِهِ بُنِي",
+                  "ajuz": "لَا غَيْرِ جِنْسِهِ فَلَيْسَ يَنْبَنِي"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_04_09",
+              "orderIndex": 8,
+              "globalOrder": 48,
+              "numberLabel": "09",
+              "arabicTitle": "زَكَاةُ الْفِطْرِ",
+              "indonesianSubtitle": "Zakat Fitrah",
+              "driveAudioFileId": "14t7vFclrfxiEizupgLSYexkWJOUS5KrD",
+              "drivePdfFileId": "1gXyerEJNFSH0y1rz6lglvMhtTvWRkgQD",
+              "audioTitle": "09 - زكاة الفطر.mp3",
+              "baits": [
+                {
+                  "number": "279",
+                  "isAddition": false,
+                  "shadr": "وَتَلْزَمُ الْفِطْرَةُ أَيْ: صَاعٌ مِنَ الْـ",
+                  "ajuz": "ـمُقْتَاتِ كُلَّ مُسْلِمٍ لَهُ فَضَلْ",
+                  "highlightTerms": [
+                    "وَتَلْزَمُ الْفِطْرَةُ"
+                  ]
+                },
+                {
+                  "number": "280",
+                  "isAddition": false,
+                  "shadr": "عَنْ قُوتِ مَنْ يَمُونُ يَوْمَ الْعِيدِ وَالْـ",
+                  "ajuz": "ـلَيْلَةَ وَالْحَاجَاتِ مِمَّا قَدْ أَصُلْ"
+                },
+                {
+                  "number": "281",
+                  "isAddition": false,
+                  "shadr": "عَنْ نَفْسِهِ وَعَنْ مَمُونٍ مُسْلِمِ",
+                  "ajuz": "وَقْتُ وُجُوبِهَا الْغُرُوبُ فَاعْلَمِ",
+                  "highlightTerms": [
+                    "وَقْتُ وُجُوبِهَا"
+                  ]
+                },
+                {
+                  "number": "282",
+                  "isAddition": false,
+                  "shadr": "وَآتِهَا قَبْلَ صَلَاةِ الْعِيدِ",
+                  "ajuz": "وَجَازَ مِنْ يَوْمَيْنِ لَا الْمَزِيدِ",
+                  "highlightTerms": [
+                    "وَجَازَ"
+                  ]
+                },
+                {
+                  "number": "39",
+                  "isAddition": true,
+                  "shadr": "بَعْدَ الصَّلَاةِ يُكْرَهُ التَّأْخِيرُ",
+                  "ajuz": "وَبَعْدَ يَوْمِهَا قَضَا تَصِيرُ"
+                },
+                {
+                  "number": "40",
+                  "isAddition": true,
+                  "shadr": "أَصْنَافُهَا هِيَ: الشَّعِيرُ، البُرُّ",
+                  "ajuz": "كَذَا زَبِيبٌ، أَقِطٌ، وَتَمْرُ"
+                },
+                {
+                  "number": "41",
+                  "isAddition": true,
+                  "shadr": "إِنْ عَدِمَ الْخَمْسَ فَمَا يُقْتَاتُ",
+                  "ajuz": "تُعْطَى لِمَنْ تُعْطَى لَهُ الزَّكَاةُ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_04_10",
+              "orderIndex": 9,
+              "globalOrder": 49,
+              "numberLabel": "10",
+              "arabicTitle": "مُسْتَحِقُّو الزَّكَاةِ، وَمَنْ لَا يَجُوزُ دَفْعُ الزَّكَاةِ إِلَيْهِمْ",
+              "indonesianSubtitle": "Golongan Penerima Zakat dan yang Tidak Berhak",
+              "driveAudioFileId": "1_fbLX591ZC0JlqCbpaMNUlkK1nzv3-BY",
+              "drivePdfFileId": "1RdtJseOWRRCtgufsURj6dcuDZInuAHKZ",
+              "audioTitle": "10 - مستحق الزكاة ومن لا يجوز دفع الزكاة إليهم.mp3",
+              "baits": [
+                {
+                  "number": "283",
+                  "isAddition": false,
+                  "shadr": "وَمُسْتَحِقُّو الزَّكَوَاتِ قَدْ شُهِرْ",
+                  "ajuz": "أَصْنَافُهُمْ فَفِي «الْحَكِيمِ» قَدْ ذُكِرْ"
+                },
+                {
+                  "number": "284",
+                  "isAddition": false,
+                  "shadr": "لَا تُصْرَفُ الزَّكَاةُ فِي أَصْلٍ وَفِي",
+                  "ajuz": "فَرْعٍ وَعَبْدٍ وَفَقِيرٍ يَكْتَفِي"
+                },
+                {
+                  "number": "285",
+                  "isAddition": false,
+                  "shadr": "بِمُنْفِقٍ وَأَهْلِ بَيْتٍ وَمَوَا",
+                  "ajuz": "لِيهِمْ وَزَوْجٍ وَلِزَوْجَةٍ سَوَا"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nj_ibadah_05",
+          "orderIndex": 4,
+          "numberLabel": "05",
+          "arabicTitle": "كِتَابُ الصِّيَامِ",
+          "indonesianSubtitle": "Kitab Puasa",
+          "babs": [
+            {
+              "id": "nj_ibadah_05_01",
+              "orderIndex": 0,
+              "globalOrder": 50,
+              "numberLabel": "01",
+              "arabicTitle": "كِتَابُ الصِّيَامِ",
+              "indonesianSubtitle": "Pengantar Kitab Puasa",
+              "driveAudioFileId": "1nOElaot9sEL8TvDbeYl3greaf8P87VuY",
+              "drivePdfFileId": "1AGsDa_-QZQoT5HXpKJGCMRUE-OgUcn_E",
+              "audioTitle": "01 - مقدمة كتاب الصيام.mp3",
+              "baits": [
+                {
+                  "number": "286",
+                  "isAddition": false,
+                  "shadr": "الصَّوْمُ إِمْسَاكٌ عَنِ الْمُفَطِّرِ",
+                  "ajuz": "وَقْتًا مُعَيَّنًا مِنَ الْمُقْتَدِرِ",
+                  "highlightTerms": [
+                    "الصَّوْمُ"
+                  ]
+                },
+                {
+                  "number": "287",
+                  "isAddition": false,
+                  "shadr": "بِنِيَّةٍ يُفْرَضُ فِي رَمَضَانَا",
+                  "ajuz": "بِرُؤْيَةٍ أَوِ انْقِضَا شَعْبَانَا",
+                  "highlightTerms": [
+                    "يُفْرَضُ"
+                  ]
+                },
+                {
+                  "number": "42",
+                  "isAddition": true,
+                  "shadr": "أَوْ كَانَ غَيْمٌ مَانِعٌ لِلرَّائِي",
+                  "ajuz": "وَنَحْوُهُ فِي لَيْلَةِ التَّرَائِي"
+                },
+                {
+                  "number": "288",
+                  "isAddition": false,
+                  "shadr": "وَيَلْزَمُ الصِّيَامُ كُلَّ قَادِرِ",
+                  "ajuz": "مِنْ مُسْلِمٍ مُكَلَّفٍ وَحَاضِرِ",
+                  "highlightTerms": [
+                    "وَيَلْزَمُ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_05_02",
+              "orderIndex": 1,
+              "globalOrder": 51,
+              "numberLabel": "02",
+              "arabicTitle": "الْمُفَطِّرَاتُ وَالْمَكْرُوهَاتُ وَالْمَسْنُونَاتُ",
+              "indonesianSubtitle": "Pembatal, Makruh, dan Sunnah Puasa",
+              "driveAudioFileId": "1Gkdi0aoVq5yWzMqOn8wQPa16dwlLh5zH",
+              "drivePdfFileId": "1_u3uQE1hKGvK6x-VH5OOZL-1o-Pi76-N",
+              "audioTitle": "02 - المفطرات والمكروهات والمسنونات.mp3",
+              "baits": [
+                {
+                  "number": "289",
+                  "isAddition": false,
+                  "shadr": "وَكُلُّ عَيْنٍ يَدْخُلُ الْجَوْفَ سِوَى",
+                  "ajuz": "إِحْلِيلِهِ مُفَطِّرٌ عَلَى سَوَا",
+                  "highlightTerms": [
+                    "مُفَطِّرٌ"
+                  ]
+                },
+                {
+                  "number": "290",
+                  "isAddition": false,
+                  "shadr": "كَالْأَكْلِ وَالشُّرْبِ وَكَاسْتِعَاطِ",
+                  "ajuz": "وَكَاكْتِحَالٍ فَامْضِ بِاحْتِيَاطِ"
+                },
+                {
+                  "number": "291",
+                  "isAddition": false,
+                  "shadr": "وَهَكَذَا الْإِمْنَاءُ، وَالْإِمْذَاءُ",
+                  "ajuz": "بِسَبَبِ اللَّمْسِ، كَذَا اسْتِمْنَاءُ"
+                },
+                {
+                  "number": "292",
+                  "isAddition": false,
+                  "shadr": "وَالِاسْتِقَاءُ وَاحْتِجَامٌ وَحِجَا",
+                  "ajuz": "مَةٌ لِغَيْرِهِ لَدَى أُولِي الْحِجَا"
+                },
+                {
+                  "number": "293",
+                  "isAddition": false,
+                  "shadr": "وَيَفْسُدُ الصَّوْمُ بِوَطْءٍ، وَتَجِبْ",
+                  "ajuz": "كَفَّارَةٌ مِنْهُ إِذَا مَا يَرْتَكِبْ",
+                  "highlightTerms": [
+                    "وَيَفْسُدُ",
+                    "وَتَجِبْ"
+                  ]
+                },
+                {
+                  "number": "294",
+                  "isAddition": false,
+                  "shadr": "نَهَارَ رَمْضَانَ بِعِتْقٍ فَصِيَا",
+                  "ajuz": "مٍ، فَطَعَامٍ، وَالَّذِي فَاتَ اقْضِيَا"
+                },
+                {
+                  "number": "295",
+                  "isAddition": false,
+                  "shadr": "يُكْرَهُ لِلصَّائِمِ جَمْعُ الرِّيقِ مَعْ",
+                  "ajuz": "بَلْعٍ، وَذَوْقٌ لِلطَّعَامِ، أَوْ يَضَعْ",
+                  "highlightTerms": [
+                    "يُكْرَهُ"
+                  ]
+                },
+                {
+                  "number": "296",
+                  "isAddition": false,
+                  "shadr": "عِلْكًا بِفِيهِ مَاضِغًا، وَالْقُبْلَةُ",
+                  "ajuz": "وَنَحْوُهَا لِمَنْ تَثُورُ الشَّهْوَةُ"
+                },
+                {
+                  "number": "297",
+                  "isAddition": false,
+                  "shadr": "وَتَحْرُمُ الْغِيبَةُ وَالْبُهْتَانُ",
+                  "ajuz": "وَكُلُّ مَا يُعْصَى بِهِ الرَّحْمَنُ",
+                  "highlightTerms": [
+                    "وَتَحْرُمُ"
+                  ]
+                },
+                {
+                  "number": "298",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ تَعْجِيلٌ لِفِطْرٍ بِرُطَبْ",
+                  "ajuz": "فَالتَّمْرِ، فَالْمَاءِ، وَقَوْلُ الْمُسْتَحَبّْ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "299",
+                  "isAddition": false,
+                  "shadr": "تَأْخِيرُهُ السُّحُورَ، مَنْ يُشْتَمْ يَقُلْ",
+                  "ajuz": "إِنِّي لَصَائِمٌ فَهَذَا قَدْ نُقِلْ"
+                },
+                {
+                  "number": "300",
+                  "isAddition": false,
+                  "shadr": "وَأَكْثِرِ الْأَذْكَارَ وَالْقِرَاءَهْ",
+                  "ajuz": "وَكُلَّ خَيْرٍ، وَاحْذَرِ الدَّنَاءَهْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_05_03",
+              "orderIndex": 2,
+              "globalOrder": 52,
+              "numberLabel": "03",
+              "arabicTitle": "صِيَامُ التَّطَوُّعِ، وَالْأَيَّامُ الَّتِي يُكْرَهُ أَوْ يَحْرُمُ فِيهَا الصَّوْمُ",
+              "indonesianSubtitle": "Puasa Sunnah dan Hari-Hari yang Dimakruhkan atau Diharamkan Berpuasa",
+              "driveAudioFileId": "1RG_s46XZ529e8szHkIWDR793uRapIkhQ",
+              "drivePdfFileId": "1MNR8V5i7iG24jVP911BodKH6HrEewVp2",
+              "audioTitle": "03 - صيام التطوع والأيام التي يكره أو يحرم فيها الصوم.mp3",
+              "baits": [
+                {
+                  "number": "301",
+                  "isAddition": false,
+                  "shadr": "تِسْعَةُ ذِي الْحِجَّةِ صَوْمُهَا يُسَنّْ",
+                  "ajuz": "لِغَيْرِ حَاجٍّ صَوْمُ تَاسِعٍ حَسَنْ",
+                  "highlightTerms": [
+                    "يُسَنّْ"
+                  ]
+                },
+                {
+                  "number": "302",
+                  "isAddition": false,
+                  "shadr": "شَهْرُ مُحَرَّمٍ كَذَا، وَالْآكَدُ",
+                  "ajuz": "عَاشِرُهُ، فَتَاسِعٌ، ذَا وَارِدُ"
+                },
+                {
+                  "number": "303",
+                  "isAddition": false,
+                  "shadr": "أَيَّامَ بِيضٍ سِتَّ شَوَّالٍ فَصُمْ",
+                  "ajuz": "كَذَا الْخَمِيسُ، يَوْمَ الِاثْنَيْنِ تَؤُمّْ"
+                },
+                {
+                  "number": "304",
+                  "isAddition": false,
+                  "shadr": "إِفْرَادُ جُمْعَةٍ وَسَبْتٍ وَرَجَبْ",
+                  "ajuz": "بِالصَّوْمِ، وَالْوِصَالُ كُرْهٌ يُجْتَنَبْ",
+                  "highlightTerms": [
+                    "كُرْهٌ"
+                  ]
+                },
+                {
+                  "number": "305",
+                  "isAddition": false,
+                  "shadr": "وَصَوْمُ يَوْمِ الشَّكِّ ثُمَّ حُرِّمَا",
+                  "ajuz": "عِيدَانِ وَالتَّشْرِيقُ حُكْمًا حُتِّمَا",
+                  "highlightTerms": [
+                    "حُرِّمَا"
+                  ]
+                },
+                {
+                  "number": "306",
+                  "isAddition": false,
+                  "shadr": "إِلَّا لِعَادِمٍ دَمَ الْمُتْعَةِ وَالْـ",
+                  "ajuz": "ـقِرَانِ فَالصِّيَامُ فِي التَّشْرِيقِ حَلّْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_05_04",
+              "orderIndex": 3,
+              "globalOrder": 53,
+              "numberLabel": "04",
+              "arabicTitle": "الِاعْتِكَافُ",
+              "indonesianSubtitle": "I'tikaf",
+              "driveAudioFileId": "1-zDLWvIL1Sj1QB4CxtnwobwUlytL08Rq",
+              "drivePdfFileId": "1MT1C8KxaZ9U1Sd99dgZMvshq1sjp1nfO",
+              "audioTitle": "04 - الاعتكاف.mp3",
+              "baits": [
+                {
+                  "number": "307",
+                  "isAddition": false,
+                  "shadr": "لُزُومُ مَسْجِدٍ لِطَاعَةٍ رُسِمْ",
+                  "ajuz": "بِالِاعْتِكَافِ، وَيُسَنُّ فَاغْتَنِمْ",
+                  "highlightTerms": [
+                    "وَيُسَنُّ"
+                  ]
+                },
+                {
+                  "number": "308",
+                  "isAddition": false,
+                  "shadr": "بِشَرْطِ إِسْلَامٍ، وَعَقْلٍ نِيَّةِ",
+                  "ajuz": "لِغَيْرِ أُنْثَى مَسْجِدِ الْجَمَاعَةِ",
+                  "highlightTerms": [
+                    "بِشَرْطِ"
+                  ]
+                },
+                {
+                  "number": "309",
+                  "isAddition": false,
+                  "shadr": "يُبْطِلُهُ الْوَطْءُ، كَذَا الْخُرُوجُ مِنْ",
+                  "ajuz": "مَسْجِدِهِ دُونَ ضَرُورَةٍ تَعِنّْ",
+                  "highlightTerms": [
+                    "يُبْطِلُهُ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nj_ibadah_06",
+          "orderIndex": 5,
+          "numberLabel": "06",
+          "arabicTitle": "كِتَابُ الْحَجِّ",
+          "indonesianSubtitle": "Kitab Haji",
+          "babs": [
+            {
+              "id": "nj_ibadah_06_01",
+              "orderIndex": 0,
+              "globalOrder": 54,
+              "numberLabel": "01",
+              "arabicTitle": "كِتَابُ الْحَجِّ",
+              "indonesianSubtitle": "Kitab Haji (Pendahuluan)",
+              "driveAudioFileId": "1rsKXOnatWvlVFpAlGF_II-TEGp4DAGf0",
+              "drivePdfFileId": "1ZW4p8S78Z0FC8jbcyisLk9TcygDxSKYb",
+              "audioTitle": "01 - مقدمة كتاب الحج.mp3",
+              "baits": [
+                {
+                  "number": "310",
+                  "isAddition": false,
+                  "shadr": "قَصْدٌ لِمَكَّةَ لِأَنْسَاكٍ وَفِي",
+                  "ajuz": "وَقْتٍ مُعَيَّنٍ لِحَجٍّ عَرَفِ"
+                },
+                {
+                  "number": "311",
+                  "isAddition": false,
+                  "shadr": "وَعُمْرَةٌ: زِيَارَةُ الْبَيْتِ عَلَى",
+                  "ajuz": "وَجْهٍ مُخَصَّصٍ أَتَى مُفَصَّلَا",
+                  "highlightTerms": [
+                    "وَعُمْرَةٌ"
+                  ]
+                },
+                {
+                  "number": "312",
+                  "isAddition": false,
+                  "shadr": "وَيَلْزَمَانِ مُسْلِمًا حُرًّا قَدَرْ",
+                  "ajuz": "مُكَلَّفًا أَيْ: مَرَّةً لَا إِنْ نَذَرْ",
+                  "highlightTerms": [
+                    "وَيَلْزَمَانِ"
+                  ]
+                },
+                {
+                  "number": "313",
+                  "isAddition": false,
+                  "shadr": "بِشَرْطِ مَحْرَمٍ لِمَرْأَةٍ وَأَنْ",
+                  "ajuz": "يَحُجَّ عَبْدٌ وَصَبِيٌّ مِنْ سُنَنْ",
+                  "highlightTerms": [
+                    "بِشَرْطِ",
+                    "سُنَنْ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_02",
+              "orderIndex": 1,
+              "globalOrder": 55,
+              "numberLabel": "02",
+              "arabicTitle": "الْمَوَاقِيتُ",
+              "indonesianSubtitle": "Miqat-Miqat",
+              "driveAudioFileId": "1YjTSnM2ViJZhBdaMUlefqxgOja1ItBzA",
+              "drivePdfFileId": "18x-5X7bcLh1_daip1iBHA0xg4-1XO3Mt",
+              "audioTitle": "02 - المواقيت.mp3",
+              "baits": [
+                {
+                  "number": "314",
+                  "isAddition": false,
+                  "shadr": "مَكَانٌ اوْ وَقْتٌ مُعَيَّنٌ لِأَنْ",
+                  "ajuz": "يُحْرِمَ بِالْمِيقَاتِ يُسْمَى فَاعْلَمَنْ"
+                },
+                {
+                  "number": "315",
+                  "isAddition": false,
+                  "shadr": "أَمَّا مَوَاقِيتُ الْمَكَانِ فَالَّتِي",
+                  "ajuz": "جَاءَتْ بِنَصٍّ خَمْسَةٌ تَجَلَّتِ",
+                  "highlightTerms": [
+                    "مَوَاقِيتُ الْمَكَانِ",
+                    "خَمْسَةٌ"
+                  ]
+                },
+                {
+                  "number": "316",
+                  "isAddition": false,
+                  "shadr": "أَوَّلُهُنَّ: ذُو الْحُلَيْفَةِ لِمَنْ",
+                  "ajuz": "بِطَيْبَةٍ، وَالثَّانِ: جُحْفَةٌ وَعَنْ",
+                  "highlightTerms": [
+                    "ذُو الْحُلَيْفَةِ",
+                    "جُحْفَةٌ"
+                  ]
+                },
+                {
+                  "number": "317",
+                  "isAddition": false,
+                  "shadr": "مِيقَاتَ أَهْلِ الشَّامِ، رُمْ يَلَمْلَمَا",
+                  "ajuz": "مِنْ يَمَنٍ وَالْقَرْنُ أَيْضًا أُعْلِمَا",
+                  "highlightTerms": [
+                    "يَلَمْلَمَا",
+                    "وَالْقَرْنُ"
+                  ]
+                },
+                {
+                  "number": "318",
+                  "isAddition": false,
+                  "shadr": "لِأَهْلِ نَجْدٍ، ثُمَّ ذَاتُ عِرْقِ",
+                  "ajuz": "مِيقَاتُ أَنْسَاكٍ لِأَهْلِ الشَّرْقِ",
+                  "highlightTerms": [
+                    "ذَاتُ عِرْقِ"
+                  ]
+                },
+                {
+                  "number": "319",
+                  "isAddition": false,
+                  "shadr": "فَهْيَ لَهُمْ وَمَنْ بِهِمْ يَمُرُّ",
+                  "ajuz": "وَمَنْ بِدُونِهِنَّ فَالْمَقَرُّ"
+                },
+                {
+                  "number": "320",
+                  "isAddition": false,
+                  "shadr": "مَكَّةُ مِيقَاتٌ لِحَجِّ مَكِّيْ",
+                  "ajuz": "وَالْحِلُّ لِلْعُمْرَةِ دُونَ شَكِّ",
+                  "highlightTerms": [
+                    "مَكَّةُ"
+                  ]
+                },
+                {
+                  "number": "321",
+                  "isAddition": false,
+                  "shadr": "أَمَّا زَمَانُ الْحَجِّ أَيْ إِحْرَامِ",
+                  "ajuz": "بِهِ فَمِنْ شَوَّالِ كُلِّ عَامِ",
+                  "highlightTerms": [
+                    "زَمَانُ الْحَجِّ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_03",
+              "orderIndex": 2,
+              "globalOrder": 56,
+              "numberLabel": "03",
+              "arabicTitle": "أَوْجُهُ النُّسُكِ الثَّلَاثَةِ",
+              "indonesianSubtitle": "Tiga Cara Pelaksanaan Manasik",
+              "driveAudioFileId": "13HrHekkjKMyB0E9DIOmxEZjPMoDB8BdB",
+              "drivePdfFileId": "1cMm3wl4ksVfOb6SX_f2n4yE6ZC8nwjnS",
+              "audioTitle": "03 - أوجه النسك الثلاثة.mp3",
+              "baits": [
+                {
+                  "number": "322",
+                  "isAddition": false,
+                  "shadr": "تَمَتُّعٌ إِفْرَادٌ اوْ قِرَانُ",
+                  "ajuz": "أَنْسَاكُنَا بِهِنَّ تُسْتَبَانُ",
+                  "highlightTerms": [
+                    "تَمَتُّعٌ إِفْرَادٌ اوْ قِرَانُ"
+                  ]
+                },
+                {
+                  "number": "323",
+                  "isAddition": false,
+                  "shadr": "أَفْضَلُهَا تَمَتُّعٌ أَنْ يَعْتَمِرْ",
+                  "ajuz": "فِي أَشْهُرِ الْحَجِّ، فَحَجًّا يَبْتَدِرْ"
+                },
+                {
+                  "number": "324",
+                  "isAddition": false,
+                  "shadr": "وَالثَّانِ أَنْ يَبْدَأَ بِالْحَجِّ فَمَنْ",
+                  "ajuz": "يَشَأْ فَعُمْرَةٌ، وَأَمَّا مَنْ قَرَنْ"
+                },
+                {
+                  "number": "325",
+                  "isAddition": false,
+                  "shadr": "فَلْيُحْرِمَنْ حَجًّا وَعُمْرَةً مِنَ الْـ",
+                  "ajuz": "ـمِيقَاتِ، كَالْمُفْرِدِ يَأْتِي بِالْعَمَلْ"
+                },
+                {
+                  "number": "326",
+                  "isAddition": false,
+                  "shadr": "وَالدَّمُ حَتْمٌ فِي سِوَى الْإِفْرَادِ",
+                  "ajuz": "وَسُنَّ فِيهِ حَبَّذَا مِنْ زَادِ",
+                  "highlightTerms": [
+                    "حَتْمٌ",
+                    "وَسُنَّ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_04",
+              "orderIndex": 3,
+              "globalOrder": 57,
+              "numberLabel": "04",
+              "arabicTitle": "أَرْكَانُ الْحَجِّ وَالْعُمْرَةِ وَوَاجِبَاتُهُمَا وَسُنَنُهُمَا",
+              "indonesianSubtitle": "Rukun, Wajib, dan Sunah Haji serta Umrah",
+              "driveAudioFileId": "102ehB7ot0BaN36-3rJo_Dcc3bKRSwplN",
+              "drivePdfFileId": "1RBCICY0VSe8XFMFkME3uI9mw5x2xGEWl",
+              "audioTitle": "04 - أركان الحج والعمرة وواجباتهما وسننهما.mp3",
+              "baits": [
+                {
+                  "number": "327",
+                  "isAddition": false,
+                  "shadr": "لِلْحَجِّ أَرْكَانٌ وَوَاجِبَاتُ",
+                  "ajuz": "وَسُنَنٌ كَذَاكَ مَحْظُورَاتُ"
+                },
+                {
+                  "number": "328",
+                  "isAddition": false,
+                  "shadr": "فَالرُّكْنُ مَا لَا بُدَّ مِنْ فِعْلٍ وَلَا",
+                  "ajuz": "يَجْبُرُهُ دَمٌ، فَأَرْبَعًا جَلَا",
+                  "highlightTerms": [
+                    "فَالرُّكْنُ",
+                    "فَأَرْبَعًا"
+                  ]
+                },
+                {
+                  "number": "329",
+                  "isAddition": false,
+                  "shadr": "وَهُنَّ: إِحْرَامٌ، وُقُوفٌ، وَطَوَا",
+                  "ajuz": "فُ لِإِفَاضَةٍ، وَسَعْيٌ ذِي سَوَا",
+                  "highlightTerms": [
+                    "وَهُنَّ"
+                  ]
+                },
+                {
+                  "number": "330",
+                  "isAddition": false,
+                  "shadr": "وَوَاجِبٌ مَا فِعْلُهُ مُحَتَّمُ",
+                  "ajuz": "فِي تَرْكِ شَيْءٍ مِنْهُ يَلْزَمُ الدَّمُ",
+                  "highlightTerms": [
+                    "وَوَاجِبٌ"
+                  ]
+                },
+                {
+                  "number": "331",
+                  "isAddition": false,
+                  "shadr": "وَهُنَّ: إِحْرَامٌ مِنَ الْمِيقَاتِ",
+                  "ajuz": "وَالْمُكْثُ لِلْغُرُوبِ فِي عَرَفَاتِ",
+                  "highlightTerms": [
+                    "وَهُنَّ"
+                  ]
+                },
+                {
+                  "number": "332",
+                  "isAddition": false,
+                  "shadr": "مَبِيتُ لَيْلِ النَّحْرِ بِالْمُزْدَلِفَهْ",
+                  "ajuz": "وَبِمِنًى لَيَالِيًا مُشَرَّفَهْ"
+                },
+                {
+                  "number": "333",
+                  "isAddition": false,
+                  "shadr": "رَمْيُ جِمَارٍ حَلْقُ رَأْسٍ وَكَذَا",
+                  "ajuz": "وَدَاعُهُ فَهُنَّ سَبْعٌ تُحْتَذَى",
+                  "highlightTerms": [
+                    "فَهُنَّ سَبْعٌ"
+                  ]
+                },
+                {
+                  "number": "334",
+                  "isAddition": false,
+                  "shadr": "وَمَا سِوَى الْأَرْكَانِ وَالْوَاجِبِ مِنْ",
+                  "ajuz": "أَعْمَالِ حَجٍّ سُنَنٌ فَلَا تَهِنْ",
+                  "highlightTerms": [
+                    "سُنَنٌ"
+                  ]
+                },
+                {
+                  "number": "335",
+                  "isAddition": false,
+                  "shadr": "أَرْكَانُ عُمْرَةٍ: هِيَ الْإِحْرَامُ",
+                  "ajuz": "طَوَافُهُ وَالسَّعْيُ ذَا تَمَامُ",
+                  "highlightTerms": [
+                    "أَرْكَانُ عُمْرَةٍ"
+                  ]
+                },
+                {
+                  "number": "336",
+                  "isAddition": false,
+                  "shadr": "وَوَاجِبَاتُ الْعُمْرَةِ: الْمِيقَاتُ",
+                  "ajuz": "وَالْحَلْقُ ثُمَّ الْبَاقِ مَنْدُوبَاتُ",
+                  "highlightTerms": [
+                    "وَوَاجِبَاتُ الْعُمْرَةِ",
+                    "مَنْدُوبَاتُ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_05",
+              "orderIndex": 4,
+              "globalOrder": 58,
+              "numberLabel": "05",
+              "arabicTitle": "الْإِحْرَامُ وَسُنَنُهُ وَمَحْظُورَاتُهُ",
+              "indonesianSubtitle": "Ihram, Sunah-Sunahnya, dan Larangan-Larangannya",
+              "driveAudioFileId": "1ja2uyG0EQNVmJBtDo2WDI16bBNENfLKJ",
+              "drivePdfFileId": "1Fz_yf94l6ykSUy9a8W9aPDuUFuN0MiZq",
+              "audioTitle": "05 - الإحرام وسننه ومحظوراته.mp3",
+              "baits": [
+                {
+                  "number": "337",
+                  "isAddition": false,
+                  "shadr": "وَنِيَّةُ الدُّخُولِ فِي الْحَجِّ أَوِ الْـ",
+                  "ajuz": "ـعُمْرَةِ ذَا الْإِحْرَامُ حَدُّهُ عُقِلْ"
+                },
+                {
+                  "number": "338",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ غُسْلٌ وَتَنَظُّفٌ كَذَا",
+                  "ajuz": "تَطَيُّبٌ تَجَرُّدٌ ثُمَّ خُذَا",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "339",
+                  "isAddition": false,
+                  "shadr": "وَالْبَسْ إِزَارًا وَرِدَاءً أَبْيَضَا",
+                  "ajuz": "وَصَلِّ رَكْعَتَيْنِ أَوْ مَا افْتُرِضَا"
+                },
+                {
+                  "number": "340",
+                  "isAddition": false,
+                  "shadr": "وَبَعْدَهَا أَحْرِمْ لِخَوْفِ الضَّرَرِ",
+                  "ajuz": "فَاشْرِطْ تَحَلُّلًا، وَلَبِّ وَاجْهَرِ"
+                },
+                {
+                  "number": "341",
+                  "isAddition": false,
+                  "shadr": "بِسَبَبِ الْإِحْرَامِ ذَا مِنْ حَظْرِ",
+                  "ajuz": "إِزَالَةٌ مِنْ شَعْرٍ اوْ مِنْ ظُفْرِ",
+                  "highlightTerms": [
+                    "حَظْرِ"
+                  ]
+                },
+                {
+                  "number": "342",
+                  "isAddition": false,
+                  "shadr": "تَطَيُّبٌ، صَيْدٌ، نِكَاحٌ، وَطْءُ",
+                  "ajuz": "كَذَا دَوَاعِيهِ، وَخُصَّ الْمَرْءُ",
+                  "highlightTerms": [
+                    "وَخُصَّ الْمَرْءُ"
+                  ]
+                },
+                {
+                  "number": "343",
+                  "isAddition": false,
+                  "shadr": "بِسَتْرِ رَأْسٍ وَمَخِيطٍ وَكَذَا",
+                  "ajuz": "تَجْتَنِبُ الْأُنْثَى أُمُورًا فَخُذَا",
+                  "highlightTerms": [
+                    "تَجْتَنِبُ الْأُنْثَى"
+                  ]
+                },
+                {
+                  "number": "344",
+                  "isAddition": false,
+                  "shadr": "تَغْطِيَةَ الْوَجْهِ وَنَحْوَ بُرْقُعِ",
+                  "ajuz": "وَلُبْسَ قُفَّازَيْنِ أَيْضًا فَامْنَعِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_06",
+              "orderIndex": 5,
+              "globalOrder": 59,
+              "numberLabel": "06",
+              "arabicTitle": "الْفِدْيَةُ",
+              "indonesianSubtitle": "Fidyah",
+              "driveAudioFileId": "1OggaVwGGzjxXYv2YqDUBbcFA01OAs0eR",
+              "drivePdfFileId": "1y-yUEPRNfXjeoozTdwr4Vgs-ZyWsh2Uv",
+              "audioTitle": "06 - الفدية.mp3",
+              "baits": [
+                {
+                  "number": "345",
+                  "isAddition": false,
+                  "shadr": "وَفِدْيَةٌ فِي فِعْلِ مَحْظُورٍ تَجِبْ:",
+                  "ajuz": "فِي وَطْئِهِ بَدَنَةٌ قَدِ ارْتُكِبْ",
+                  "highlightTerms": [
+                    "تَجِبْ"
+                  ]
+                },
+                {
+                  "number": "346",
+                  "isAddition": false,
+                  "shadr": "إِثْمٌ وَإِفْسَادٌ وَفِدْيَةٌ قَضَا",
+                  "ajuz": "إِتْمَامُ مَا أَفْسَدَ، خَمْسٌ تُقْتَضَى",
+                  "highlightTerms": [
+                    "خَمْسٌ"
+                  ]
+                },
+                {
+                  "number": "43",
+                  "isAddition": true,
+                  "shadr": "وَتِلْكَ قَبْلَ أَوَّلِ التَّحَلُّلِ",
+                  "ajuz": "وَبَعْدَهُ شَاةٌ وَغَيْرُ مُبْطِلِ"
+                },
+                {
+                  "number": "347",
+                  "isAddition": false,
+                  "shadr": "فِي الصَّيْدِ مِثْلٌ. فِي سِوَاهُمَا الْزَمَا",
+                  "ajuz": "إِمَّا صِيَامًا أَوْ طَعَامًا أَوْ دَمَا"
+                },
+                {
+                  "number": "44",
+                  "isAddition": true,
+                  "shadr": "وَالصَّوْمُ ذَا ثَلَاثَةُ الْأَيَّامِ",
+                  "ajuz": "وَسِتَّةً يُطْعِمُ فِي الْإِطْعَامِ"
+                },
+                {
+                  "number": "45",
+                  "isAddition": true,
+                  "shadr": "وَالدَّمُ شَاةٌ، وَيَجُوزُ مِنْ بَقَرْ",
+                  "ajuz": "وَإِبِلٍ سُبْعٌ، بِذَبْحٍ مُعْتَبَرْ"
+                },
+                {
+                  "number": "46",
+                  "isAddition": true,
+                  "shadr": "فِي الصَّيْدِ مِثْلٌ أَوْ طَعَامٌ أَوْ صِيَامْ",
+                  "ajuz": "مَا لَيْسَ ذَا مِثْلٍ فَصَوْمٌ أَوْ طَعَامْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_07",
+              "orderIndex": 6,
+              "globalOrder": 60,
+              "numberLabel": "07",
+              "arabicTitle": "الطَّوَافُ وَالسَّعْيُ وَوَاجِبَاتُهُمَا وَسُنَنُهُمَا",
+              "indonesianSubtitle": "Thawaf, Sa'i, Wajib-Wajib, dan Sunah-Sunah Keduanya",
+              "driveAudioFileId": "1ehT3WskiW62KLQQNULGyCusgsUczg3vS",
+              "drivePdfFileId": "1Y5xo2ZKqQZDM_uZavpeVLfOskJs-IGrq",
+              "audioTitle": "07 - الطواف والسعي وواجباتهما وسننهما.mp3",
+              "baits": [
+                {
+                  "number": "348",
+                  "isAddition": false,
+                  "shadr": "وَادْخُلْ إِلَى مَكَّةَ مِنْ أَعْلَى وَرُمْ",
+                  "ajuz": "بَابَ بَنِي شَيْبَةَ مِنْ تِلْكَ الْحُرُمْ"
+                },
+                {
+                  "number": "349",
+                  "isAddition": false,
+                  "shadr": "وَقَدِّمِ الْيُمْنَى وَقُلْ مَا وَرَدَا",
+                  "ajuz": "ثُمَّ طَوَافَ الْبَيْتِ سَبْعًا فَاعْمِدَا"
+                },
+                {
+                  "number": "350",
+                  "isAddition": false,
+                  "shadr": "وَشَرْطُهُ: بَدْءٌ بِرُكْنِ الْحَجَرِ",
+                  "ajuz": "وَنِيَّةٌ، وَجَعْلُهُ فِي الْأَيْسَرِ",
+                  "highlightTerms": [
+                    "وَشَرْطُهُ"
+                  ]
+                },
+                {
+                  "number": "351",
+                  "isAddition": false,
+                  "shadr": "وَالطُّهْرُ وَالسَّتْرُ تَمَامُ السَّبْعَةِ",
+                  "ajuz": "مِنْ غَيْرِ أَنْ يَدْخُلَهُ فِي الطَّوْفَةِ"
+                },
+                {
+                  "number": "352",
+                  "isAddition": false,
+                  "shadr": "وَوَالِ ثُمَّ سُنَّ تَقْبِيلُ الْحَجَرْ",
+                  "ajuz": "كَذَا اسْتِلَامُهُ وَإِلَّا فَلْيُشِرْ",
+                  "highlightTerms": [
+                    "سُنَّ"
+                  ]
+                },
+                {
+                  "number": "353",
+                  "isAddition": false,
+                  "shadr": "كَذَا اسْتِلَامُ رُكْنِهِ الْيَمَانِيْ",
+                  "ajuz": "وَالذِّكْرُ وَالدُّعَا عَلَى الْهَوَانِ"
+                },
+                {
+                  "number": "354",
+                  "isAddition": false,
+                  "shadr": "وَرَمَلٌ مَعَ اضْطِبَاعٍ إِنْ يَطُفْ",
+                  "ajuz": "قُدُومًا اوْ لِعُمْرَةٍ حَيْثُ لَطُفْ"
+                },
+                {
+                  "number": "355",
+                  "isAddition": false,
+                  "shadr": "وَرَكْعَتَانِ بَعْدَهَا وَالْأَفْضَلُ",
+                  "ajuz": "خَلْفَ الْمَقَامِ فَلِسَعْيٍ يُقْبِلُ"
+                },
+                {
+                  "number": "356",
+                  "isAddition": false,
+                  "shadr": "وَشَرْطُهُ: بَدْءٌ مِنَ الصَّفَا مَعَ الْـ",
+                  "ajuz": "ـإِكْمَالِ سَبْعًا وَوِلَاءٌ وَوَصَلْ",
+                  "highlightTerms": [
+                    "وَشَرْطُهُ"
+                  ]
+                },
+                {
+                  "number": "357",
+                  "isAddition": false,
+                  "shadr": "أَسْفَلَ ذَيْنِ الْجَبَلَيْنِ وَنُدِبْ",
+                  "ajuz": "صُعُودُهُ شَيْئًا وَذِكْرٌ اسْتُحِبْ",
+                  "highlightTerms": [
+                    "وَنُدِبْ",
+                    "اسْتُحِبْ"
+                  ]
+                },
+                {
+                  "number": "358",
+                  "isAddition": false,
+                  "shadr": "طَهَارَةٌ سِتَارَةٌ وَهَرْوَلَهْ",
+                  "ajuz": "أَيْ لِلذُّكُورِ وَدُعَاءٌ طَوَّلَهْ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_08",
+              "orderIndex": 7,
+              "globalOrder": 61,
+              "numberLabel": "08",
+              "arabicTitle": "أَعْمَالُ الْحَجِّ: الْوُقُوفُ وَمَا بَعْدَهُ",
+              "indonesianSubtitle": "Amalan Haji: Wuquf dan Setelahnya",
+              "driveAudioFileId": "1ZsrL19NmVj_WlQ7rXw1_BxrPYZ-U-JQx",
+              "drivePdfFileId": "15bE2BEcCVRRIbm56Vd4ovZvJeODlQ-QQ",
+              "audioTitle": "08 - أعمال الحج الوقوف وما بعده.mp3",
+              "baits": [
+                {
+                  "number": "359",
+                  "isAddition": false,
+                  "shadr": "فَلْيَتَحَلَّلْ ذُو تَمَتُّعٍ وَفِي",
+                  "ajuz": "تَرْوِيَةٍ يُحْرِمُ حَجًّا وَيَفِي"
+                },
+                {
+                  "number": "360",
+                  "isAddition": false,
+                  "shadr": "مِنًى وَيَوْمَ تَاسِعٍ إِذَا طَلَعْ",
+                  "ajuz": "شَمْسٌ يَسِيرُ لِلْوُقُوفِ وَاجْتَمَعْ"
+                },
+                {
+                  "number": "361",
+                  "isAddition": false,
+                  "shadr": "وَوَقْتُهُ: مِنْ فَجْرِ يَوْمِ عَرَفَهْ",
+                  "ajuz": "لِفَجْرِ نَحْرٍ يَتَحَرَّى مَوْقِفَهْ",
+                  "highlightTerms": [
+                    "وَوَقْتُهُ"
+                  ]
+                },
+                {
+                  "number": "362",
+                  "isAddition": false,
+                  "shadr": "وَيُجْزِئُ الْقَلِيلُ مِنْ وَقْتٍ مَعَ الْـ",
+                  "ajuz": "ـإِحْرَامِ إِنْ كَانَ لِحَجٍّ قَدْ أَهَلْ",
+                  "highlightTerms": [
+                    "وَيُجْزِئُ"
+                  ]
+                },
+                {
+                  "number": "363",
+                  "isAddition": false,
+                  "shadr": "وَوَاجِبٌ إِلَى الْغُرُوبِ وَنُدِبْ",
+                  "ajuz": "جَمْعُ الصَّلَاتَيْنِ بُعَيْدَ مَا خُطِبْ",
+                  "highlightTerms": [
+                    "وَوَاجِبٌ",
+                    "وَنُدِبْ"
+                  ]
+                },
+                {
+                  "number": "364",
+                  "isAddition": false,
+                  "shadr": "وَيُكْثِرُ الدُّعَاءَ وَاسْتِغْفَارَا",
+                  "ajuz": "وَيُظْهِرُ الْخُشُوعَ وَافْتِقَارَا"
+                },
+                {
+                  "number": "365",
+                  "isAddition": false,
+                  "shadr": "وَسِرْ عَلَى اسْتِكَانَةٍ لِلْجَمْعِ",
+                  "ajuz": "صَلِّ الْعِشَاءَيْنِ بِهَا بِالْجَمْعِ"
+                },
+                {
+                  "number": "366",
+                  "isAddition": false,
+                  "shadr": "فَبِتْ لِفَجْرٍ وَاذْكُرَنْ بِمَشْعَرِ",
+                  "ajuz": "وَالدَّفْعَ قَبْلَ نِصْفِ لَيْلٍ فَاحْظُرِ",
+                  "highlightTerms": [
+                    "فَاحْظُرِ"
+                  ]
+                },
+                {
+                  "number": "367",
+                  "isAddition": false,
+                  "shadr": "وَيَوْمَ نَحْرٍ ارْمِ وَانْحَرْ وَاحْلِقِ",
+                  "ajuz": "وَطُفْ وَذَا التَّرْتِيبُ نَدْبٌ فَارْفُقِ",
+                  "highlightTerms": [
+                    "نَدْبٌ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_09",
+              "orderIndex": 8,
+              "globalOrder": 62,
+              "numberLabel": "09",
+              "arabicTitle": "آدَابُ الرَّمْيِ وَالْمَبِيتِ",
+              "indonesianSubtitle": "Adab Melempar Jumrah dan Mabit",
+              "driveAudioFileId": "1reLW504XiAyxrwx-UNb7zYlin5Nbf0Kd",
+              "drivePdfFileId": "1V9PbsDNfXDL1WYJ8J3QzVQPBGCyQdwjy",
+              "audioTitle": "09 - آداب الرمي والمبيت.mp3",
+              "baits": [
+                {
+                  "number": "368",
+                  "isAddition": false,
+                  "shadr": "وَاشْرِطْ لِرَمْيٍ سَبْعَةً بِحَجَرِ",
+                  "ajuz": "فِي نَفْسِ مَرْمًى وَبِوَقْتٍ وَطَرِيْ",
+                  "highlightTerms": [
+                    "وَاشْرِطْ لِرَمْيٍ سَبْعَةً"
+                  ]
+                },
+                {
+                  "number": "369",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ تَكْبِيرٌ بِكُلِّ رَمْيَةِ",
+                  "ajuz": "رَفْعُ يَدٍ وَالْقَطْعُ عَنْ تَلْبِيَةِ",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "370",
+                  "isAddition": false,
+                  "shadr": "وَاسْتَقْبِلِ الْقِبْلَةَ قِيلَ: اجْعَلْ مِنَى",
+                  "ajuz": "عَنِ الْيَمِينِ وَارْمِهَا دُونَ عَنَا"
+                },
+                {
+                  "number": "371",
+                  "isAddition": false,
+                  "shadr": "بَيْنَ طُلُوعِ الشَّمْسِ وَالزَّوَالِ",
+                  "ajuz": "أَوْلَى وَلَا يَجُوزُ فِي اللَّيَالِي",
+                  "highlightTerms": [
+                    "وَلَا يَجُوزُ"
+                  ]
+                },
+                {
+                  "number": "372",
+                  "isAddition": false,
+                  "shadr": "أَوَّلُ وَقْتِ الرَّمْيِ وَالطَّوَافِ",
+                  "ajuz": "مِنْ لَيْلَةِ النَّحْرِ بِالِانْتِصَافِ"
+                },
+                {
+                  "number": "373",
+                  "isAddition": false,
+                  "shadr": "وَالرَّمْيُ فِي أَيَّامِ تَشْرِيقٍ كَمَا",
+                  "ajuz": "وَصَفْتُ لَكِنِ اجْعَلَنَّهُ مُحَتَّمَا",
+                  "highlightTerms": [
+                    "مُحَتَّمَا"
+                  ]
+                },
+                {
+                  "number": "374",
+                  "isAddition": false,
+                  "shadr": "بَعْدَ الزَّوَالِ رَتِّبِ الْجِمَارَا",
+                  "ajuz": "وَحُقَّ رَمْيُ كُلِّهَا نَهَارَا"
+                },
+                {
+                  "number": "375",
+                  "isAddition": false,
+                  "shadr": "وَانْدُبْ دُعَاءً بَعْدَ الْأُولَيَيْنِ",
+                  "ajuz": "وَاسْتَقْبِلِ الْقِبْلَةَ عِنْدَ تَيْنِ",
+                  "highlightTerms": [
+                    "وَانْدُبْ"
+                  ]
+                },
+                {
+                  "number": "376",
+                  "isAddition": false,
+                  "shadr": "وَبِتْ بِهَا لَيَالِيَ التَّشْرِيقِ أَوْ",
+                  "ajuz": "عَجِّلْ بِيَوْمَيْنِ عَلَى شَرْطٍ رَأَوْا"
+                },
+                {
+                  "number": "47",
+                  "isAddition": true,
+                  "shadr": "وَالشَّرْطُ أَنْ يَخْرُجَ قَبْلَ الْمَغْرِبِ",
+                  "ajuz": "فَإِنْ يَفُتْهُ فَالْمَبِيتُ أَوْجِبِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_10",
+              "orderIndex": 9,
+              "globalOrder": 63,
+              "numberLabel": "10",
+              "arabicTitle": "التَّحَلُّلُ",
+              "indonesianSubtitle": "Tahallul",
+              "driveAudioFileId": "1YELyZbfa4isUp59SL229achYaxWxy0Cz",
+              "drivePdfFileId": "1HEomvteAt6jLRI97rhntWhR0vhC60yuj",
+              "audioTitle": "10 - التحلل.mp3",
+              "baits": [
+                {
+                  "number": "377",
+                  "isAddition": false,
+                  "shadr": "بِفِعْلِ شَيْئَيْنِ مِنَ الثَّلَاثِ",
+                  "ajuz": "يَحِلُّ كُلُّ مَا سِوَى الْإِنَاثِ",
+                  "highlightTerms": [
+                    "شَيْئَيْنِ مِنَ الثَّلَاثِ",
+                    "يَحِلُّ"
+                  ]
+                },
+                {
+                  "number": "378",
+                  "isAddition": false,
+                  "shadr": "رَمْيٌ وَحَلْقٌ وَطَوَافُ الْفَرْضِ",
+                  "ajuz": "- بِالسَّعْيِ إِنْ كَانَ - وَحِينَ تَقْضِي"
+                },
+                {
+                  "number": "379",
+                  "isAddition": false,
+                  "shadr": "ثَالِثَهَا بِهِ تَحَلُّلٌ كَمَلْ",
+                  "ajuz": "وَكُلُّ مَحْظُورٍ بِذَاكَ يُسْتَحَلْ",
+                  "highlightTerms": [
+                    "ثَالِثَهَا",
+                    "مَحْظُورٍ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_11",
+              "orderIndex": 10,
+              "globalOrder": 64,
+              "numberLabel": "11",
+              "arabicTitle": "الْهَدْيُ وَالْفِدْيَةُ وَالْأُضْحِيَّةُ",
+              "indonesianSubtitle": "Hadyu, Fidyah, dan Udhiyah (Kurban)",
+              "driveAudioFileId": "1Davmauq-M181H2o539BeyWLOIG9eARM0",
+              "drivePdfFileId": "1NnB46Ku6WlitN-IFMwz8Ls3QAE-w_o3C",
+              "audioTitle": "11 - الهدي والفدية والأضحية.mp3",
+              "baits": [
+                {
+                  "number": "380",
+                  "isAddition": false,
+                  "shadr": "الْهَدْيُ وَالْفِدْيَةُ وَالْأُضْحِيَّةُ",
+                  "ajuz": "جَذْعَةُ ضَأْنٍ غَيْرُهَا ثَنِيَّةُ"
+                },
+                {
+                  "number": "381",
+                  "isAddition": false,
+                  "shadr": "عَنْ وَاحِدٍ شَاةٌ وَغَيْرُهَا كَفَى",
+                  "ajuz": "عَنْ سَبْعَةٍ كَمَا رَوَوْا عَنْ مُصْطَفَى"
+                },
+                {
+                  "number": "382",
+                  "isAddition": false,
+                  "shadr": "لَا تُجْزِئُ الْعَوْرَاءُ وَالْعَجْفَاءُ",
+                  "ajuz": "وَلَا مَرِيضَةٌ وَلَا الْعَرْجَاءُ",
+                  "highlightTerms": [
+                    "لَا تُجْزِئُ"
+                  ]
+                },
+                {
+                  "number": "383",
+                  "isAddition": false,
+                  "shadr": "أَيْضًا وَلَا الْهَتْمَاءُ وَالْجَدَّاءُ",
+                  "ajuz": "كَذَاكَ عَضْبَاءُ فَذِي سَوَاءُ"
+                },
+                {
+                  "number": "384",
+                  "isAddition": false,
+                  "shadr": "وَتُجْزِئُ الْبَتْرَاءُ وَالْجَمَّاءُ وَالْـ",
+                  "ajuz": "ـخَصِيُّ وَالْمَقْطُوعُ أُذْنًا وَهْوَ قَلْ",
+                  "highlightTerms": [
+                    "وَتُجْزِئُ"
+                  ]
+                },
+                {
+                  "number": "385",
+                  "isAddition": false,
+                  "shadr": "وَوَقْتُ ذَبْحٍ مِنْ صَلَاةِ الْعِيدِ لِلْـ",
+                  "ajuz": "ـيَوْمَيْنِ. عَنْهُ: ثَالِثٌ أَيْضًا قُبِلْ"
+                },
+                {
+                  "number": "386",
+                  "isAddition": false,
+                  "shadr": "وَسُنَّ لِلْوَالِدِ أَنْ يَعُقَّا",
+                  "ajuz": "عَنْ كُلِّ مَوْلُودٍ وَإِنْ يَشُقَّا",
+                  "highlightTerms": [
+                    "وَسُنَّ"
+                  ]
+                },
+                {
+                  "number": "387",
+                  "isAddition": false,
+                  "shadr": "لِسَابِعٍ أَوْ يَوْمَ رَابِعَ عَشَرْ",
+                  "ajuz": "أَوْ وَاحِدٍ عِشْرِينَ ثُمَّ مَا يَسُرْ"
+                },
+                {
+                  "number": "388",
+                  "isAddition": false,
+                  "shadr": "عَنْ ذَكَرٍ شَاتَيْنِ وَالصَّبِيَّةِ",
+                  "ajuz": "شَاةً وَفِي الْأَحْكَامِ كَالْأُضْحِيَّةِ"
+                },
+                {
+                  "number": "389",
+                  "isAddition": false,
+                  "shadr": "لَكِنَّهَا لَا تُجْزِئُ الشِّرْكَةُ فِي",
+                  "ajuz": "دَمٍ وَلَا تَكْسِرْ عِظَامَهَا تَفِي",
+                  "highlightTerms": [
+                    "لَا تُجْزِئُ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_06_12",
+              "orderIndex": 11,
+              "globalOrder": 65,
+              "numberLabel": "12",
+              "arabicTitle": "الْفَوَاتُ وَالْإِحْصَارُ",
+              "indonesianSubtitle": "Luput (Fawat) dan Terhalang (Ihshar)",
+              "driveAudioFileId": "1Dqrz5Lm8zCqR1lNjd-bPGcEnbKb0cmI6",
+              "drivePdfFileId": "15UGxiaCMrNnyC1651gp-IYy-uRTojZcX",
+              "audioTitle": "12 - الفوات والإحصار.mp3",
+              "baits": [
+                {
+                  "number": "390",
+                  "isAddition": false,
+                  "shadr": "مَنْ فَاتَهُ الْوُقُوفُ فَاتَ الْحَجُّ فَلْـ",
+                  "ajuz": "ـيُكْمِلْ بِعُمْرَةٍ، وَيَقْضِي مَا بَطَلْ"
+                },
+                {
+                  "number": "391",
+                  "isAddition": false,
+                  "shadr": "وَلْيَفْدِ مَا لَمْ يَشْتَرِطْ فَلَا افْتِدَا",
+                  "ajuz": "كَالصَّدِّ عَنْ وُقُوفِهِ لَوْ وُجِدَا"
+                },
+                {
+                  "number": "392",
+                  "isAddition": false,
+                  "shadr": "وَإِنْ يَكُنْ صَدٌّ عَنِ الْبَيْتِ وَقَدْ",
+                  "ajuz": "أَحْرَمَ فَالْحِلُّ بِذَبْحٍ إِنْ وَجَدْ"
+                },
+                {
+                  "number": "393",
+                  "isAddition": false,
+                  "shadr": "فَاقِدُهُ يَصُومُ عَشْرًا ثُمَّ حَلّْ",
+                  "ajuz": "إِنْ يَشْتَرِطْ فَالْحِلُّ بِالْمَجَّانِ حَلّْ"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nj_ibadah_07",
+          "orderIndex": 6,
+          "numberLabel": "07",
+          "arabicTitle": "كِتَابُ الْجِهَادِ",
+          "indonesianSubtitle": "Kitab Jihad",
+          "babs": [
+            {
+              "id": "nj_ibadah_07_01",
+              "orderIndex": 0,
+              "globalOrder": 66,
+              "numberLabel": "01",
+              "arabicTitle": "كِتَابُ الْجِهَادِ",
+              "indonesianSubtitle": "Pengantar Kitab Jihad",
+              "driveAudioFileId": "1CSVajqlJ3ZNxfov6kD2Yo8Fx6VyI4NPb",
+              "drivePdfFileId": "1RwnPMiCSSXcCdZ3ok3IlqVjjHR9TMZ3V",
+              "audioTitle": "01 - مقدمة كتاب الجهاد.mp3",
+              "baits": [
+                {
+                  "number": "394",
+                  "isAddition": false,
+                  "shadr": "قِتَالُ كُفَّارٍ هُوَ الْجِهَادُ",
+                  "ajuz": "فَرْضُ كِفَايَةٍ وَلَكِنْ زَادُوا",
+                  "highlightTerms": [
+                    "فَرْضُ كِفَايَةٍ"
+                  ]
+                },
+                {
+                  "number": "395",
+                  "isAddition": false,
+                  "shadr": "مَوَاضِعًا فَفَرْضُ عَيْنٍ إِنْ حَضَرْ",
+                  "ajuz": "صَفًّا أَوِ اسْتِنْفَارُهُ كَانَ اسْتَقَرّْ",
+                  "highlightTerms": [
+                    "فَفَرْضُ عَيْنٍ"
+                  ]
+                },
+                {
+                  "number": "396",
+                  "isAddition": false,
+                  "shadr": "أَوْ نَزَلَ الْعَدُوُّ فِي بِلَادِهِ",
+                  "ajuz": "أَقْبِلْ - وَلَا عُذْرَ - عَلَى جِهَادِهِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_07_02",
+              "orderIndex": 1,
+              "globalOrder": 67,
+              "numberLabel": "02",
+              "arabicTitle": "الْغَنِيمَةُ وَالْفَيْءُ وَقِسْمَتُهَا",
+              "indonesianSubtitle": "Ghanimah, Fai', dan Pembagiannya",
+              "driveAudioFileId": "1MMqHQqvjrUZTimVaSWrPbDkFBA4UtrQS",
+              "drivePdfFileId": "1ivmuId09pznkVKa0aWbhZaEf5GdUGw__",
+              "audioTitle": "02 - الغنيمة والفيء وقسمتها.mp3",
+              "baits": [
+                {
+                  "number": "397",
+                  "isAddition": false,
+                  "shadr": "وَكُلُّ مَالٍ نِيلَ مِنْ حَرْبِيِّ",
+                  "ajuz": "بِالْقَهْرِ وَالتَّقَاتُلِ الْقَوِيِّ"
+                },
+                {
+                  "number": "398",
+                  "isAddition": false,
+                  "shadr": "فَهْوَ غَنِيمَةٌ وَإِنْ كَانَ حَصَلْ",
+                  "ajuz": "مِنْ دُونِ قَهْرٍ فَهْوَ فَيْءٌ قَدْ وَصَلْ",
+                  "highlightTerms": [
+                    "غَنِيمَةٌ",
+                    "فَيْءٌ"
+                  ]
+                },
+                {
+                  "number": "399",
+                  "isAddition": false,
+                  "shadr": "وَاقْسِمْ غَنِيمَةً عَلَى مَنْ يَسْتَحِقّْ",
+                  "ajuz": "مُرَتَّبًا مُرَاعِيًا لِمَنْ يَحِقّْ"
+                },
+                {
+                  "number": "400",
+                  "isAddition": false,
+                  "shadr": "أَخْرِجْ مَؤُونَةً لِنَحْوِ الْحِفْظِ",
+                  "ajuz": "فَسَلَبًا وَنَحْوَهُ مِنْ حَظِّ"
+                },
+                {
+                  "number": "401",
+                  "isAddition": false,
+                  "shadr": "وَالْبَاقِيَ اقْسِمْ خَمْسَةً، وَخُمْسَهَا",
+                  "ajuz": "قَسِّمْهُ خَمْسَةً وَحَاذِرْ بَخْسَهَا",
+                  "highlightTerms": [
+                    "اقْسِمْ",
+                    "وَخُمْسَهَا",
+                    "خَمْسَةً"
+                  ]
+                },
+                {
+                  "number": "402",
+                  "isAddition": false,
+                  "shadr": "لِلَّهِ وَالرَّسُولِ وَالْقُرْبَى وَلِلْـ",
+                  "ajuz": "ـأَيْتَامِ وَالْمِسْكِينِ أَبْنَاءِ السُّبُلْ"
+                },
+                {
+                  "number": "403",
+                  "isAddition": false,
+                  "shadr": "وَالْبَاقِ: أَيْ أَرْبَعَةُ الْأَخْمَاسِ",
+                  "ajuz": "لِشَاهِدِي الْوَقْعَةِ مِنْ أُنَاسِ",
+                  "highlightTerms": [
+                    "أَرْبَعَةُ الْأَخْمَاسِ"
+                  ]
+                },
+                {
+                  "number": "404",
+                  "isAddition": false,
+                  "shadr": "لِرَاجِلٍ سَهْمٌ، وَلِلْفُرْسَانِ",
+                  "ajuz": "ثَلَاثَةٌ أَكْثَرُهُ فَرَسَانِ"
+                },
+                {
+                  "number": "405",
+                  "isAddition": false,
+                  "shadr": "وَيَعْمَلُ الْإِمَامُ بِالْمَصْلَحَةِ",
+                  "ajuz": "فِي الْأَرْضِ مِنْ وَقْفٍ لَهَا وَقِسْمَةِ"
+                },
+                {
+                  "number": "406",
+                  "isAddition": false,
+                  "shadr": "وَيُصْرَفُ الْفَيْءُ عَلَى الْمَصَالِحِ",
+                  "ajuz": "مِنْ غَيْرِ تَخْمِيسٍ بِقَوْلٍ رَاجِحِ"
+                }
+              ]
+            },
+            {
+              "id": "nj_ibadah_07_03",
+              "orderIndex": 2,
+              "globalOrder": 68,
+              "numberLabel": "03",
+              "arabicTitle": "الْأَمَانُ وَشُرُوطُ الْمُؤَمِّنِ",
+              "indonesianSubtitle": "Suaka (Al-Aman) dan Syarat Pemberinya",
+              "driveAudioFileId": "1hxaZ-Y3vWZi9sjxKmdgh5-sSNkyMEyA8",
+              "drivePdfFileId": "1fE0MNIdgLZv9hwmxRpgHGXItlsjdNkzb",
+              "audioTitle": "03 - الأمان وشروط المؤمن.mp3",
+              "baits": [
+                {
+                  "number": "407",
+                  "isAddition": false,
+                  "shadr": "إِعْطَاءُ أَمْنٍ فِي دَمٍ وَعِرْضِ",
+                  "ajuz": "لِلْكَافِرِينَ بِشُرُوطٍ يَمْضِي",
+                  "highlightTerms": [
+                    "بِشُرُوطٍ"
+                  ]
+                },
+                {
+                  "number": "408",
+                  "isAddition": false,
+                  "shadr": "أَيْ: كَوْنُهُ مِنْ مُسْلِمٍ وَعَاقِلِ",
+                  "ajuz": "وَبِاخْتِيَارٍ دُونَ سُكْرٍ حَاظِلِ"
+                },
+                {
+                  "number": "409",
+                  "isAddition": false,
+                  "shadr": "وَهُدْنَةٌ مِنَ الْإِمَامِ الْعَالِي",
+                  "ajuz": "أَيْ: عَقْدُهُ بِالتَّرْكِ لِلْقِتَالِ"
+                },
+                {
+                  "number": "410",
+                  "isAddition": false,
+                  "shadr": "لِمُدَّةٍ يُرَى كَذَاكَ الْعَقْدُ",
+                  "ajuz": "لِذِمَّةٍ لِأَهْلِهَا لَا يَعْدُو"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

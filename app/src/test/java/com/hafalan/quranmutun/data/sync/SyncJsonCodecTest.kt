@@ -6,6 +6,7 @@ import com.hafalan.quranmutun.data.local.MutunItemEntity
 import com.hafalan.quranmutun.data.local.MutunSectionEntity
 import com.hafalan.quranmutun.data.local.SurahProgressEntity
 import com.hafalan.quranmutun.data.model.AudioTargetType
+import com.hafalan.quranmutun.data.model.BelajarMutunProgress
 import com.hafalan.quranmutun.data.model.MemorizationStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -89,7 +90,14 @@ class SyncJsonCodecTest {
                 quranCycleCount = 3,
                 mutunCycleCount = 1,
                 lastActiveAudioId = 99L,
-                audioPositionsMs = mapOf(99L to 12_500L)
+                audioPositionsMs = mapOf(99L to 12_500L),
+                belajarMutunProgress = BelajarMutunProgress(
+                    memorizedBabIds = setOf("nj_ibadah_01_01", "nj_ibadah_02_05"),
+                    babPlayCounts = mapOf("nj_ibadah_01_01" to 3),
+                    babNotes = mapOf("nj_ibadah_01_01" to "Perhatikan bait 14"),
+                    arabicFontScale = 1.2f,
+                    autoAdvanceBab = true
+                )
             ),
             syncedAt = 1733000100000L,
             deviceLabel = "Pixel Test"
@@ -129,6 +137,20 @@ class SyncJsonCodecTest {
         assertEquals(3, decoded.listeningPrefs.quranCycleCount)
         assertEquals(1, decoded.listeningPrefs.mutunCycleCount)
         assertEquals(99L, decoded.listeningPrefs.lastActiveAudioId)
+        assertEquals(
+            setOf("nj_ibadah_01_01", "nj_ibadah_02_05"),
+            decoded.listeningPrefs.belajarMutunProgress.memorizedBabIds
+        )
+        assertEquals(
+            mapOf("nj_ibadah_01_01" to 3),
+            decoded.listeningPrefs.belajarMutunProgress.babPlayCounts
+        )
+        assertEquals(
+            mapOf("nj_ibadah_01_01" to "Perhatikan bait 14"),
+            decoded.listeningPrefs.belajarMutunProgress.babNotes
+        )
+        assertEquals(1.2f, decoded.listeningPrefs.belajarMutunProgress.arabicFontScale, 0.001f)
+        assertTrue(decoded.listeningPrefs.belajarMutunProgress.autoAdvanceBab)
     }
 
     @Test

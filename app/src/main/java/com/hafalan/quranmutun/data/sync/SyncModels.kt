@@ -6,6 +6,7 @@ import com.hafalan.quranmutun.data.local.MutunItemEntity
 import com.hafalan.quranmutun.data.local.MutunSectionEntity
 import com.hafalan.quranmutun.data.local.SurahProgressEntity
 import com.hafalan.quranmutun.data.model.AudioTargetType
+import com.hafalan.quranmutun.data.model.BelajarMutunProgress
 import com.hafalan.quranmutun.data.model.MemorizationStatus
 
 data class HafalanSyncSnapshot(
@@ -140,7 +141,14 @@ object SyncJsonCodec {
                 "mutunCycleCount" to snapshot.listeningPrefs.mutunCycleCount,
                 "lastActiveAudioId" to snapshot.listeningPrefs.lastActiveAudioId,
                 "audioPositionsMs" to snapshot.listeningPrefs.audioPositionsMs.entries
-                    .associate { it.key.toString() to it.value }
+                    .associate { it.key.toString() to it.value },
+                "belajarMutunProgress" to linkedMapOf<String, Any?>(
+                    "memorizedBabIds" to snapshot.listeningPrefs.belajarMutunProgress.memorizedBabIds.sorted(),
+                    "babPlayCounts" to snapshot.listeningPrefs.belajarMutunProgress.babPlayCounts,
+                    "babNotes" to snapshot.listeningPrefs.belajarMutunProgress.babNotes,
+                    "arabicFontScale" to snapshot.listeningPrefs.belajarMutunProgress.arabicFontScale,
+                    "autoAdvanceBab" to snapshot.listeningPrefs.belajarMutunProgress.autoAdvanceBab
+                )
             )
         )
         return SimpleJson.stringify(root)
@@ -279,6 +287,45 @@ object SyncJsonCodec {
                     ?.toMap()
                     ?: emptyMap()
 
+                val belajarObj = prefsObj.objectOrNull("belajarMutunProgress")
+                val belajarProgress = if (belajarObj != null) {
+                    val memIds = (belajarObj["memorizedBabIds"] as? List<*>)
+                        ?.mapNotNull { it?.toString()?.takeIf { s -> s.isNotBlank() } }
+                        ?.toSet()
+                        ?: emptySet()
+                    val babPlays = belajarObj.objectOrNull("babPlayCounts")
+                        ?.entries
+                        ?.mapNotNull { (k, v) ->
+                            val count = (v as? Number)?.toInt() ?: v?.toString()?.toIntOrNull()
+                            if (k.isNotBlank() && count != null && count > 0) k to count else null
+                        }
+                        ?.toMap()
+                        ?: emptyMap()
+                    val babNotes = belajarObj.objectOrNull("babNotes")
+                        ?.entries
+                        ?.mapNotNull { (k, v) ->
+                            val text = v?.toString()?.takeIf { it.isNotBlank() }
+                            if (k.isNotBlank() && text != null) k to text else null
+                        }
+                        ?.toMap()
+                        ?: emptyMap()
+                    val fontScale = ((belajarObj["arabicFontScale"] as? Number)?.toFloat()
+                        ?: belajarObj["arabicFontScale"]?.toString()?.toFloatOrNull()
+                        ?: 1.0f).coerceIn(
+                        BelajarMutunProgress.MIN_FONT_SCALE,
+                        BelajarMutunProgress.MAX_FONT_SCALE
+                    )
+                    BelajarMutunProgress(
+                        memorizedBabIds = memIds,
+                        babPlayCounts = babPlays,
+                        babNotes = babNotes,
+                        arabicFontScale = fontScale,
+                        autoAdvanceBab = belajarObj.boolOrDefault("autoAdvanceBab", false)
+                    )
+                } else {
+                    BelajarMutunProgress()
+                }
+
                 ListeningPreferences(
                     minHafalanSurah = minSurah,
                     maxHafalanSurah = maxSurah,
@@ -290,7 +337,8 @@ object SyncJsonCodec {
                     quranCycleCount = prefsObj.intOrDefault("quranCycleCount", 0).coerceAtLeast(0),
                     mutunCycleCount = prefsObj.intOrDefault("mutunCycleCount", 0).coerceAtLeast(0),
                     lastActiveAudioId = prefsObj.nullableLong("lastActiveAudioId"),
-                    audioPositionsMs = positionsMs
+                    audioPositionsMs = positionsMs,
+                    belajarMutunProgress = belajarProgress
                 )
             } else {
                 ListeningPreferences()

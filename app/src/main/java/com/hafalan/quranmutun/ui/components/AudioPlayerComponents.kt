@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hafalan.quranmutun.data.model.LoopMode
+import com.hafalan.quranmutun.data.seed.BelajarMutunCatalog
 import com.hafalan.quranmutun.player.AudioPlayerState
 import com.hafalan.quranmutun.player.PlaybackProgressState
 import kotlinx.coroutines.flow.StateFlow
@@ -218,8 +219,13 @@ fun FullAudioPlayerSheet(
                 } else {
                     "Google Drive"
                 }
+                val categoryLabel = if (BelajarMutunCatalog.isBelajarMutunAudioId(audio.id)) {
+                    "Belajar Mutun"
+                } else {
+                    audio.targetType.labelId
+                }
                 Text(
-                    text = "${audio.targetType.labelId} • $sourceLabel",
+                    text = "$categoryLabel • $sourceLabel",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)

@@ -152,6 +152,7 @@ function ensureSchema(PDO $pdo): void
         `completed_audio_ids_json` LONGTEXT NOT NULL,
         `audio_play_counts_json` LONGTEXT NOT NULL,
         `audio_positions_ms_json` LONGTEXT NOT NULL,
+        `belajar_mutun_progress_json` LONGTEXT NULL,
         `updated_at` BIGINT NOT NULL DEFAULT 0,
         PRIMARY KEY (`id`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
@@ -190,6 +191,11 @@ function ensureSchema(PDO $pdo): void
     $colSeq = $pdo->query("SHOW COLUMNS FROM `hafalan_listening_prefs` LIKE 'sequential_lock_enabled'")->fetch();
     if (!$colSeq) {
         $pdo->exec("ALTER TABLE `hafalan_listening_prefs` ADD COLUMN `sequential_lock_enabled` TINYINT(1) NOT NULL DEFAULT 1 AFTER `auto_advance_playlist`");
+    }
+
+    $colBelajar = $pdo->query("SHOW COLUMNS FROM `hafalan_listening_prefs` LIKE 'belajar_mutun_progress_json'")->fetch();
+    if (!$colBelajar) {
+        $pdo->exec("ALTER TABLE `hafalan_listening_prefs` ADD COLUMN `belajar_mutun_progress_json` LONGTEXT NULL AFTER `audio_positions_ms_json`");
     }
 }
 
@@ -465,6 +471,9 @@ if ($method === 'GET' && ($action === '' || $action === 'pull')) {
         $completedIds = json_decode((string)$prefsRow['completed_audio_ids_json'], true);
         $playCounts = json_decode((string)$prefsRow['audio_play_counts_json'], true);
         $positionsMs = json_decode((string)$prefsRow['audio_positions_ms_json'], true);
+        $belajarMutun = isset($prefsRow['belajar_mutun_progress_json']) && $prefsRow['belajar_mutun_progress_json'] !== ''
+            ? json_decode((string)$prefsRow['belajar_mutun_progress_json'], true)
+            : null;
         $listeningPrefs = [
             'minHafalanSurah' => (int)$prefsRow['min_hafalan_surah'],
             'maxHafalanSurah' => (int)$prefsRow['max_hafalan_surah'],
@@ -477,6 +486,7 @@ if ($method === 'GET' && ($action === '' || $action === 'pull')) {
             'completedAudioIds' => is_array($completedIds) ? array_values(array_map('intval', $completedIds)) : [],
             'audioPlayCounts' => (is_array($playCounts) && !empty($playCounts)) ? $playCounts : new stdClass(),
             'audioPositionsMs' => (is_array($positionsMs) && !empty($positionsMs)) ? $positionsMs : new stdClass(),
+            'belajarMutunProgress' => is_array($belajarMutun) ? $belajarMutun : new stdClass(),
         ];
     }
 
@@ -634,12 +644,12 @@ if ($method === 'POST' && ($action === '' || $action === 'push')) {
                     id, min_hafalan_surah, max_hafalan_surah, auto_advance_playlist, sequential_lock_enabled,
                     keep_screen_on_driving, quran_cycle_count, mutun_cycle_count,
                     last_active_audio_id, completed_audio_ids_json, audio_play_counts_json,
-                    audio_positions_ms_json, updated_at
+                    audio_positions_ms_json, belajar_mutun_progress_json, updated_at
                 ) VALUES (
                     1, :min_hafalan_surah, :max_hafalan_surah, :auto_advance_playlist, :sequential_lock_enabled,
                     :keep_screen_on_driving, :quran_cycle_count, :mutun_cycle_count,
                     :last_active_audio_id, :completed_audio_ids_json, :audio_play_counts_json,
-                    :audio_positions_ms_json, :updated_at
+                    :audio_positions_ms_json, :belajar_mutun_progress_json, :updated_at
                 ) ON DUPLICATE KEY UPDATE
                     min_hafalan_surah = VALUES(min_hafalan_surah),
                     max_hafalan_surah = VALUES(max_hafalan_surah),
@@ -652,6 +662,7 @@ if ($method === 'POST' && ($action === '' || $action === 'push')) {
                     completed_audio_ids_json = VALUES(completed_audio_ids_json),
                     audio_play_counts_json = VALUES(audio_play_counts_json),
                     audio_positions_ms_json = VALUES(audio_positions_ms_json),
+                    belajar_mutun_progress_json = VALUES(belajar_mutun_progress_json),
                     updated_at = VALUES(updated_at)'
             );
             $stmtPrefs->execute([
@@ -666,6 +677,7 @@ if ($method === 'POST' && ($action === '' || $action === 'push')) {
                 ':completed_audio_ids_json' => json_encode($prefs['completedAudioIds'] ?? []),
                 ':audio_play_counts_json' => json_encode($prefs['audioPlayCounts'] ?? new stdClass()),
                 ':audio_positions_ms_json' => json_encode($prefs['audioPositionsMs'] ?? new stdClass()),
+                ':belajar_mutun_progress_json' => json_encode($prefs['belajarMutunProgress'] ?? new stdClass(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
                 ':updated_at' => $syncedAt,
             ]);
         }

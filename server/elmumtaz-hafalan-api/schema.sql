@@ -85,6 +85,7 @@ CREATE TABLE IF NOT EXISTS `hafalan_listening_prefs` (
     `completed_audio_ids_json` LONGTEXT NOT NULL,
     `audio_play_counts_json` LONGTEXT NOT NULL,
     `audio_positions_ms_json` LONGTEXT NOT NULL,
+    `belajar_mutun_progress_json` LONGTEXT NULL,
     `updated_at` BIGINT NOT NULL DEFAULT 0,
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

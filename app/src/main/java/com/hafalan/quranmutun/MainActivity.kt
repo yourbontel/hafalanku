@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.CloudQueue
 import androidx.compose.material.icons.rounded.DirectionsBike
 import androidx.compose.material.icons.rounded.Headphones
@@ -48,11 +49,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hafalan.quranmutun.data.model.AudioTargetType
@@ -61,6 +64,7 @@ import com.hafalan.quranmutun.ui.components.AddDriveAudioDialog
 import com.hafalan.quranmutun.ui.components.FullAudioPlayerSheet
 import com.hafalan.quranmutun.ui.components.MiniAudioPlayerBar
 import com.hafalan.quranmutun.ui.screens.AudioLibraryScreen
+import com.hafalan.quranmutun.ui.screens.BelajarMutunScreen
 import com.hafalan.quranmutun.ui.screens.DrivingModeOverlay
 import com.hafalan.quranmutun.ui.screens.ListenScreen
 import com.hafalan.quranmutun.ui.screens.LoginScreen
@@ -72,6 +76,7 @@ import com.hafalan.quranmutun.ui.viewmodel.MainViewModel
 
 private enum class AppTab(val label: String, val title: String, val icon: ImageVector) {
     LISTEN("Dengarkan", "Muraja'ah Berurutan", Icons.Rounded.Headphones),
+    BELAJAR_MUTUN("Belajar Mutun", "Belajar Mutun", Icons.Rounded.AutoStories),
     TARGET("Hafalan Saya", "Target Hafalan & Mutun", Icons.Rounded.MenuBook),
     LIBRARY("Pustaka Audio", "Pustaka Audio", Icons.Rounded.CloudQueue)
 }
@@ -91,7 +96,8 @@ class MainActivity : ComponentActivity() {
             app.audioPlayerManager,
             app.userPreferences,
             app.cloudSyncManager,
-            app.appUpdateManager
+            app.appUpdateManager,
+            app.belajarMutunMatans
         )
     }
 
@@ -133,6 +139,9 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
     val context = LocalContext.current
 
     var currentTab by remember { mutableStateOf(AppTab.LISTEN) }
+    var selectedBelajarMatanId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedBelajarKitabId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedBelajarBabId by rememberSaveable { mutableStateOf<String?>(null) }
     var showFullPlayerSheet by remember { mutableStateOf(false) }
     var showDrivingMode by remember { mutableStateOf(false) }
     var addAudioConfig by remember { mutableStateOf<AddAudioDialogConfig?>(null) }
@@ -181,30 +190,35 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
         val id = audioState.currentAudio?.id ?: return@remember -1
         audioState.playlist.indexOfFirst { it.id == id }
     }
+    val effectiveSequentialLock = if (audioState.isFreeStudySession) {
+        false
+    } else {
+        uiState.listeningPrefs.sequentialLockEnabled
+    }
     val canSkipPrevious = remember(
         audioState.playlist,
         currentIndexInPlaylist,
         uiState.listeningPrefs.completedAudioIds,
-        uiState.listeningPrefs.sequentialLockEnabled
+        effectiveSequentialLock
     ) {
         SequentialLockPolicy.canGoToPrevious(
             audioState.playlist,
             currentIndexInPlaylist,
             uiState.listeningPrefs.completedAudioIds,
-            uiState.listeningPrefs.sequentialLockEnabled
+            effectiveSequentialLock
         )
     }
     val canSkipNext = remember(
         audioState.playlist,
         currentIndexInPlaylist,
         uiState.listeningPrefs.completedAudioIds,
-        uiState.listeningPrefs.sequentialLockEnabled
+        effectiveSequentialLock
     ) {
         SequentialLockPolicy.canAdvanceToNext(
             audioState.playlist,
             currentIndexInPlaylist,
             uiState.listeningPrefs.completedAudioIds,
-            uiState.listeningPrefs.sequentialLockEnabled
+            effectiveSequentialLock
         )
     }
 
@@ -231,7 +245,12 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    if (audioState.currentAudio != null) {
+                    val isInsideBelajarMutunReader =
+                        currentTab == AppTab.BELAJAR_MUTUN &&
+                            selectedBelajarMatanId != null &&
+                            selectedBelajarKitabId != null &&
+                            selectedBelajarBabId != null
+                    if (audioState.currentAudio != null && !isInsideBelajarMutunReader) {
                         MiniAudioPlayerBar(
                             state = audioState,
                             progressFlow = viewModel.audioProgressState,
@@ -253,7 +272,13 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                                     selected = currentTab == tab,
                                     onClick = { currentTab = tab },
                                     icon = { Icon(tab.icon, contentDescription = tab.label) },
-                                    label = { Text(tab.label) }
+                                    label = {
+                                        Text(
+                                            text = tab.label,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
                                 )
                             }
                         }
@@ -290,6 +315,38 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                             onSetLoopMode = viewModel::setLoopMode,
                             onSetSpeed = viewModel::setPlaybackSpeed,
                             onDeleteAudio = viewModel::deleteAudio
+                        )
+
+                        AppTab.BELAJAR_MUTUN -> BelajarMutunScreen(
+                            matans = uiState.belajarMutunMatans,
+                            progress = uiState.listeningPrefs.belajarMutunProgress,
+                            layoutClass = layoutClass,
+                            audioState = audioState,
+                            progressFlow = viewModel.audioProgressState,
+                            selectedMatanId = selectedBelajarMatanId,
+                            selectedKitabId = selectedBelajarKitabId,
+                            selectedBabId = selectedBelajarBabId,
+                            onSelectMatan = { matanId ->
+                                selectedBelajarMatanId = matanId
+                                selectedBelajarKitabId = null
+                                selectedBelajarBabId = null
+                            },
+                            onSelectKitab = { kitabId ->
+                                selectedBelajarKitabId = kitabId
+                                selectedBelajarBabId = null
+                            },
+                            onSelectBab = { babId ->
+                                selectedBelajarBabId = babId
+                            },
+                            onPlayBab = viewModel::playBelajarMutunBab,
+                            onTogglePlayPause = viewModel::togglePlayPause,
+                            onSetLoopMode = viewModel::setLoopMode,
+                            onSetSpeed = viewModel::setPlaybackSpeed,
+                            onToggleMemorized = viewModel::toggleBelajarMutunBabMemorized,
+                            onSaveNote = viewModel::saveBelajarMutunBabNote,
+                            onSetArabicFontScale = viewModel::setBelajarMutunArabicFontScale,
+                            onSetAutoAdvanceBab = viewModel::setBelajarMutunAutoAdvanceBab,
+                            onOpenDrivingMode = { showDrivingMode = true }
                         )
 
                         AppTab.TARGET -> TargetHafalanScreen(
