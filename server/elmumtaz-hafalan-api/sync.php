@@ -1,0 +1,413 @@
+<?php
+declare(strict_types=1);
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, no-cache, must-revalidate');
+
+function respond(int $statusCode, array $payload): void
+{
+    http_response_code($statusCode);
+    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+$configPath = __DIR__ . '/config.php';
+if (!file_exists($configPath)) {
+    respond(500, [
+        'ok' => false,
+        'error' => 'File config.php belum dibuat. Salin config.example.php menjadi config.php dan isi kredensial MySQL.',
+    ]);
+}
+
+$config = require $configPath;
+$expectedToken = (string)($config['api_token'] ?? '');
+if ($expectedToken === '' || strpos($expectedToken, 'GANTI_DENGAN_TOKEN') !== false) {
+    respond(500, [
+        'ok' => false,
+        'error' => 'api_token di config.php belum diganti.',
+    ]);
+}
+
+function getHeaderToken(): string
+{
+    if (!empty($_SERVER['HTTP_X_API_KEY'])) {
+        return trim((string)$_SERVER['HTTP_X_API_KEY']);
+    }
+    if (function_exists('getallheaders')) {
+        foreach (getallheaders() as $key => $value) {
+            if (strcasecmp((string)$key, 'X-Api-Key') === 0) {
+                return trim((string)$value);
+            }
+        }
+    }
+    return '';
+}
+
+$providedToken = getHeaderToken();
+if (!hash_equals($expectedToken, $providedToken)) {
+    respond(401, [
+        'ok' => false,
+        'error' => 'Token API tidak valid. Pastikan Token Sinkronisasi di aplikasi sama dengan api_token di config.php.',
+    ]);
+}
+
+try {
+    $dsn = sprintf(
+        'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+        $config['db_host'] ?? 'localhost',
+        (int)($config['db_port'] ?? 3306),
+        $config['db_name'] ?? ''
+    );
+    $pdo = new PDO($dsn, (string)$config['db_user'], (string)$config['db_pass'], [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ]);
+} catch (Throwable $e) {
+    respond(500, [
+        'ok' => false,
+        'error' => 'Gagal terhubung ke MySQL: ' . $e->getMessage(),
+    ]);
+}
+
+$method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+$action = strtolower((string)($_GET['action'] ?? ''));
+
+if ($method === 'GET' && $action === 'ping') {
+    $meta = $pdo->query('SELECT last_synced_at, last_device_label, payload_version FROM hafalan_sync_meta WHERE id = 1')->fetch();
+    $surahCount = (int)$pdo->query('SELECT COUNT(*) FROM hafalan_surah_progress')->fetchColumn();
+    $mutunCount = (int)$pdo->query('SELECT COUNT(*) FROM hafalan_mutun_items')->fetchColumn();
+    $audioCount = (int)$pdo->query('SELECT COUNT(*) FROM hafalan_drive_audios')->fetchColumn();
+
+    respond(200, [
+        'ok' => true,
+        'lastSyncedAt' => $meta ? (int)$meta['last_synced_at'] : 0,
+        'lastDeviceLabel' => $meta ? (string)$meta['last_device_label'] : '',
+        'counts' => [
+            'surahs' => $surahCount,
+            'mutunItems' => $mutunCount,
+            'driveAudios' => $audioCount,
+        ],
+    ]);
+}
+
+if ($method === 'GET' && ($action === '' || $action === 'pull')) {
+    $meta = $pdo->query('SELECT last_synced_at, last_device_label, payload_version FROM hafalan_sync_meta WHERE id = 1')->fetch();
+
+    $surahs = [];
+    foreach ($pdo->query('SELECT * FROM hafalan_surah_progress ORDER BY surah_number ASC') as $row) {
+        $surahs[] = [
+            'surahNumber' => (int)$row['surah_number'],
+            'nameLatin' => (string)$row['name_latin'],
+            'nameArabic' => (string)$row['name_arabic'],
+            'meaningId' => (string)$row['meaning_id'],
+            'totalVerses' => (int)$row['total_verses'],
+            'juzStart' => (int)$row['juz_start'],
+            'juzEnd' => (int)$row['juz_end'],
+            'pageStart' => (int)$row['page_start'],
+            'pageEnd' => (int)$row['page_end'],
+            'memorizedVerses' => (int)$row['memorized_verses'],
+            'status' => (string)$row['status'],
+            'lastReviewedAt' => $row['last_reviewed_at'] !== null ? (int)$row['last_reviewed_at'] : null,
+            'reviewCount' => (int)$row['review_count'],
+            'notes' => (string)$row['notes'],
+        ];
+    }
+
+    $mutunItems = [];
+    foreach ($pdo->query('SELECT * FROM hafalan_mutun_items ORDER BY created_at ASC, id ASC') as $row) {
+        $mutunItems[] = [
+            'id' => (int)$row['id'],
+            'title' => (string)$row['title'],
+            'author' => (string)$row['author'],
+            'category' => (string)$row['category'],
+            'unitLabel' => (string)$row['unit_label'],
+            'totalUnits' => (int)$row['total_units'],
+            'memorizedUnits' => (int)$row['memorized_units'],
+            'status' => (string)$row['status'],
+            'lastReviewedAt' => $row['last_reviewed_at'] !== null ? (int)$row['last_reviewed_at'] : null,
+            'reviewCount' => (int)$row['review_count'],
+            'notes' => (string)$row['notes'],
+            'createdAt' => (int)$row['created_at'],
+        ];
+    }
+
+    $mutunSections = [];
+    foreach ($pdo->query('SELECT * FROM hafalan_mutun_sections ORDER BY mutun_id ASC, order_index ASC, id ASC') as $row) {
+        $mutunSections[] = [
+            'id' => (int)$row['id'],
+            'mutunId' => (int)$row['mutun_id'],
+            'orderIndex' => (int)$row['order_index'],
+            'title' => (string)$row['title'],
+            'unitRangeLabel' => (string)$row['unit_range_label'],
+            'isCompleted' => ((int)$row['is_completed']) === 1,
+            'notes' => (string)$row['notes'],
+        ];
+    }
+
+    $driveAudios = [];
+    foreach ($pdo->query('SELECT * FROM hafalan_drive_audios ORDER BY created_at DESC, id DESC') as $row) {
+        $driveAudios[] = [
+            'id' => (int)$row['id'],
+            'title' => (string)$row['title'],
+            'reciterOrSource' => (string)$row['reciter_or_source'],
+            'originalUrl' => (string)$row['original_url'],
+            'driveFileId' => (string)$row['drive_file_id'],
+            'streamUrl' => (string)$row['stream_url'],
+            'targetType' => (string)$row['target_type'],
+            'surahNumber' => $row['surah_number'] !== null ? (int)$row['surah_number'] : null,
+            'mutunId' => $row['mutun_id'] !== null ? (int)$row['mutun_id'] : null,
+            'lastPlayedPositionMs' => (int)$row['last_played_position_ms'],
+            'createdAt' => (int)$row['created_at'],
+        ];
+    }
+
+    $prefsRow = $pdo->query('SELECT * FROM hafalan_listening_prefs WHERE id = 1')->fetch();
+    $listeningPrefs = null;
+    if ($prefsRow) {
+        $completedIds = json_decode((string)$prefsRow['completed_audio_ids_json'], true);
+        $playCounts = json_decode((string)$prefsRow['audio_play_counts_json'], true);
+        $positionsMs = json_decode((string)$prefsRow['audio_positions_ms_json'], true);
+        $listeningPrefs = [
+            'minHafalanSurah' => (int)$prefsRow['min_hafalan_surah'],
+            'maxHafalanSurah' => (int)$prefsRow['max_hafalan_surah'],
+            'autoAdvancePlaylist' => ((int)$prefsRow['auto_advance_playlist']) === 1,
+            'keepScreenOnInDrivingMode' => ((int)$prefsRow['keep_screen_on_driving']) === 1,
+            'quranCycleCount' => (int)$prefsRow['quran_cycle_count'],
+            'mutunCycleCount' => (int)$prefsRow['mutun_cycle_count'],
+            'lastActiveAudioId' => $prefsRow['last_active_audio_id'] !== null ? (int)$prefsRow['last_active_audio_id'] : null,
+            'completedAudioIds' => is_array($completedIds) ? array_values(array_map('intval', $completedIds)) : [],
+            'audioPlayCounts' => (is_array($playCounts) && !empty($playCounts)) ? $playCounts : new stdClass(),
+            'audioPositionsMs' => (is_array($positionsMs) && !empty($positionsMs)) ? $positionsMs : new stdClass(),
+        ];
+    }
+
+    respond(200, [
+        'ok' => true,
+        'hasData' => !empty($surahs) || !empty($mutunItems) || !empty($driveAudios) || $listeningPrefs !== null,
+        'lastSyncedAt' => $meta ? (int)$meta['last_synced_at'] : 0,
+        'lastDeviceLabel' => $meta ? (string)$meta['last_device_label'] : '',
+        'payloadVersion' => $meta ? (int)$meta['payload_version'] : 1,
+        'surahs' => $surahs,
+        'mutunItems' => $mutunItems,
+        'mutunSections' => $mutunSections,
+        'driveAudios' => $driveAudios,
+        'listeningPrefs' => $listeningPrefs,
+    ]);
+}
+
+if ($method === 'POST' && ($action === '' || $action === 'push')) {
+    $rawBody = file_get_contents('php://input');
+    $data = json_decode((string)$rawBody, true);
+    if (!is_array($data)) {
+        respond(400, ['ok' => false, 'error' => 'Payload JSON tidak valid.']);
+    }
+
+    $nowMs = (int)round(microtime(true) * 1000);
+    $syncedAt = isset($data['syncedAt']) ? (int)$data['syncedAt'] : $nowMs;
+    if ($syncedAt <= 0) {
+        $syncedAt = $nowMs;
+    }
+    $deviceLabel = substr((string)($data['deviceLabel'] ?? 'Android'), 0, 120);
+    $payloadVersion = (int)($data['payloadVersion'] ?? 1);
+
+    $surahs = is_array($data['surahs'] ?? null) ? $data['surahs'] : [];
+    $mutunItems = is_array($data['mutunItems'] ?? null) ? $data['mutunItems'] : [];
+    $mutunSections = is_array($data['mutunSections'] ?? null) ? $data['mutunSections'] : [];
+    $driveAudios = is_array($data['driveAudios'] ?? null) ? $data['driveAudios'] : [];
+    $prefs = is_array($data['listeningPrefs'] ?? null) ? $data['listeningPrefs'] : null;
+
+    try {
+        $pdo->beginTransaction();
+
+        if (!empty($surahs)) {
+            $pdo->exec('DELETE FROM hafalan_surah_progress');
+            $stmtSurah = $pdo->prepare(
+                'INSERT INTO hafalan_surah_progress (
+                    surah_number, name_latin, name_arabic, meaning_id, total_verses,
+                    juz_start, juz_end, page_start, page_end, memorized_verses,
+                    status, last_reviewed_at, review_count, notes
+                ) VALUES (
+                    :surah_number, :name_latin, :name_arabic, :meaning_id, :total_verses,
+                    :juz_start, :juz_end, :page_start, :page_end, :memorized_verses,
+                    :status, :last_reviewed_at, :review_count, :notes
+                )'
+            );
+            foreach ($surahs as $s) {
+                $stmtSurah->execute([
+                    ':surah_number' => (int)$s['surahNumber'],
+                    ':name_latin' => (string)$s['nameLatin'],
+                    ':name_arabic' => (string)$s['nameArabic'],
+                    ':meaning_id' => (string)$s['meaningId'],
+                    ':total_verses' => (int)$s['totalVerses'],
+                    ':juz_start' => (int)$s['juzStart'],
+                    ':juz_end' => (int)$s['juzEnd'],
+                    ':page_start' => (int)$s['pageStart'],
+                    ':page_end' => (int)$s['pageEnd'],
+                    ':memorized_verses' => (int)($s['memorizedVerses'] ?? 0),
+                    ':status' => (string)($s['status'] ?? 'NOT_STARTED'),
+                    ':last_reviewed_at' => isset($s['lastReviewedAt']) && $s['lastReviewedAt'] !== null ? (int)$s['lastReviewedAt'] : null,
+                    ':review_count' => (int)($s['reviewCount'] ?? 0),
+                    ':notes' => (string)($s['notes'] ?? ''),
+                ]);
+            }
+        }
+
+        $pdo->exec('DELETE FROM hafalan_mutun_sections');
+        $pdo->exec('DELETE FROM hafalan_mutun_items');
+
+        if (!empty($mutunItems)) {
+            $stmtMutun = $pdo->prepare(
+                'INSERT INTO hafalan_mutun_items (
+                    id, title, author, category, unit_label, total_units,
+                    memorized_units, status, last_reviewed_at, review_count, notes, created_at
+                ) VALUES (
+                    :id, :title, :author, :category, :unit_label, :total_units,
+                    :memorized_units, :status, :last_reviewed_at, :review_count, :notes, :created_at
+                )'
+            );
+            foreach ($mutunItems as $m) {
+                $stmtMutun->execute([
+                    ':id' => (int)$m['id'],
+                    ':title' => (string)$m['title'],
+                    ':author' => (string)($m['author'] ?? ''),
+                    ':category' => (string)($m['category'] ?? 'Umum'),
+                    ':unit_label' => (string)($m['unitLabel'] ?? 'Bait'),
+                    ':total_units' => (int)($m['totalUnits'] ?? 1),
+                    ':memorized_units' => (int)($m['memorizedUnits'] ?? 0),
+                    ':status' => (string)($m['status'] ?? 'NOT_STARTED'),
+                    ':last_reviewed_at' => isset($m['lastReviewedAt']) && $m['lastReviewedAt'] !== null ? (int)$m['lastReviewedAt'] : null,
+                    ':review_count' => (int)($m['reviewCount'] ?? 0),
+                    ':notes' => (string)($m['notes'] ?? ''),
+                    ':created_at' => (int)($m['createdAt'] ?? 0),
+                ]);
+            }
+        }
+
+        if (!empty($mutunSections)) {
+            $stmtSection = $pdo->prepare(
+                'INSERT INTO hafalan_mutun_sections (
+                    id, mutun_id, order_index, title, unit_range_label, is_completed, notes
+                ) VALUES (
+                    :id, :mutun_id, :order_index, :title, :unit_range_label, :is_completed, :notes
+                )'
+            );
+            foreach ($mutunSections as $sec) {
+                $stmtSection->execute([
+                    ':id' => (int)$sec['id'],
+                    ':mutun_id' => (int)$sec['mutunId'],
+                    ':order_index' => (int)($sec['orderIndex'] ?? 0),
+                    ':title' => (string)$sec['title'],
+                    ':unit_range_label' => (string)($sec['unitRangeLabel'] ?? ''),
+                    ':is_completed' => !empty($sec['isCompleted']) ? 1 : 0,
+                    ':notes' => (string)($sec['notes'] ?? ''),
+                ]);
+            }
+        }
+
+        $pdo->exec('DELETE FROM hafalan_drive_audios');
+        if (!empty($driveAudios)) {
+            $stmtAudio = $pdo->prepare(
+                'INSERT INTO hafalan_drive_audios (
+                    id, title, reciter_or_source, original_url, drive_file_id, stream_url,
+                    target_type, surah_number, mutun_id, last_played_position_ms, created_at
+                ) VALUES (
+                    :id, :title, :reciter_or_source, :original_url, :drive_file_id, :stream_url,
+                    :target_type, :surah_number, :mutun_id, :last_played_position_ms, :created_at
+                )'
+            );
+            foreach ($driveAudios as $a) {
+                $stmtAudio->execute([
+                    ':id' => (int)$a['id'],
+                    ':title' => (string)$a['title'],
+                    ':reciter_or_source' => (string)($a['reciterOrSource'] ?? ''),
+                    ':original_url' => (string)($a['originalUrl'] ?? ''),
+                    ':drive_file_id' => (string)($a['driveFileId'] ?? ''),
+                    ':stream_url' => (string)($a['streamUrl'] ?? ''),
+                    ':target_type' => (string)($a['targetType'] ?? 'GENERAL'),
+                    ':surah_number' => isset($a['surahNumber']) && $a['surahNumber'] !== null ? (int)$a['surahNumber'] : null,
+                    ':mutun_id' => isset($a['mutunId']) && $a['mutunId'] !== null ? (int)$a['mutunId'] : null,
+                    ':last_played_position_ms' => (int)($a['lastPlayedPositionMs'] ?? 0),
+                    ':created_at' => (int)($a['createdAt'] ?? 0),
+                ]);
+            }
+        }
+
+        if ($prefs !== null) {
+            $stmtPrefs = $pdo->prepare(
+                'INSERT INTO hafalan_listening_prefs (
+                    id, min_hafalan_surah, max_hafalan_surah, auto_advance_playlist,
+                    keep_screen_on_driving, quran_cycle_count, mutun_cycle_count,
+                    last_active_audio_id, completed_audio_ids_json, audio_play_counts_json,
+                    audio_positions_ms_json, updated_at
+                ) VALUES (
+                    1, :min_hafalan_surah, :max_hafalan_surah, :auto_advance_playlist,
+                    :keep_screen_on_driving, :quran_cycle_count, :mutun_cycle_count,
+                    :last_active_audio_id, :completed_audio_ids_json, :audio_play_counts_json,
+                    :audio_positions_ms_json, :updated_at
+                ) ON DUPLICATE KEY UPDATE
+                    min_hafalan_surah = VALUES(min_hafalan_surah),
+                    max_hafalan_surah = VALUES(max_hafalan_surah),
+                    auto_advance_playlist = VALUES(auto_advance_playlist),
+                    keep_screen_on_driving = VALUES(keep_screen_on_driving),
+                    quran_cycle_count = VALUES(quran_cycle_count),
+                    mutun_cycle_count = VALUES(mutun_cycle_count),
+                    last_active_audio_id = VALUES(last_active_audio_id),
+                    completed_audio_ids_json = VALUES(completed_audio_ids_json),
+                    audio_play_counts_json = VALUES(audio_play_counts_json),
+                    audio_positions_ms_json = VALUES(audio_positions_ms_json),
+                    updated_at = VALUES(updated_at)'
+            );
+            $stmtPrefs->execute([
+                ':min_hafalan_surah' => (int)($prefs['minHafalanSurah'] ?? 1),
+                ':max_hafalan_surah' => (int)($prefs['maxHafalanSurah'] ?? 9),
+                ':auto_advance_playlist' => !empty($prefs['autoAdvancePlaylist']) ? 1 : 0,
+                ':keep_screen_on_driving' => !empty($prefs['keepScreenOnInDrivingMode']) ? 1 : 0,
+                ':quran_cycle_count' => (int)($prefs['quranCycleCount'] ?? 0),
+                ':mutun_cycle_count' => (int)($prefs['mutunCycleCount'] ?? 0),
+                ':last_active_audio_id' => isset($prefs['lastActiveAudioId']) && $prefs['lastActiveAudioId'] !== null ? (int)$prefs['lastActiveAudioId'] : null,
+                ':completed_audio_ids_json' => json_encode($prefs['completedAudioIds'] ?? []),
+                ':audio_play_counts_json' => json_encode($prefs['audioPlayCounts'] ?? new stdClass()),
+                ':audio_positions_ms_json' => json_encode($prefs['audioPositionsMs'] ?? new stdClass()),
+                ':updated_at' => $syncedAt,
+            ]);
+        }
+
+        $stmtMeta = $pdo->prepare(
+            'INSERT INTO hafalan_sync_meta (id, last_synced_at, last_device_label, payload_version)
+             VALUES (1, :last_synced_at, :last_device_label, :payload_version)
+             ON DUPLICATE KEY UPDATE
+                last_synced_at = VALUES(last_synced_at),
+                last_device_label = VALUES(last_device_label),
+                payload_version = VALUES(payload_version)'
+        );
+        $stmtMeta->execute([
+            ':last_synced_at' => $syncedAt,
+            ':last_device_label' => $deviceLabel,
+            ':payload_version' => $payloadVersion,
+        ]);
+
+        $pdo->commit();
+
+        respond(200, [
+            'ok' => true,
+            'lastSyncedAt' => $syncedAt,
+            'counts' => [
+                'surahs' => count($surahs),
+                'mutunItems' => count($mutunItems),
+                'mutunSections' => count($mutunSections),
+                'driveAudios' => count($driveAudios),
+            ],
+        ]);
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        respond(500, [
+            'ok' => false,
+            'error' => 'Gagal menyimpan ke MySQL: ' . $e->getMessage(),
+        ]);
+    }
+}
+
+respond(405, ['ok' => false, 'error' => 'Method atau action tidak didukung.']);

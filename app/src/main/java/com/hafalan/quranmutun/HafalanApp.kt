@@ -4,6 +4,7 @@ import android.app.Application
 import com.hafalan.quranmutun.data.local.AppDatabase
 import com.hafalan.quranmutun.data.local.UserPreferences
 import com.hafalan.quranmutun.data.repository.HafalanRepository
+import com.hafalan.quranmutun.data.sync.CloudSyncManager
 import com.hafalan.quranmutun.player.AudioPlayerManager
 import com.hafalan.quranmutun.player.SequentialLockPolicy
 import kotlinx.coroutines.CoroutineScope
@@ -17,6 +18,13 @@ class HafalanApp : Application() {
     val database: AppDatabase by lazy { AppDatabase.getInstance(this) }
     val userPreferences: UserPreferences by lazy { UserPreferences(this) }
     val repository: HafalanRepository by lazy { HafalanRepository(database) }
+    val cloudSyncManager: CloudSyncManager by lazy {
+        CloudSyncManager(
+            repository = repository,
+            userPreferences = userPreferences,
+            scope = appScope
+        )
+    }
     val audioPlayerManager: AudioPlayerManager by lazy {
         AudioPlayerManager(
             context = this,
@@ -26,6 +34,7 @@ class HafalanApp : Application() {
             onClearPosition = { audioId -> userPreferences.clearAudioPosition(audioId) },
             onAudioPlayFinished = { audioId ->
                 userPreferences.incrementAudioPlayCount(audioId)
+                cloudSyncManager.scheduleAutoSync()
             },
             onAudioSequenceCompleted = { audio ->
                 val prefsBefore = userPreferences.state.value
@@ -48,6 +57,7 @@ class HafalanApp : Application() {
                     ) {
                         userPreferences.incrementCycleCount(audio.targetType)
                     }
+                    cloudSyncManager.scheduleAutoSync()
                 }
             }
         )

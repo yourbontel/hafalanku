@@ -2,10 +2,12 @@ package com.hafalan.quranmutun.data.repository
 
 import com.hafalan.quranmutun.data.local.AppDatabase
 import com.hafalan.quranmutun.data.local.DriveAudioEntity
+import com.hafalan.quranmutun.data.local.ListeningPreferences
 import com.hafalan.quranmutun.data.local.MutunItemEntity
 import com.hafalan.quranmutun.data.local.MutunSectionEntity
 import com.hafalan.quranmutun.data.local.SurahProgressEntity
 import com.hafalan.quranmutun.data.model.MemorizationStatus
+import com.hafalan.quranmutun.data.sync.HafalanSyncSnapshot
 import kotlinx.coroutines.flow.Flow
 
 class HafalanRepository(private val db: AppDatabase) {
@@ -119,5 +121,33 @@ class HafalanRepository(private val db: AppDatabase) {
 
     suspend fun saveAudioPosition(audioId: Long, positionMs: Long) {
         audioDao.updatePosition(audioId, positionMs)
+    }
+
+    suspend fun buildSyncSnapshot(
+        listeningPrefs: ListeningPreferences,
+        deviceLabel: String
+    ): HafalanSyncSnapshot {
+        val surahs = surahDao.getAllOnce()
+        val mutunItems = mutunDao.getAllMutunOnce()
+        val mutunSections = mutunDao.getAllSectionsOnce()
+        val driveAudios = audioDao.getAllOnce()
+        return HafalanSyncSnapshot(
+            surahs = surahs,
+            mutunItems = mutunItems,
+            mutunSections = mutunSections,
+            driveAudios = driveAudios,
+            listeningPrefs = listeningPrefs,
+            syncedAt = System.currentTimeMillis(),
+            deviceLabel = deviceLabel
+        )
+    }
+
+    suspend fun applySyncSnapshot(snapshot: HafalanSyncSnapshot) {
+        db.replaceAllFromSync(
+            surahs = snapshot.surahs,
+            mutunItems = snapshot.mutunItems,
+            mutunSections = snapshot.mutunSections,
+            driveAudios = snapshot.driveAudios
+        )
     }
 }

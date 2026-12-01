@@ -1,0 +1,15 @@
+# Isolasi folder /hafalan-api/ agar aturan rewrite website utama tidak mengganggu API
+<IfModule mod_rewrite.c>
+    RewriteEngine Off
+</IfModule>
+
+# Lindungi file konfigurasi & skema SQL agar tidak bisa diunduh lewat browser
+<FilesMatch "^(config\.php|config\.example\.php|schema\.sql|README_CPANEL\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

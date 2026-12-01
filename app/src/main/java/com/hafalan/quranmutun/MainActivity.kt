@@ -63,7 +63,12 @@ private data class AddAudioDialogConfig(
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels {
         val app = application as HafalanApp
-        MainViewModel.Factory(app.repository, app.audioPlayerManager, app.userPreferences)
+        MainViewModel.Factory(
+            app.repository,
+            app.audioPlayerManager,
+            app.userPreferences,
+            app.cloudSyncManager
+        )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -92,6 +97,7 @@ class MainActivity : ComponentActivity() {
 private fun HafalanRootScreen(viewModel: MainViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val audioState by viewModel.audioState.collectAsStateWithLifecycle()
+    val syncState by viewModel.syncUiState.collectAsStateWithLifecycle()
 
     var currentTab by remember { mutableStateOf(AppTab.LISTEN) }
     var showFullPlayerSheet by remember { mutableStateOf(false) }
@@ -202,9 +208,14 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                         mutunItems = uiState.mutunItems,
                         audios = uiState.audios,
                         prefs = uiState.listeningPrefs,
+                        syncState = syncState,
                         activeAudioId = audioState.currentAudio?.id,
                         isAudioPlaying = audioState.isPlaying,
                         onSetHafalanRange = viewModel::setHafalanRange,
+                        onSaveSyncConfig = viewModel::saveSyncConfig,
+                        onTestSyncConnection = viewModel::testSyncConnection,
+                        onPushToMySql = viewModel::pushProgressToMySql,
+                        onPullFromMySql = viewModel::pullProgressFromMySql,
                         onAddAudioForSurah = { surah ->
                             addAudioConfig = AddAudioDialogConfig(
                                 targetType = AudioTargetType.QURAN,

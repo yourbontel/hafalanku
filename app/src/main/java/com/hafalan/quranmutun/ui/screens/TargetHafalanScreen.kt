@@ -23,16 +23,21 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.CloudUpload
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,6 +45,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -61,6 +67,10 @@ import com.hafalan.quranmutun.data.local.SurahProgressEntity
 import com.hafalan.quranmutun.data.model.AudioTargetType
 import com.hafalan.quranmutun.player.SequentialLockPolicy
 import com.hafalan.quranmutun.ui.components.formatDuration
+import com.hafalan.quranmutun.ui.viewmodel.SyncUiState
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun TargetHafalanScreen(
@@ -68,9 +78,14 @@ fun TargetHafalanScreen(
     mutunItems: List<MutunItemEntity>,
     audios: List<DriveAudioEntity>,
     prefs: ListeningPreferences,
+    syncState: SyncUiState,
     activeAudioId: Long?,
     isAudioPlaying: Boolean,
     onSetHafalanRange: (Int, Int) -> Unit,
+    onSaveSyncConfig: (String, String, Boolean) -> Unit,
+    onTestSyncConnection: () -> Unit,
+    onPushToMySql: () -> Unit,
+    onPullFromMySql: () -> Unit,
     onAddAudioForSurah: (SurahProgressEntity) -> Unit,
     onAddAudioForMutun: (MutunItemEntity) -> Unit,
     onUpdateMutunDetails: (MutunItemEntity, String, String, String) -> Unit,
@@ -84,6 +99,8 @@ fun TargetHafalanScreen(
     var editingMutun by remember { mutableStateOf<MutunItemEntity?>(null) }
     var showAddMutunDialog by remember { mutableStateOf(false) }
     var showResetStatsDialog by remember { mutableStateOf(false) }
+    var showSyncConfigDialog by remember { mutableStateOf(false) }
+    var showConfirmPullDialog by remember { mutableStateOf(false) }
 
     val targetSurahs = remember(surahs, prefs.minHafalanSurah, prefs.maxHafalanSurah) {
         surahs.filter { it.surahNumber in prefs.minHafalanSurah..prefs.maxHafalanSurah }
@@ -238,6 +255,22 @@ fun TargetHafalanScreen(
                     }
                 }
             }
+        }
+
+        item {
+            MySqlSyncCard(
+                syncState = syncState,
+                onOpenConfig = { showSyncConfigDialog = true },
+                onToggleAutoSync = { enabled ->
+                    onSaveSyncConfig(
+                        syncState.prefs.endpointUrl,
+                        syncState.prefs.apiToken,
+                        enabled
+                    )
+                },
+                onPush = onPushToMySql,
+                onPull = { showConfirmPullDialog = true }
+            )
         }
 
         item {
@@ -557,6 +590,279 @@ fun TargetHafalanScreen(
             }
         )
     }
+
+    if (showSyncConfigDialog) {
+        SyncConfigDialog(
+            initialEndpointUrl = syncState.prefs.endpointUrl,
+            initialApiToken = syncState.prefs.apiToken,
+            initialAutoSync = syncState.prefs.autoSyncEnabled,
+            isBusy = syncState.isSyncing,
+            statusMessage = syncState.statusMessage,
+            onDismiss = { showSyncConfigDialog = false },
+            onSave = { url, token, autoSync ->
+                onSaveSyncConfig(url, token, autoSync)
+                showSyncConfigDialog = false
+            },
+            onSaveAndTest = { url, token, autoSync ->
+                onSaveSyncConfig(url, token, autoSync)
+                onTestSyncConnection()
+            }
+        )
+    }
+
+    if (showConfirmPullDialog) {
+        AlertDialog(
+            onDismissRequest = { showConfirmPullDialog = false },
+            title = { Text("Pulihkan Progres dari MySQL?") },
+            text = {
+                Text(
+                    "Data progres hafalan, mutun, catatan pengulangan, dan daftar link audio di HP ini akan diganti dengan data terakhir yang tersimpan di database MySQL."
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showConfirmPullDialog = false
+                        onPullFromMySql()
+                    }
+                ) {
+                    Text("Pulihkan")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showConfirmPullDialog = false }) {
+                    Text("Batal")
+                }
+            }
+        )
+    }
+}
+
+@Composable
+private fun MySqlSyncCard(
+    syncState: SyncUiState,
+    onOpenConfig: () -> Unit,
+    onToggleAutoSync: (Boolean) -> Unit,
+    onPush: () -> Unit,
+    onPull: () -> Unit
+) {
+    val isConfigured = syncState.prefs.apiToken.isNotBlank()
+    val lastSyncLabel = remember(syncState.prefs.lastCloudSyncAt) {
+        if (syncState.prefs.lastCloudSyncAt <= 0L) {
+            "Belum pernah disimpan ke MySQL"
+        } else {
+            val fmt = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault())
+            "Terakhir sync: ${fmt.format(Date(syncState.prefs.lastCloudSyncAt))}"
+        }
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.CloudDone,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Backup MySQL (elmumtaz.web-id.id)",
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                IconButton(onClick = onOpenConfig) {
+                    Icon(
+                        imageVector = Icons.Rounded.Settings,
+                        contentDescription = "Atur koneksi MySQL"
+                    )
+                }
+            }
+
+            Text(
+                text = if (isConfigured) {
+                    "$lastSyncLabel • Hanya data progres & link (bukan file MP3)"
+                } else {
+                    "Token API belum diisi. Ketuk ikon gir untuk menghubungkan ke database MySQL baru Anda."
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            syncState.statusMessage?.takeIf { it.isNotBlank() }?.let { msg ->
+                Text(
+                    text = msg,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Auto-sync saat progres berubah",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f)
+                )
+                Switch(
+                    checked = syncState.prefs.autoSyncEnabled,
+                    onCheckedChange = { enabled ->
+                        if (enabled && !isConfigured) {
+                            onOpenConfig()
+                        } else {
+                            onToggleAutoSync(enabled)
+                        }
+                    }
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(
+                    onClick = { if (isConfigured) onPush() else onOpenConfig() },
+                    enabled = !syncState.isSyncing,
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    if (syncState.isSyncing) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Rounded.CloudUpload,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Simpan ke MySQL", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+
+                OutlinedButton(
+                    onClick = { if (isConfigured) onPull() else onOpenConfig() },
+                    enabled = !syncState.isSyncing,
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.CloudDownload,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Pulihkan", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SyncConfigDialog(
+    initialEndpointUrl: String,
+    initialApiToken: String,
+    initialAutoSync: Boolean,
+    isBusy: Boolean,
+    statusMessage: String?,
+    onDismiss: () -> Unit,
+    onSave: (String, String, Boolean) -> Unit,
+    onSaveAndTest: (String, String, Boolean) -> Unit
+) {
+    var endpointUrl by remember(initialEndpointUrl) { mutableStateOf(initialEndpointUrl) }
+    var apiToken by remember(initialApiToken) { mutableStateOf(initialApiToken) }
+    var autoSync by remember(initialAutoSync) { mutableStateOf(initialAutoSync) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Pengaturan Database MySQL") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = "Masukkan URL endpoint PHP dan api_token dari file config.php di cPanel Anda.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                OutlinedTextField(
+                    value = endpointUrl,
+                    onValueChange = { endpointUrl = it },
+                    label = { Text("URL Endpoint sync.php") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedTextField(
+                    value = apiToken,
+                    onValueChange = { apiToken = it },
+                    label = { Text("Token API (api_token)") },
+                    placeholder = { Text("Samakan dengan config.php") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Auto-sync otomatis",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Switch(
+                        checked = autoSync,
+                        onCheckedChange = { autoSync = it }
+                    )
+                }
+                statusMessage?.takeIf { it.isNotBlank() }?.let { msg ->
+                    Text(
+                        text = msg,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+                OutlinedButton(
+                    onClick = { onSaveAndTest(endpointUrl, apiToken, autoSync) },
+                    enabled = !isBusy && apiToken.isNotBlank(),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(if (isBusy) "Menghubungkan..." else "Tes Koneksi Server")
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { onSave(endpointUrl, apiToken, autoSync) }
+            ) {
+                Text("Simpan")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Tutup")
+            }
+        }
+    )
 }
 
 @Composable

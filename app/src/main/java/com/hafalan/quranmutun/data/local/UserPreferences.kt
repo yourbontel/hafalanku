@@ -2,10 +2,18 @@ package com.hafalan.quranmutun.data.local
 
 import android.content.Context
 import com.hafalan.quranmutun.data.model.AudioTargetType
+import com.hafalan.quranmutun.data.sync.MySqlSyncClient
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+
+data class SyncPreferences(
+    val endpointUrl: String = MySqlSyncClient.DEFAULT_SYNC_ENDPOINT,
+    val apiToken: String = "",
+    val autoSyncEnabled: Boolean = false,
+    val lastCloudSyncAt: Long = 0L
+)
 
 data class ListeningPreferences(
     val minHafalanSurah: Int = 1,
@@ -26,6 +34,68 @@ class UserPreferences(context: Context) {
 
     private val _state = MutableStateFlow(load())
     val state: StateFlow<ListeningPreferences> = _state.asStateFlow()
+
+    private val _syncState = MutableStateFlow(loadSync())
+    val syncState: StateFlow<SyncPreferences> = _syncState.asStateFlow()
+
+    private fun loadSync(): SyncPreferences = SyncPreferences(
+        endpointUrl = prefs.getString(KEY_SYNC_ENDPOINT_URL, MySqlSyncClient.DEFAULT_SYNC_ENDPOINT)
+            .orEmpty()
+            .ifBlank { MySqlSyncClient.DEFAULT_SYNC_ENDPOINT },
+        apiToken = prefs.getString(KEY_SYNC_API_TOKEN, "").orEmpty(),
+        autoSyncEnabled = prefs.getBoolean(KEY_SYNC_AUTO_ENABLED, false),
+        lastCloudSyncAt = prefs.getLong(KEY_SYNC_LAST_AT, 0L).coerceAtLeast(0L)
+    )
+
+    fun setSyncConfig(endpointUrl: String, apiToken: String, autoSyncEnabled: Boolean) {
+        val cleanUrl = endpointUrl.trim().ifBlank { MySqlSyncClient.DEFAULT_SYNC_ENDPOINT }
+        val cleanToken = apiToken.trim()
+        prefs.edit()
+            .putString(KEY_SYNC_ENDPOINT_URL, cleanUrl)
+            .putString(KEY_SYNC_API_TOKEN, cleanToken)
+            .putBoolean(KEY_SYNC_AUTO_ENABLED, autoSyncEnabled)
+            .apply()
+        _syncState.update {
+            it.copy(
+                endpointUrl = cleanUrl,
+                apiToken = cleanToken,
+                autoSyncEnabled = autoSyncEnabled
+            )
+        }
+    }
+
+    fun setLastCloudSyncAt(timestampMs: Long) {
+        val safe = timestampMs.coerceAtLeast(0L)
+        prefs.edit().putLong(KEY_SYNC_LAST_AT, safe).apply()
+        _syncState.update { it.copy(lastCloudSyncAt = safe) }
+    }
+
+    fun applySyncedListeningPrefs(synced: ListeningPreferences) {
+        val safeMin = synced.minHafalanSurah.coerceIn(1, 114)
+        val safeMax = synced.maxHafalanSurah.coerceIn(safeMin, 114)
+        val editor = prefs.edit()
+            .putInt(KEY_MIN_SURAH, safeMin)
+            .putInt(KEY_MAX_SURAH, safeMax)
+            .putBoolean(KEY_AUTO_ADVANCE, synced.autoAdvancePlaylist)
+            .putBoolean(KEY_KEEP_SCREEN_ON, synced.keepScreenOnInDrivingMode)
+            .putStringSet(KEY_COMPLETED_AUDIO_IDS, synced.completedAudioIds.map { it.toString() }.toSet())
+            .putString(KEY_AUDIO_PLAY_COUNTS, encodeIntMap(synced.audioPlayCounts))
+            .putInt(KEY_QURAN_CYCLE_COUNT, synced.quranCycleCount.coerceAtLeast(0))
+            .putInt(KEY_MUTUN_CYCLE_COUNT, synced.mutunCycleCount.coerceAtLeast(0))
+            .putString(KEY_AUDIO_POSITIONS_MS, encodeLongMap(synced.audioPositionsMs))
+        if (synced.lastActiveAudioId != null && synced.lastActiveAudioId > 0L) {
+            editor.putLong(KEY_LAST_ACTIVE_AUDIO_ID, synced.lastActiveAudioId)
+        } else {
+            editor.remove(KEY_LAST_ACTIVE_AUDIO_ID)
+        }
+        editor.apply()
+        _state.value = synced.copy(
+            minHafalanSurah = safeMin,
+            maxHafalanSurah = safeMax,
+            quranCycleCount = synced.quranCycleCount.coerceAtLeast(0),
+            mutunCycleCount = synced.mutunCycleCount.coerceAtLeast(0)
+        )
+    }
 
     private fun load(): ListeningPreferences {
         val minSurah = prefs.getInt(KEY_MIN_SURAH, 1).coerceIn(1, 114)
@@ -211,5 +281,9 @@ class UserPreferences(context: Context) {
         const val KEY_MUTUN_CYCLE_COUNT = "mutun_cycle_count"
         const val KEY_LAST_ACTIVE_AUDIO_ID = "last_active_audio_id"
         const val KEY_AUDIO_POSITIONS_MS = "audio_positions_ms"
+        const val KEY_SYNC_ENDPOINT_URL = "sync_endpoint_url"
+        const val KEY_SYNC_API_TOKEN = "sync_api_token"
+        const val KEY_SYNC_AUTO_ENABLED = "sync_auto_enabled"
+        const val KEY_SYNC_LAST_AT = "sync_last_at"
     }
 }

@@ -48,6 +48,33 @@ abstract class AppDatabase : RoomDatabase() {
         }
     }
 
+    suspend fun replaceAllFromSync(
+        surahs: List<SurahProgressEntity>,
+        mutunItems: List<MutunItemEntity>,
+        mutunSections: List<MutunSectionEntity>,
+        driveAudios: List<DriveAudioEntity>
+    ) {
+        withTransaction {
+            if (surahs.isNotEmpty()) {
+                surahDao().upsertAll(surahs)
+            }
+            mutunDao().deleteAllSections()
+            mutunDao().deleteAllMutun()
+            if (mutunItems.isNotEmpty()) {
+                mutunDao().insertMutunItems(mutunItems)
+                val validMutunIds = mutunItems.map { it.id }.toSet()
+                val validSections = mutunSections.filter { it.mutunId in validMutunIds }
+                if (validSections.isNotEmpty()) {
+                    mutunDao().insertSections(validSections)
+                }
+            }
+            driveAudioDao().deleteAll()
+            if (driveAudios.isNotEmpty()) {
+                driveAudioDao().insertAll(driveAudios)
+            }
+        }
+    }
+
     companion object {
         @Volatile
         private var INSTANCE: AppDatabase? = null

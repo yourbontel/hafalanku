@@ -14,11 +14,16 @@ import com.hafalan.quranmutun.data.local.ListeningPreferences
 import com.hafalan.quranmutun.data.local.MutunItemEntity
 import com.hafalan.quranmutun.data.local.MutunSectionEntity
 import com.hafalan.quranmutun.data.local.SurahProgressEntity
+import com.hafalan.quranmutun.data.local.SyncPreferences
 import com.hafalan.quranmutun.data.local.UserPreferences
 import com.hafalan.quranmutun.data.model.AudioTargetType
 import com.hafalan.quranmutun.data.model.LoopMode
 import com.hafalan.quranmutun.data.model.MemorizationStatus
 import com.hafalan.quranmutun.data.repository.HafalanRepository
+import com.hafalan.quranmutun.data.sync.CloudSyncManager
+import com.hafalan.quranmutun.data.sync.SyncPingResult
+import com.hafalan.quranmutun.data.sync.SyncPullResult
+import com.hafalan.quranmutun.data.sync.SyncPushResult
 import com.hafalan.quranmutun.player.AudioPlayerManager
 import com.hafalan.quranmutun.player.AudioPlayerState
 import com.hafalan.quranmutun.player.PlaybackProgressState
@@ -46,10 +51,17 @@ data class MainUiState(
     val isFetchingFolder: Boolean = false
 )
 
+data class SyncUiState(
+    val prefs: SyncPreferences = SyncPreferences(),
+    val isSyncing: Boolean = false,
+    val statusMessage: String? = null
+)
+
 class MainViewModel(
     private val repository: HafalanRepository,
     private val playerManager: AudioPlayerManager,
-    private val userPreferences: UserPreferences
+    private val userPreferences: UserPreferences,
+    private val cloudSyncManager: CloudSyncManager
 ) : ViewModel() {
 
     private val _isInitialized = MutableStateFlow(false)
@@ -60,6 +72,22 @@ class MainViewModel(
 
     val audioState: StateFlow<AudioPlayerState> = playerManager.state
     val audioProgressState: StateFlow<PlaybackProgressState> = playerManager.progressState
+
+    val syncUiState: StateFlow<SyncUiState> = combine(
+        userPreferences.syncState,
+        cloudSyncManager.isSyncing,
+        cloudSyncManager.lastStatusMessage
+    ) { prefs, isSyncing, statusMsg ->
+        SyncUiState(
+            prefs = prefs,
+            isSyncing = isSyncing,
+            statusMessage = statusMsg
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = SyncUiState()
+    )
 
     val uiState: StateFlow<MainUiState> = combine(
         repository.observeSurahs(),
@@ -124,16 +152,19 @@ class MainViewModel(
 
     fun setHafalanRange(minSurah: Int, maxSurah: Int) {
         userPreferences.setHafalanRange(minSurah, maxSurah)
+        cloudSyncManager.scheduleAutoSync()
         _toastMessage.tryEmit("Target hafalan diperbarui (Surah $minSurah–$maxSurah)")
     }
 
     fun setAutoAdvancePlaylist(enabled: Boolean) {
         userPreferences.setAutoAdvancePlaylist(enabled)
         playerManager.setAutoAdvancePlaylist(enabled)
+        cloudSyncManager.scheduleAutoSync()
     }
 
     fun setKeepScreenOnInDrivingMode(enabled: Boolean) {
         userPreferences.setKeepScreenOnInDrivingMode(enabled)
+        cloudSyncManager.scheduleAutoSync()
     }
 
     fun updateSurahProgress(
@@ -161,6 +192,7 @@ class MainViewModel(
                     }
                 )
             )
+            cloudSyncManager.scheduleAutoSync()
             _toastMessage.tryEmit("Progres ${surah.nameLatin} disimpan")
         }
     }
@@ -168,6 +200,7 @@ class MainViewModel(
     fun markSurahReviewedToday(surah: SurahProgressEntity) {
         viewModelScope.launch {
             repository.markSurahReviewedToday(surah)
+            cloudSyncManager.scheduleAutoSync()
             _toastMessage.tryEmit("Muraja'ah ${surah.nameLatin} tercatat")
         }
     }
@@ -201,6 +234,7 @@ class MainViewModel(
                 ),
                 sectionTitles = sections
             )
+            cloudSyncManager.scheduleAutoSync()
             _toastMessage.tryEmit("Kitab \"$title\" ditambahkan")
         }
     }
@@ -230,6 +264,7 @@ class MainViewModel(
                     }
                 )
             )
+            cloudSyncManager.scheduleAutoSync()
             _toastMessage.tryEmit("Progres ${item.title} disimpan")
         }
     }
@@ -237,6 +272,7 @@ class MainViewModel(
     fun markMutunReviewedToday(item: MutunItemEntity) {
         viewModelScope.launch {
             repository.markMutunReviewedToday(item)
+            cloudSyncManager.scheduleAutoSync()
             _toastMessage.tryEmit("Muraja'ah ${item.title} tercatat")
         }
     }
@@ -260,6 +296,7 @@ class MainViewModel(
                     author = author.trim()
                 )
             )
+            cloudSyncManager.scheduleAutoSync()
             _toastMessage.tryEmit("Judul mutun diubah menjadi \"$trimmedTitle\"")
         }
     }
@@ -267,6 +304,7 @@ class MainViewModel(
     fun deleteMutun(item: MutunItemEntity) {
         viewModelScope.launch {
             repository.deleteMutun(item)
+            cloudSyncManager.scheduleAutoSync()
             _toastMessage.tryEmit("${item.title} dihapus")
         }
     }
@@ -275,18 +313,21 @@ class MainViewModel(
         if (title.isBlank()) return
         viewModelScope.launch {
             repository.addMutunSection(mutunId, nextOrderIndex, title, unitRangeLabel)
+            cloudSyncManager.scheduleAutoSync()
         }
     }
 
     fun toggleMutunSection(section: MutunSectionEntity) {
         viewModelScope.launch {
             repository.toggleMutunSection(section)
+            cloudSyncManager.scheduleAutoSync()
         }
     }
 
     fun deleteMutunSection(section: MutunSectionEntity) {
         viewModelScope.launch {
             repository.deleteMutunSection(section)
+            cloudSyncManager.scheduleAutoSync()
         }
     }
 
@@ -443,12 +484,14 @@ class MainViewModel(
             )
         }
         repository.addAudios(entities)
+        cloudSyncManager.scheduleAutoSync()
         _toastMessage.tryEmit("${entities.size} audio Google Drive ditambahkan")
     }
 
     fun updateAudioLink(audio: DriveAudioEntity) {
         viewModelScope.launch {
             repository.updateAudio(audio)
+            cloudSyncManager.scheduleAutoSync()
             _toastMessage.tryEmit("Audio diperbarui")
         }
     }
@@ -460,12 +503,14 @@ class MainViewModel(
             }
             userPreferences.clearLastActiveAudioIfMatches(audio.id)
             repository.deleteAudio(audio)
+            cloudSyncManager.scheduleAutoSync()
             _toastMessage.tryEmit("Audio dihapus")
         }
     }
 
     fun persistPlaybackPosition() {
         playerManager.persistCurrentPositionNow()
+        cloudSyncManager.scheduleAutoSync()
     }
 
     fun playAudio(audio: DriveAudioEntity, playlistHint: List<DriveAudioEntity> = uiState.value.audios) {
@@ -520,12 +565,57 @@ class MainViewModel(
             maxHafalanSurah = prefs.maxHafalanSurah
         )
         userPreferences.resetCompletedAudios(canonicalPlaylist.map { it.id })
+        cloudSyncManager.scheduleAutoSync()
         _toastMessage.tryEmit("Urutan ${targetType.labelId} dikunci ulang dari awal")
     }
 
     fun resetRepetitionStats() {
         userPreferences.resetAllRepetitionStats()
+        cloudSyncManager.scheduleAutoSync()
         _toastMessage.tryEmit("Catatan jumlah pengulangan direset")
+    }
+
+    fun saveSyncConfig(endpointUrl: String, apiToken: String, autoSyncEnabled: Boolean) {
+        cloudSyncManager.saveConfig(endpointUrl, apiToken, autoSyncEnabled)
+        _toastMessage.tryEmit("Pengaturan sinkronisasi MySQL disimpan")
+    }
+
+    fun testSyncConnection() {
+        viewModelScope.launch {
+            when (val res = cloudSyncManager.testConnection()) {
+                is SyncPingResult.Success ->
+                    _toastMessage.tryEmit("Koneksi MySQL berhasil (${res.surahCount} surah, ${res.mutunCount} mutun)")
+                is SyncPingResult.Error ->
+                    _toastMessage.tryEmit(res.message)
+            }
+        }
+    }
+
+    fun pushProgressToMySql() {
+        viewModelScope.launch {
+            when (val res = cloudSyncManager.pushNow()) {
+                is SyncPushResult.Success ->
+                    _toastMessage.tryEmit("Semua progres berhasil disimpan ke MySQL")
+                is SyncPushResult.Error ->
+                    _toastMessage.tryEmit(res.message)
+            }
+        }
+    }
+
+    fun pullProgressFromMySql() {
+        viewModelScope.launch {
+            when (val res = cloudSyncManager.pullNow()) {
+                is SyncPullResult.Success -> {
+                    if (res.hasData) {
+                        _toastMessage.tryEmit("Progres berhasil dipulihkan dari MySQL")
+                    } else {
+                        _toastMessage.tryEmit("Database MySQL masih kosong (belum ada backup)")
+                    }
+                }
+                is SyncPullResult.Error ->
+                    _toastMessage.tryEmit(res.message)
+            }
+        }
     }
 
     fun togglePlayPause() = playerManager.togglePlayPause()
@@ -548,11 +638,12 @@ class MainViewModel(
     class Factory(
         private val repository: HafalanRepository,
         private val playerManager: AudioPlayerManager,
-        private val userPreferences: UserPreferences
+        private val userPreferences: UserPreferences,
+        private val cloudSyncManager: CloudSyncManager
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return MainViewModel(repository, playerManager, userPreferences) as T
+            return MainViewModel(repository, playerManager, userPreferences, cloudSyncManager) as T
         }
     }
 }
