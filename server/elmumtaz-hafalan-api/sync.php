@@ -393,6 +393,103 @@ if ($method === 'GET' && $action === 'ping') {
     ]);
 }
 
+function fetchHttpsText(string $url): string
+{
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_TIMEOUT => 20,
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
+            CURLOPT_USERAGENT => 'ElMumtaz-Hafalan-Deploy/1.0',
+        ]);
+        $body = curl_exec($ch);
+        $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $err = curl_error($ch);
+        curl_close($ch);
+        if ($body === false || $httpCode < 200 || $httpCode >= 300) {
+            throw new RuntimeException("Gagal mengunduh dari GitHub (HTTP $httpCode): $err");
+        }
+        return (string)$body;
+    }
+
+    $ctx = stream_context_create([
+        'http' => [
+            'method' => 'GET',
+            'timeout' => 20,
+            'header' => "User-Agent: ElMumtaz-Hafalan-Deploy/1.0\r\n",
+        ],
+        'ssl' => [
+            'verify_peer' => true,
+            'verify_peer_name' => true,
+        ],
+    ]);
+    $body = @file_get_contents($url, false, $ctx);
+    if ($body === false) {
+        throw new RuntimeException('Gagal mengunduh dari GitHub via file_get_contents.');
+    }
+    return (string)$body;
+}
+
+if ($method === 'POST' && $action === 'self_update') {
+    $data = readJsonBody();
+    $expectedSha256 = strtolower(trim((string)($data['expectedSha256'] ?? '')));
+
+    $sourceSyncUrl = 'https://raw.githubusercontent.com/yourbontel/hafalanku/main/server/elmumtaz-hafalan-api/sync.php';
+    $sourceSchemaUrl = 'https://raw.githubusercontent.com/yourbontel/hafalanku/main/server/elmumtaz-hafalan-api/schema.sql';
+
+    try {
+        $newSyncContent = fetchHttpsText($sourceSyncUrl);
+        if (
+            strlen($newSyncContent) < 5000 ||
+            strpos($newSyncContent, '<?php') !== 0 ||
+            strpos($newSyncContent, 'function ensureSchema') === false
+        ) {
+            respond(502, ['ok' => false, 'error' => 'Konten sync.php dari GitHub tidak valid.']);
+        }
+
+        $actualSha256 = hash('sha256', $newSyncContent);
+        if ($expectedSha256 !== '' && !hash_equals($expectedSha256, $actualSha256)) {
+            respond(409, [
+                'ok' => false,
+                'error' => 'Checksum sync.php dari GitHub belum cocok (mungkin CDN raw GitHub masih cache).',
+                'expectedSha256' => $expectedSha256,
+                'actualSha256' => $actualSha256,
+            ]);
+        }
+
+        $tmpSync = __DIR__ . '/sync.php.tmp';
+        $targetSync = __DIR__ . '/sync.php';
+        if (file_put_contents($tmpSync, $newSyncContent, LOCK_EX) === false) {
+            respond(500, ['ok' => false, 'error' => 'Gagal menulis file sementara sync.php.tmp (cek izin folder).']);
+        }
+        if (!rename($tmpSync, $targetSync)) {
+            @unlink($tmpSync);
+            respond(500, ['ok' => false, 'error' => 'Gagal mengganti sync.php secara atomik.']);
+        }
+
+        // Best-effort update schema.sql reference file too
+        try {
+            $newSchema = fetchHttpsText($sourceSchemaUrl);
+            if ($newSchema !== '' && strpos($newSchema, 'CREATE TABLE') !== false) {
+                @file_put_contents(__DIR__ . '/schema.sql', $newSchema, LOCK_EX);
+            }
+        } catch (Throwable $ignored) {
+        }
+
+        respond(200, [
+            'ok' => true,
+            'updatedBytes' => strlen($newSyncContent),
+            'sha256' => $actualSha256,
+        ]);
+    } catch (Throwable $e) {
+        respond(502, ['ok' => false, 'error' => $e->getMessage()]);
+    }
+}
+
 if ($method === 'GET' && ($action === '' || $action === 'pull')) {
     requireSession($pdo);
     $meta = $pdo->query('SELECT last_synced_at, last_device_label, payload_version FROM hafalan_sync_meta WHERE id = 1')->fetch();

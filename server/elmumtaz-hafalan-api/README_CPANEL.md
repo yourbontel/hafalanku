@@ -41,12 +41,8 @@ Panduan ini **100% terpisah** dari website utama Anda (`https://elmumtaz.web-id.
    - **Token API**: isi sama persis dengan `api_token` di `config.php`
 3. Klik **Tes Koneksi**, lalu klik **Simpan ke MySQL** (atau aktifkan **Auto-Sync** agar setiap perubahan progres otomatis tersimpan ke MySQL).
 
-## 5. Deploy Otomatis via FTP dari GitHub Actions
-Workflow `.github/workflows/deploy-ftp.yml` akan otomatis mengunggah `sync.php`, `schema.sql`, `.htaccess`, dan `config.example.php` (tanpa menyentuh/menghapus `config.php` di server) setiap kali ada perubahan di folder ini atau saat dijalankan manual melalui tab **Actions -> Deploy Server API via FTP**.
+## 5. Deploy Otomatis via HTTPS dari GitHub Actions (Tanpa FTP)
+Workflow `.github/workflows/deploy-ftp.yml` (*Deploy Server API via HTTPS*) akan otomatis memperbarui `sync.php` dan `schema.sql` di server melalui endpoint aman `POST ?action=self_update` menggunakan `MYSQL_SYNC_TOKEN` setiap kali ada perubahan di folder ini (atau saat dijalankan manual lewat tab **Actions**).
 
-Tambahkan **Repository Secrets** berikut di GitHub (`Settings -> Secrets and variables -> Actions`):
-- `FTP_SERVER`: host FTP hosting Anda (mis. `ftp.elmumtaz.web-id.id` atau IP server)
-- `FTP_USERNAME`: username FTP cPanel Anda
-- `FTP_PASSWORD`: password FTP Anda
-- `FTP_REMOTE_DIR` *(opsional)*: path folder tujuan di server (default: `/public_html/hafalan-api`, atau `/hafalan-api` jika akun FTP Anda root-nya langsung di `public_html`)
-- `FTP_PORT` *(opsional)*: port FTP (default: `21`)
+- **Syarat sekali di awal:** unggah `sync.php` terbaru **1 kali saja** lewat FileZilla / File Manager cPanel agar endpoint `self_update` aktif di server. Setelah itu, semua pembaruan `sync.php` ke depannya langsung otomatis lewat HTTPS tanpa perlu membuka FTP lagi.
+- File `config.php` di server tidak pernah disentuh atau ditimpa oleh proses ini.

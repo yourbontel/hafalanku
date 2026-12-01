@@ -1,4 +1,4 @@
-name: Deploy Server API via FTP
+name: Deploy Server API via HTTPS
 
 on:
   push:
@@ -12,95 +12,100 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      FTP_SERVER: ${{ secrets.FTP_SERVER }}
-      FTP_PORT: ${{ secrets.FTP_PORT }}
-      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-      FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+      MYSQL_SYNC_TOKEN: ${{ secrets.MYSQL_SYNC_TOKEN }}
+      SYNC_ENDPOINT_URL: ${{ secrets.SYNC_ENDPOINT_URL }}
       EVENT_NAME: ${{ github.event_name }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Upload server API files via FTP
+      - name: Trigger HTTPS self-update on server
         run: |
           python3 - <<'PY'
-          import ftplib
+          import hashlib
+          import json
           import os
           import sys
+          import time
+          import urllib.error
+          import urllib.request
 
-          host = os.environ.get("FTP_SERVER", "").strip()
-          port_raw = os.environ.get("FTP_PORT", "").strip()
-          port = int(port_raw) if port_raw.isdigit() else 21
-          user = os.environ.get("FTP_USERNAME", "").strip()
-          password = os.environ.get("FTP_PASSWORD", "").strip("\r\n")
-          remote_dir = os.environ.get("FTP_REMOTE_DIR", "").strip() or "/public_html/hafalan-api"
+          token = os.environ.get("MYSQL_SYNC_TOKEN", "").strip()
+          endpoint = os.environ.get("SYNC_ENDPOINT_URL", "").strip() or "https://elmumtaz.web-id.id/hafalan-api/sync.php"
           event_name = os.environ.get("EVENT_NAME", "")
 
-          if not host or not user or not password:
-              msg = (
-                  "FTP secrets belum lengkap (butuh FTP_SERVER, FTP_USERNAME, FTP_PASSWORD "
-                  "di GitHub Repository -> Settings -> Secrets and variables -> Actions)."
-              )
+          if not token:
+              msg = "Secret MYSQL_SYNC_TOKEN belum diisi di GitHub Actions."
               if event_name == "workflow_dispatch":
                   print(msg, file=sys.stderr)
                   sys.exit(1)
-              print(f"Melewati deploy FTP otomatis: {msg}")
+              print(f"Melewati deploy otomatis: {msg}")
               sys.exit(0)
 
-          local_dir = "server/elmumtaz-hafalan-api"
-          files_to_upload = [
-              "sync.php",
-              "schema.sql",
-              ".htaccess",
-              "config.example.php",
-          ]
+          with open("server/elmumtaz-hafalan-api/sync.php", "rb") as f:
+              expected_sha256 = hashlib.sha256(f.read()).hexdigest()
 
-          print(f"Diagnostik format: user_len={len(user)}, has_at={'@' in user}, pass_len={len(password)}, port={port}")
+          update_url = f"{endpoint}?action=self_update"
+          ping_url = f"{endpoint}?action=ping"
+          payload = json.dumps({"expectedSha256": expected_sha256}).encode("utf-8")
 
-          def connect_ftp():
+          # Retry briefly in case raw.githubusercontent.com CDN takes a few seconds to reflect the new commit
+          last_error = None
+          for attempt in range(1, 5):
+              req = urllib.request.Request(
+                  update_url,
+                  data=payload,
+                  method="POST",
+                  headers={
+                      "Content-Type": "application/json",
+                      "X-Api-Key": token,
+                      "User-Agent": "GitHub-Actions-Deploy/1.0",
+                  },
+              )
               try:
-                  ftps = ftplib.FTP_TLS()
-                  welcome = ftps.connect(host, port, timeout=30)
-                  print(f"Banner FTPS: {welcome}")
-                  ftps.login(user, password)
-                  ftps.prot_p()
-                  print(f"Terhubung ke server via FTPS (TLS).")
-                  return ftps
-              except Exception as tls_err:
-                  print(f"FTPS gagal ({tls_err}), mencoba FTP standar...")
-                  ftp = ftplib.FTP()
-                  welcome = ftp.connect(host, port, timeout=30)
-                  print(f"Banner FTP: {welcome}")
-                  ftp.login(user, password)
-                  print(f"Terhubung ke server via FTP.")
-                  return ftp
-
-          ftp = connect_ftp()
-          try:
-              # Ensure remote directory path exists without wiping existing config.php
-              parts = [p for p in remote_dir.split("/") if p]
-              if remote_dir.startswith("/"):
-                  ftp.cwd("/")
-              for part in parts:
-                  try:
-                      ftp.cwd(part)
-                  except ftplib.error_perm:
-                      ftp.mkd(part)
-                      ftp.cwd(part)
-
-              print(f"Folder aktif di server: {ftp.pwd()}")
-              for fname in files_to_upload:
-                  fpath = os.path.join(local_dir, fname)
-                  if not os.path.isfile(fpath):
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      body = json.loads(resp.read().decode("utf-8"))
+                      print(f"Self-update berhasil (percobaan #{attempt}): {body}")
+                      last_error = None
+                      break
+              except urllib.error.HTTPError as e:
+                  err_body = e.read().decode("utf-8", errors="replace")
+                  if e.code == 405:
+                      print(
+                          "Endpoint action=self_update belum terpasang di server. "
+                          "Upload sync.php 1x saja lewat FileZilla/cPanel, setelah itu semua push berikutnya otomatis!",
+                          file=sys.stderr,
+                      )
+                      sys.exit(1)
+                  if e.code == 409 and attempt < 4:
+                      print(f"Percobaan #{attempt}: raw GitHub belum ter-refresh (409), tunggu 5 detik...")
+                      last_error = f"HTTP {e.code}: {err_body}"
+                      time.sleep(5)
                       continue
-                  with open(fpath, "rb") as f:
-                      ftp.storbinary(f"STOR {fname}", f)
-                  print(f"Uploaded: {fname}")
-          finally:
-              try:
-                  ftp.quit()
-              except Exception:
-                  ftp.close()
+                  last_error = f"HTTP {e.code}: {err_body}"
+                  break
+              except Exception as ex:
+                  last_error = str(ex)
+                  break
+
+          if last_error is not None:
+              print(f"Deploy HTTPS gagal: {last_error}", file=sys.stderr)
+              sys.exit(1)
+
+          # Verify the newly updated sync.php responds cleanly and triggers ensureSchema()
+          ping_req = urllib.request.Request(
+              ping_url,
+              method="GET",
+              headers={
+                  "X-Api-Key": token,
+                  "User-Agent": "GitHub-Actions-Deploy/1.0",
+              },
+          )
+          with urllib.request.urlopen(ping_req, timeout=20) as resp:
+              ping_body = json.loads(resp.read().decode("utf-8"))
+              print(f"Verifikasi ping setelah update: {ping_body}")
+              if not ping_body.get("ok"):
+                  print("Ping server setelah update mengembalikan ok=false", file=sys.stderr)
+                  sys.exit(1)
           PY
