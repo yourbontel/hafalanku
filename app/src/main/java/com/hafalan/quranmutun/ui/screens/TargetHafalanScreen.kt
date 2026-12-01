@@ -58,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.hafalan.quranmutun.data.local.DriveAudioEntity
@@ -86,6 +87,8 @@ fun TargetHafalanScreen(
     onTestSyncConnection: () -> Unit,
     onPushToMySql: () -> Unit,
     onPullFromMySql: () -> Unit,
+    onChangePassword: (String, String, String, (Boolean) -> Unit) -> Unit,
+    onLogout: () -> Unit,
     onAddAudioForSurah: (SurahProgressEntity) -> Unit,
     onAddAudioForMutun: (MutunItemEntity) -> Unit,
     onUpdateMutunDetails: (MutunItemEntity, String, String, String) -> Unit,
@@ -101,6 +104,8 @@ fun TargetHafalanScreen(
     var showResetStatsDialog by remember { mutableStateOf(false) }
     var showSyncConfigDialog by remember { mutableStateOf(false) }
     var showConfirmPullDialog by remember { mutableStateOf(false) }
+    var showChangePasswordDialog by remember { mutableStateOf(false) }
+    var showConfirmLogoutDialog by remember { mutableStateOf(false) }
 
     val targetSurahs = remember(surahs, prefs.minHafalanSurah, prefs.maxHafalanSurah) {
         surahs.filter { it.surahNumber in prefs.minHafalanSurah..prefs.maxHafalanSurah }
@@ -269,7 +274,9 @@ fun TargetHafalanScreen(
                     )
                 },
                 onPush = onPushToMySql,
-                onPull = { showConfirmPullDialog = true }
+                onPull = { showConfirmPullDialog = true },
+                onOpenChangePassword = { showChangePasswordDialog = true },
+                onRequestLogout = { showConfirmLogoutDialog = true }
             )
         }
 
@@ -636,6 +643,45 @@ fun TargetHafalanScreen(
             }
         )
     }
+
+    if (showChangePasswordDialog) {
+        ChangePasswordDialog(
+            onDismiss = { showChangePasswordDialog = false },
+            onSubmit = { currentPass, newPass, confirmPass ->
+                onChangePassword(currentPass, newPass, confirmPass) { success ->
+                    if (success) showChangePasswordDialog = false
+                }
+            }
+        )
+    }
+
+    if (showConfirmLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = { showConfirmLogoutDialog = false },
+            title = { Text("Keluar dari Akun?") },
+            text = {
+                Text(
+                    "Progres terbaru akan disinkronkan ke MySQL sebelum keluar. Anda dapat masuk kembali kapan saja menggunakan username & password Anda."
+                )
+            },
+            confirmButton = {
+                Button(
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    onClick = {
+                        showConfirmLogoutDialog = false
+                        onLogout()
+                    }
+                ) {
+                    Text("Keluar")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showConfirmLogoutDialog = false }) {
+                    Text("Batal")
+                }
+            }
+        )
+    }
 }
 
 @Composable
@@ -644,7 +690,9 @@ private fun MySqlSyncCard(
     onOpenConfig: () -> Unit,
     onToggleAutoSync: (Boolean) -> Unit,
     onPush: () -> Unit,
-    onPull: () -> Unit
+    onPull: () -> Unit,
+    onOpenChangePassword: () -> Unit,
+    onRequestLogout: () -> Unit
 ) {
     val isConfigured = syncState.prefs.apiToken.isNotBlank()
     val lastSyncLabel = remember(syncState.prefs.lastCloudSyncAt) {
@@ -697,7 +745,8 @@ private fun MySqlSyncCard(
 
             Text(
                 text = if (isConfigured) {
-                    "$lastSyncLabel • Hanya data progres & link (bukan file MP3)"
+                    val userLabel = syncState.prefs.loggedInUsername.takeIf { it.isNotBlank() }?.let { "Akun: $it • " } ?: ""
+                    "$userLabel$lastSyncLabel"
                 } else {
                     "Token API belum diisi. Ketuk ikon gir untuk menghubungkan ke database MySQL baru Anda."
                 },
@@ -776,8 +825,79 @@ private fun MySqlSyncCard(
                     Text("Pulihkan", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                TextButton(onClick = onOpenChangePassword) {
+                    Text("Ganti Password")
+                }
+                TextButton(
+                    onClick = onRequestLogout,
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
+                ) {
+                    Text("Keluar (Logout)")
+                }
+            }
         }
     }
+}
+
+@Composable
+private fun ChangePasswordDialog(
+    onDismiss: () -> Unit,
+    onSubmit: (String, String, String) -> Unit
+) {
+    var currentPassword by remember { mutableStateOf("") }
+    var newPassword by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Ganti Password Akun") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = currentPassword,
+                    onValueChange = { currentPassword = it },
+                    label = { Text("Password Saat Ini") },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedTextField(
+                    value = newPassword,
+                    onValueChange = { newPassword = it },
+                    label = { Text("Password Baru (min. 4 karakter)") },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedTextField(
+                    value = confirmPassword,
+                    onValueChange = { confirmPassword = it },
+                    label = { Text("Konfirmasi Password Baru") },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                enabled = currentPassword.isNotEmpty() && newPassword.length >= 4 && confirmPassword.isNotEmpty(),
+                onClick = { onSubmit(currentPassword, newPassword, confirmPassword) }
+            ) {
+                Text("Simpan")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Batal")
+            }
+        }
+    )
 }
 
 @Composable

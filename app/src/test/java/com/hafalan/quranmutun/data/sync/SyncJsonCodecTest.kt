@@ -163,4 +163,31 @@ class SyncJsonCodecTest {
             MySqlSyncClient.buildActionUrl("https://elmumtaz.web-id.id/hafalan-api/sync.php?v=1", "push")
         )
     }
+
+    @Test
+    fun `decodes auth status, login, and change password responses`() {
+        val statusRes = SyncJsonCodec.decodeAuthStatusResponse("""{"ok":true,"hasAccount":false}""")
+        assertTrue(statusRes is AuthStatusResult.Success)
+        assertEquals(false, (statusRes as AuthStatusResult.Success).hasAccount)
+
+        val loginPayload = SyncJsonCodec.encodeLoginPayload("azhar", "secret123", "Pixel")
+        val loginMap = SimpleJson.parseObject(loginPayload)
+        assertEquals("azhar", loginMap["username"])
+        assertEquals("secret123", loginMap["password"])
+
+        val loginOk = SyncJsonCodec.decodeAuthLoginResponse(
+            """{"ok":true,"username":"azhar","sessionToken":"tok_abc123"}"""
+        )
+        assertTrue(loginOk is AuthLoginResult.Success)
+        assertEquals("azhar", (loginOk as AuthLoginResult.Success).username)
+        assertEquals("tok_abc123", loginOk.sessionToken)
+
+        val loginErr = SyncJsonCodec.decodeAuthLoginResponse(
+            """{"ok":false,"error":"Username atau password salah."}"""
+        )
+        assertTrue(loginErr is AuthLoginResult.Error)
+
+        val changeOk = SyncJsonCodec.decodeChangePasswordResponse("""{"ok":true,"username":"azhar"}""")
+        assertTrue(changeOk is AuthChangePasswordResult.Success)
+    }
 }

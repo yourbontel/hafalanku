@@ -28,14 +28,15 @@ if ($expectedToken === '' || strpos($expectedToken, 'GANTI_DENGAN_TOKEN') !== fa
     ]);
 }
 
-function getHeaderToken(): string
+function getHeaderValue(string $headerName): string
 {
-    if (!empty($_SERVER['HTTP_X_API_KEY'])) {
-        return trim((string)$_SERVER['HTTP_X_API_KEY']);
+    $serverKey = 'HTTP_' . strtoupper(str_replace('-', '_', $headerName));
+    if (!empty($_SERVER[$serverKey])) {
+        return trim((string)$_SERVER[$serverKey]);
     }
     if (function_exists('getallheaders')) {
         foreach (getallheaders() as $key => $value) {
-            if (strcasecmp((string)$key, 'X-Api-Key') === 0) {
+            if (strcasecmp((string)$key, $headerName) === 0) {
                 return trim((string)$value);
             }
         }
@@ -43,7 +44,7 @@ function getHeaderToken(): string
     return '';
 }
 
-$providedToken = getHeaderToken();
+$providedToken = getHeaderValue('X-Api-Key');
 if (!hash_equals($expectedToken, $providedToken)) {
     respond(401, [
         'ok' => false,
@@ -161,12 +162,206 @@ function ensureSchema(PDO $pdo): void
         `payload_version` INT NOT NULL DEFAULT 1,
         PRIMARY KEY (`id`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS `hafalan_users` (
+        `id` INT NOT NULL AUTO_INCREMENT,
+        `username` VARCHAR(64) NOT NULL,
+        `password_hash` VARCHAR(255) NOT NULL,
+        `created_at` BIGINT NOT NULL DEFAULT 0,
+        `updated_at` BIGINT NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        UNIQUE KEY `uniq_username` (`username`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS `hafalan_sessions` (
+        `token_hash` CHAR(64) NOT NULL,
+        `user_id` INT NOT NULL,
+        `device_label` VARCHAR(120) NOT NULL DEFAULT '',
+        `created_at` BIGINT NOT NULL DEFAULT 0,
+        `last_used_at` BIGINT NOT NULL DEFAULT 0,
+        PRIMARY KEY (`token_hash`),
+        KEY `idx_user_id` (`user_id`),
+        CONSTRAINT `fk_session_user`
+            FOREIGN KEY (`user_id`) REFERENCES `hafalan_users` (`id`)
+            ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 }
 
 ensureSchema($pdo);
 
+function readJsonBody(): array
+{
+    $raw = file_get_contents('php://input');
+    $data = json_decode((string)$raw, true);
+    if (!is_array($data)) {
+        respond(400, ['ok' => false, 'error' => 'Payload JSON tidak valid.']);
+    }
+    return $data;
+}
+
+function createSessionToken(PDO $pdo, int $userId, string $deviceLabel): string
+{
+    $rawToken = bin2hex(random_bytes(32));
+    $tokenHash = hash('sha256', $rawToken);
+    $nowMs = (int)round(microtime(true) * 1000);
+    $stmt = $pdo->prepare(
+        'INSERT INTO hafalan_sessions (token_hash, user_id, device_label, created_at, last_used_at)
+         VALUES (:token_hash, :user_id, :device_label, :created_at, :last_used_at)'
+    );
+    $stmt->execute([
+        ':token_hash' => $tokenHash,
+        ':user_id' => $userId,
+        ':device_label' => substr($deviceLabel, 0, 120),
+        ':created_at' => $nowMs,
+        ':last_used_at' => $nowMs,
+    ]);
+    return $rawToken;
+}
+
+function requireSession(PDO $pdo): array
+{
+    $rawToken = getHeaderValue('X-Session-Token');
+    if ($rawToken === '') {
+        respond(401, ['ok' => false, 'error' => 'Sesi login tidak ditemukan. Silakan masuk kembali.']);
+    }
+    $tokenHash = hash('sha256', $rawToken);
+    $stmt = $pdo->prepare(
+        'SELECT s.token_hash, u.id AS user_id, u.username, u.password_hash
+         FROM hafalan_sessions s
+         INNER JOIN hafalan_users u ON u.id = s.user_id
+         WHERE s.token_hash = :token_hash
+         LIMIT 1'
+    );
+    $stmt->execute([':token_hash' => $tokenHash]);
+    $row = $stmt->fetch();
+    if (!$row) {
+        respond(401, ['ok' => false, 'error' => 'Sesi login sudah berakhir. Silakan masuk ulang.']);
+    }
+    $nowMs = (int)round(microtime(true) * 1000);
+    $upd = $pdo->prepare('UPDATE hafalan_sessions SET last_used_at = :now_ms WHERE token_hash = :token_hash');
+    $upd->execute([':now_ms' => $nowMs, ':token_hash' => $tokenHash]);
+    return $row;
+}
+
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 $action = strtolower((string)($_GET['action'] ?? ''));
+
+if ($method === 'GET' && $action === 'auth_status') {
+    $userCount = (int)$pdo->query('SELECT COUNT(*) FROM hafalan_users')->fetchColumn();
+    respond(200, [
+        'ok' => true,
+        'hasAccount' => $userCount > 0,
+    ]);
+}
+
+if ($method === 'POST' && $action === 'setup_owner') {
+    $userCount = (int)$pdo->query('SELECT COUNT(*) FROM hafalan_users')->fetchColumn();
+    if ($userCount > 0) {
+        respond(403, ['ok' => false, 'error' => 'Akun pribadi sudah dibuat. Silakan login menggunakan username & password Anda.']);
+    }
+    $data = readJsonBody();
+    $username = trim((string)($data['username'] ?? ''));
+    $password = (string)($data['password'] ?? '');
+    $deviceLabel = trim((string)($data['deviceLabel'] ?? 'Android'));
+
+    if (strlen($username) < 3 || strlen($username) > 64) {
+        respond(400, ['ok' => false, 'error' => 'Username minimal 3 karakter.']);
+    }
+    if (strlen($password) < 4) {
+        respond(400, ['ok' => false, 'error' => 'Password minimal 4 karakter.']);
+    }
+
+    $nowMs = (int)round(microtime(true) * 1000);
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+    $stmt = $pdo->prepare(
+        'INSERT INTO hafalan_users (username, password_hash, created_at, updated_at)
+         VALUES (:username, :password_hash, :created_at, :updated_at)'
+    );
+    $stmt->execute([
+        ':username' => $username,
+        ':password_hash' => $hash,
+        ':created_at' => $nowMs,
+        ':updated_at' => $nowMs,
+    ]);
+    $userId = (int)$pdo->lastInsertId();
+    $sessionToken = createSessionToken($pdo, $userId, $deviceLabel !== '' ? $deviceLabel : 'Android');
+
+    respond(200, [
+        'ok' => true,
+        'username' => $username,
+        'sessionToken' => $sessionToken,
+    ]);
+}
+
+if ($method === 'POST' && $action === 'login') {
+    $data = readJsonBody();
+    $username = trim((string)($data['username'] ?? ''));
+    $password = (string)($data['password'] ?? '');
+    $deviceLabel = trim((string)($data['deviceLabel'] ?? 'Android'));
+
+    if ($username === '' || $password === '') {
+        respond(400, ['ok' => false, 'error' => 'Username dan password wajib diisi.']);
+    }
+
+    $stmt = $pdo->prepare('SELECT id, username, password_hash FROM hafalan_users WHERE username = :username LIMIT 1');
+    $stmt->execute([':username' => $username]);
+    $user = $stmt->fetch();
+    if (!$user || !password_verify($password, (string)$user['password_hash'])) {
+        respond(401, ['ok' => false, 'error' => 'Username atau password salah.']);
+    }
+
+    $sessionToken = createSessionToken($pdo, (int)$user['id'], $deviceLabel !== '' ? $deviceLabel : 'Android');
+    respond(200, [
+        'ok' => true,
+        'username' => (string)$user['username'],
+        'sessionToken' => $sessionToken,
+    ]);
+}
+
+if ($method === 'POST' && $action === 'logout') {
+    $rawToken = getHeaderValue('X-Session-Token');
+    if ($rawToken !== '') {
+        $stmt = $pdo->prepare('DELETE FROM hafalan_sessions WHERE token_hash = :token_hash');
+        $stmt->execute([':token_hash' => hash('sha256', $rawToken)]);
+    }
+    respond(200, ['ok' => true]);
+}
+
+if ($method === 'POST' && $action === 'change_password') {
+    $session = requireSession($pdo);
+    $data = readJsonBody();
+    $currentPassword = (string)($data['currentPassword'] ?? '');
+    $newPassword = (string)($data['newPassword'] ?? '');
+    $newUsername = trim((string)($data['newUsername'] ?? ''));
+
+    if (!password_verify($currentPassword, (string)$session['password_hash'])) {
+        respond(401, ['ok' => false, 'error' => 'Password saat ini tidak sesuai.']);
+    }
+    if (strlen($newPassword) < 4) {
+        respond(400, ['ok' => false, 'error' => 'Password baru minimal 4 karakter.']);
+    }
+
+    $finalUsername = $newUsername !== '' ? $newUsername : (string)$session['username'];
+    if (strlen($finalUsername) < 3 || strlen($finalUsername) > 64) {
+        respond(400, ['ok' => false, 'error' => 'Username minimal 3 karakter.']);
+    }
+
+    $nowMs = (int)round(microtime(true) * 1000);
+    $stmt = $pdo->prepare(
+        'UPDATE hafalan_users SET username = :username, password_hash = :password_hash, updated_at = :updated_at WHERE id = :id'
+    );
+    $stmt->execute([
+        ':username' => $finalUsername,
+        ':password_hash' => password_hash($newPassword, PASSWORD_DEFAULT),
+        ':updated_at' => $nowMs,
+        ':id' => (int)$session['user_id'],
+    ]);
+
+    respond(200, [
+        'ok' => true,
+        'username' => $finalUsername,
+    ]);
+}
 
 if ($method === 'GET' && $action === 'ping') {
     $meta = $pdo->query('SELECT last_synced_at, last_device_label, payload_version FROM hafalan_sync_meta WHERE id = 1')->fetch();
@@ -187,6 +382,7 @@ if ($method === 'GET' && $action === 'ping') {
 }
 
 if ($method === 'GET' && ($action === '' || $action === 'pull')) {
+    requireSession($pdo);
     $meta = $pdo->query('SELECT last_synced_at, last_device_label, payload_version FROM hafalan_sync_meta WHERE id = 1')->fetch();
 
     $surahs = [];
@@ -292,11 +488,8 @@ if ($method === 'GET' && ($action === '' || $action === 'pull')) {
 }
 
 if ($method === 'POST' && ($action === '' || $action === 'push')) {
-    $rawBody = file_get_contents('php://input');
-    $data = json_decode((string)$rawBody, true);
-    if (!is_array($data)) {
-        respond(400, ['ok' => false, 'error' => 'Payload JSON tidak valid.']);
-    }
+    requireSession($pdo);
+    $data = readJsonBody();
 
     $nowMs = (int)round(microtime(true) * 1000);
     $syncedAt = isset($data['syncedAt']) ? (int)$data['syncedAt'] : $nowMs;

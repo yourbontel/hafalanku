@@ -95,3 +95,26 @@ CREATE TABLE IF NOT EXISTS `hafalan_sync_meta` (
     `payload_version` INT NOT NULL DEFAULT 1,
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `hafalan_users` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `username` VARCHAR(64) NOT NULL,
+    `password_hash` VARCHAR(255) NOT NULL,
+    `created_at` BIGINT NOT NULL DEFAULT 0,
+    `updated_at` BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uniq_username` (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `hafalan_sessions` (
+    `token_hash` CHAR(64) NOT NULL,
+    `user_id` INT NOT NULL,
+    `device_label` VARCHAR(120) NOT NULL DEFAULT '',
+    `created_at` BIGINT NOT NULL DEFAULT 0,
+    `last_used_at` BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (`token_hash`),
+    KEY `idx_user_id` (`user_id`),
+    CONSTRAINT `fk_session_user`
+        FOREIGN KEY (`user_id`) REFERENCES `hafalan_users` (`id`)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

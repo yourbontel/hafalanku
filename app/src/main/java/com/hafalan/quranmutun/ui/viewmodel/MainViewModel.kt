@@ -20,6 +20,9 @@ import com.hafalan.quranmutun.data.model.AudioTargetType
 import com.hafalan.quranmutun.data.model.LoopMode
 import com.hafalan.quranmutun.data.model.MemorizationStatus
 import com.hafalan.quranmutun.data.repository.HafalanRepository
+import com.hafalan.quranmutun.data.sync.AuthChangePasswordResult
+import com.hafalan.quranmutun.data.sync.AuthLoginResult
+import com.hafalan.quranmutun.data.sync.AuthStatusResult
 import com.hafalan.quranmutun.data.sync.CloudSyncManager
 import com.hafalan.quranmutun.data.sync.SyncPingResult
 import com.hafalan.quranmutun.data.sync.SyncPullResult
@@ -38,6 +41,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class MainUiState(
@@ -57,6 +61,15 @@ data class SyncUiState(
     val statusMessage: String? = null
 )
 
+data class AuthUiState(
+    val isLoggedIn: Boolean = false,
+    val username: String = "",
+    val isCheckingServer: Boolean = false,
+    val isSubmitting: Boolean = false,
+    val hasExistingAccount: Boolean? = null,
+    val errorMessage: String? = null
+)
+
 class MainViewModel(
     private val repository: HafalanRepository,
     private val playerManager: AudioPlayerManager,
@@ -66,12 +79,30 @@ class MainViewModel(
 
     private val _isInitialized = MutableStateFlow(false)
     private val _isFetchingFolder = MutableStateFlow(false)
+    private val _authFormState = MutableStateFlow(AuthUiState())
 
     private val _toastMessage = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val toastMessage = _toastMessage.asSharedFlow()
 
     val audioState: StateFlow<AudioPlayerState> = playerManager.state
     val audioProgressState: StateFlow<PlaybackProgressState> = playerManager.progressState
+
+    val authUiState: StateFlow<AuthUiState> = combine(
+        userPreferences.syncState,
+        _authFormState
+    ) { syncPrefs, form ->
+        form.copy(
+            isLoggedIn = syncPrefs.isLoggedIn,
+            username = syncPrefs.loggedInUsername
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = AuthUiState(
+            isLoggedIn = userPreferences.syncState.value.isLoggedIn,
+            username = userPreferences.syncState.value.loggedInUsername
+        )
+    )
 
     val syncUiState: StateFlow<SyncUiState> = combine(
         userPreferences.syncState,
@@ -619,6 +650,132 @@ class MainViewModel(
                 is SyncPullResult.Error ->
                     _toastMessage.tryEmit(res.message)
             }
+        }
+    }
+
+    fun checkAuthServerStatus() {
+        viewModelScope.launch {
+            _authFormState.update { it.copy(isCheckingServer = true, errorMessage = null) }
+            when (val res = cloudSyncManager.checkAuthStatus()) {
+                is AuthStatusResult.Success -> {
+                    _authFormState.update {
+                        it.copy(
+                            isCheckingServer = false,
+                            hasExistingAccount = res.hasAccount,
+                            errorMessage = null
+                        )
+                    }
+                }
+                is AuthStatusResult.Error -> {
+                    _authFormState.update {
+                        it.copy(
+                            isCheckingServer = false,
+                            hasExistingAccount = it.hasExistingAccount ?: true,
+                            errorMessage = res.message
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun submitLogin(username: String, password: String) {
+        val cleanUser = username.trim()
+        if (cleanUser.isEmpty() || password.isEmpty()) {
+            _authFormState.update { it.copy(errorMessage = "Username dan password wajib diisi.") }
+            return
+        }
+        viewModelScope.launch {
+            _authFormState.update { it.copy(isSubmitting = true, errorMessage = null) }
+            when (val res = cloudSyncManager.login(cleanUser, password)) {
+                is AuthLoginResult.Success -> {
+                    _authFormState.update {
+                        it.copy(isSubmitting = false, hasExistingAccount = true, errorMessage = null)
+                    }
+                    _toastMessage.tryEmit("Selamat datang, ${res.username}")
+                    val syncMsg = cloudSyncManager.bootstrapInitialSync()
+                    if (syncMsg != null) {
+                        _toastMessage.tryEmit(syncMsg)
+                    }
+                }
+                is AuthLoginResult.Error -> {
+                    _authFormState.update { it.copy(isSubmitting = false, errorMessage = res.message) }
+                }
+            }
+        }
+    }
+
+    fun submitSetupOwner(username: String, password: String, confirmPassword: String) {
+        val cleanUser = username.trim()
+        if (cleanUser.length < 3) {
+            _authFormState.update { it.copy(errorMessage = "Username minimal 3 karakter.") }
+            return
+        }
+        if (password.length < 4) {
+            _authFormState.update { it.copy(errorMessage = "Password minimal 4 karakter.") }
+            return
+        }
+        if (password != confirmPassword) {
+            _authFormState.update { it.copy(errorMessage = "Konfirmasi password tidak cocok.") }
+            return
+        }
+        viewModelScope.launch {
+            _authFormState.update { it.copy(isSubmitting = true, errorMessage = null) }
+            when (val res = cloudSyncManager.setupOwnerAccount(cleanUser, password)) {
+                is AuthLoginResult.Success -> {
+                    _authFormState.update {
+                        it.copy(isSubmitting = false, hasExistingAccount = true, errorMessage = null)
+                    }
+                    _toastMessage.tryEmit("Akun ${res.username} berhasil dibuat")
+                    val syncMsg = cloudSyncManager.bootstrapInitialSync()
+                    if (syncMsg != null) {
+                        _toastMessage.tryEmit(syncMsg)
+                    }
+                }
+                is AuthLoginResult.Error -> {
+                    _authFormState.update { it.copy(isSubmitting = false, errorMessage = res.message) }
+                }
+            }
+        }
+    }
+
+    fun changePassword(
+        currentPassword: String,
+        newPassword: String,
+        confirmPassword: String,
+        onDone: (Boolean) -> Unit
+    ) {
+        if (currentPassword.isEmpty() || newPassword.length < 4) {
+            _toastMessage.tryEmit("Password baru minimal 4 karakter")
+            onDone(false)
+            return
+        }
+        if (newPassword != confirmPassword) {
+            _toastMessage.tryEmit("Konfirmasi password baru tidak cocok")
+            onDone(false)
+            return
+        }
+        viewModelScope.launch {
+            when (val res = cloudSyncManager.changePassword(currentPassword, newPassword)) {
+                is AuthChangePasswordResult.Success -> {
+                    _toastMessage.tryEmit("Password berhasil diperbarui")
+                    onDone(true)
+                }
+                is AuthChangePasswordResult.Error -> {
+                    _toastMessage.tryEmit(res.message)
+                    onDone(false)
+                }
+            }
+        }
+    }
+
+    fun logout() {
+        viewModelScope.launch {
+            cloudSyncManager.logout()
+            _authFormState.update {
+                it.copy(hasExistingAccount = true, errorMessage = null)
+            }
+            _toastMessage.tryEmit("Anda telah keluar dari akun")
         }
     }
 

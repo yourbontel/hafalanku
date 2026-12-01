@@ -12,8 +12,13 @@ data class SyncPreferences(
     val endpointUrl: String = MySqlSyncClient.DEFAULT_SYNC_ENDPOINT,
     val apiToken: String = MySqlSyncClient.DEFAULT_SYNC_API_TOKEN,
     val autoSyncEnabled: Boolean = MySqlSyncClient.DEFAULT_SYNC_API_TOKEN.isNotBlank(),
-    val lastCloudSyncAt: Long = 0L
-)
+    val lastCloudSyncAt: Long = 0L,
+    val sessionToken: String = "",
+    val loggedInUsername: String = ""
+) {
+    val isLoggedIn: Boolean
+        get() = sessionToken.isNotBlank()
+}
 
 data class ListeningPreferences(
     val minHafalanSurah: Int = 1,
@@ -52,8 +57,32 @@ class UserPreferences(context: Context) {
                 .ifBlank { MySqlSyncClient.DEFAULT_SYNC_ENDPOINT },
             apiToken = token,
             autoSyncEnabled = autoSync,
-            lastCloudSyncAt = prefs.getLong(KEY_SYNC_LAST_AT, 0L).coerceAtLeast(0L)
+            lastCloudSyncAt = prefs.getLong(KEY_SYNC_LAST_AT, 0L).coerceAtLeast(0L),
+            sessionToken = prefs.getString(KEY_AUTH_SESSION_TOKEN, "").orEmpty(),
+            loggedInUsername = prefs.getString(KEY_AUTH_USERNAME, "").orEmpty()
         )
+    }
+
+    fun setAuthSession(username: String, sessionToken: String) {
+        val cleanUser = username.trim()
+        val cleanToken = sessionToken.trim()
+        prefs.edit()
+            .putString(KEY_AUTH_USERNAME, cleanUser)
+            .putString(KEY_AUTH_SESSION_TOKEN, cleanToken)
+            .apply()
+        _syncState.update {
+            it.copy(
+                loggedInUsername = cleanUser,
+                sessionToken = cleanToken
+            )
+        }
+    }
+
+    fun clearAuthSession() {
+        prefs.edit()
+            .remove(KEY_AUTH_SESSION_TOKEN)
+            .apply()
+        _syncState.update { it.copy(sessionToken = "") }
     }
 
     fun setSyncConfig(endpointUrl: String, apiToken: String, autoSyncEnabled: Boolean) {
@@ -294,5 +323,7 @@ class UserPreferences(context: Context) {
         const val KEY_SYNC_API_TOKEN = "sync_api_token"
         const val KEY_SYNC_AUTO_ENABLED = "sync_auto_enabled"
         const val KEY_SYNC_LAST_AT = "sync_last_at"
+        const val KEY_AUTH_SESSION_TOKEN = "auth_session_token"
+        const val KEY_AUTH_USERNAME = "auth_username"
     }
 }

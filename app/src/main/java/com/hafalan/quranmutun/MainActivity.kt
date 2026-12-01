@@ -43,6 +43,7 @@ import com.hafalan.quranmutun.ui.components.MiniAudioPlayerBar
 import com.hafalan.quranmutun.ui.screens.AudioLibraryScreen
 import com.hafalan.quranmutun.ui.screens.DrivingModeOverlay
 import com.hafalan.quranmutun.ui.screens.ListenScreen
+import com.hafalan.quranmutun.ui.screens.LoginScreen
 import com.hafalan.quranmutun.ui.screens.TargetHafalanScreen
 import com.hafalan.quranmutun.ui.theme.HafalanTheme
 import com.hafalan.quranmutun.ui.viewmodel.MainViewModel
@@ -95,6 +96,7 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HafalanRootScreen(viewModel: MainViewModel) {
+    val authState by viewModel.authUiState.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val audioState by viewModel.audioState.collectAsStateWithLifecycle()
     val syncState by viewModel.syncUiState.collectAsStateWithLifecycle()
@@ -110,6 +112,23 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
         viewModel.toastMessage.collect { msg ->
             snackbarHostState.showSnackbar(msg)
         }
+    }
+
+    LaunchedEffect(authState.isLoggedIn) {
+        if (!authState.isLoggedIn) {
+            viewModel.checkAuthServerStatus()
+        }
+    }
+
+    if (!authState.isLoggedIn) {
+        LoginScreen(
+            authState = authState,
+            snackbarHostState = snackbarHostState,
+            onRetryCheckServer = viewModel::checkAuthServerStatus,
+            onLogin = viewModel::submitLogin,
+            onSetupOwner = viewModel::submitSetupOwner
+        )
+        return
     }
 
     val currentIndexInPlaylist = remember(audioState.currentAudio, audioState.playlist) {
@@ -216,6 +235,8 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                         onTestSyncConnection = viewModel::testSyncConnection,
                         onPushToMySql = viewModel::pushProgressToMySql,
                         onPullFromMySql = viewModel::pullProgressFromMySql,
+                        onChangePassword = viewModel::changePassword,
+                        onLogout = viewModel::logout,
                         onAddAudioForSurah = { surah ->
                             addAudioConfig = AddAudioDialogConfig(
                                 targetType = AudioTargetType.QURAN,

@@ -33,12 +33,94 @@ class CloudSyncManager(
 
     fun scheduleAutoSync(delayMs: Long = 2_500L) {
         val syncPrefs = userPreferences.syncState.value
-        if (!syncPrefs.autoSyncEnabled || syncPrefs.apiToken.isBlank()) return
+        if (!syncPrefs.autoSyncEnabled || syncPrefs.apiToken.isBlank() || !syncPrefs.isLoggedIn) return
         autoSyncJob?.cancel()
         autoSyncJob = scope.launch {
             delay(delayMs)
             pushInternal(reportToStatus = true)
         }
+    }
+
+    suspend fun checkAuthStatus(): AuthStatusResult {
+        val syncPrefs = userPreferences.syncState.value
+        return MySqlSyncClient.checkAuthStatus(syncPrefs.endpointUrl, syncPrefs.apiToken)
+    }
+
+    suspend fun setupOwnerAccount(username: String, password: String): AuthLoginResult = mutex.withLock {
+        val syncPrefs = userPreferences.syncState.value
+        val result = MySqlSyncClient.setupOwnerAccount(
+            endpointUrl = syncPrefs.endpointUrl,
+            apiToken = syncPrefs.apiToken,
+            username = username,
+            password = password,
+            deviceLabel = resolveDeviceLabel()
+        )
+        if (result is AuthLoginResult.Success) {
+            userPreferences.setAuthSession(result.username, result.sessionToken)
+        }
+        result
+    }
+
+    suspend fun login(username: String, password: String): AuthLoginResult = mutex.withLock {
+        val syncPrefs = userPreferences.syncState.value
+        val result = MySqlSyncClient.login(
+            endpointUrl = syncPrefs.endpointUrl,
+            apiToken = syncPrefs.apiToken,
+            username = username,
+            password = password,
+            deviceLabel = resolveDeviceLabel()
+        )
+        if (result is AuthLoginResult.Success) {
+            userPreferences.setAuthSession(result.username, result.sessionToken)
+        }
+        result
+    }
+
+    suspend fun logout() {
+        autoSyncJob?.cancel()
+        mutex.withLock {
+            val syncPrefs = userPreferences.syncState.value
+            if (syncPrefs.sessionToken.isNotBlank()) {
+                if (syncPrefs.autoSyncEnabled && syncPrefs.apiToken.isNotBlank()) {
+                    val snapshot = repository.buildSyncSnapshot(
+                        listeningPrefs = userPreferences.state.value,
+                        deviceLabel = resolveDeviceLabel()
+                    )
+                    val pushRes = MySqlSyncClient.pushSnapshot(
+                        endpointUrl = syncPrefs.endpointUrl,
+                        apiToken = syncPrefs.apiToken,
+                        sessionToken = syncPrefs.sessionToken,
+                        snapshot = snapshot
+                    )
+                    if (pushRes is SyncPushResult.Success) {
+                        userPreferences.setLastCloudSyncAt(pushRes.lastSyncedAt)
+                    }
+                }
+                MySqlSyncClient.logout(syncPrefs.endpointUrl, syncPrefs.apiToken, syncPrefs.sessionToken)
+            }
+            userPreferences.clearAuthSession()
+            _lastStatusMessage.value = null
+        }
+    }
+
+    suspend fun changePassword(
+        currentPassword: String,
+        newPassword: String,
+        newUsername: String = ""
+    ): AuthChangePasswordResult = mutex.withLock {
+        val syncPrefs = userPreferences.syncState.value
+        val res = MySqlSyncClient.changePassword(
+            endpointUrl = syncPrefs.endpointUrl,
+            apiToken = syncPrefs.apiToken,
+            sessionToken = syncPrefs.sessionToken,
+            currentPassword = currentPassword,
+            newPassword = newPassword,
+            newUsername = newUsername
+        )
+        if (res is AuthChangePasswordResult.Success && res.username.isNotBlank()) {
+            userPreferences.setAuthSession(res.username, syncPrefs.sessionToken)
+        }
+        res
     }
 
     suspend fun testConnection(): SyncPingResult = mutex.withLock {
@@ -61,13 +143,17 @@ class CloudSyncManager(
 
     suspend fun bootstrapInitialSync(): String? = mutex.withLock {
         val syncPrefs = userPreferences.syncState.value
-        if (!syncPrefs.autoSyncEnabled || syncPrefs.apiToken.isBlank() || syncPrefs.lastCloudSyncAt > 0L) {
+        if (!syncPrefs.autoSyncEnabled ||
+            syncPrefs.apiToken.isBlank() ||
+            !syncPrefs.isLoggedIn ||
+            syncPrefs.lastCloudSyncAt > 0L
+        ) {
             return@withLock null
         }
 
         _isSyncing.value = true
         try {
-            when (val pullRes = MySqlSyncClient.pullSnapshot(syncPrefs.endpointUrl, syncPrefs.apiToken)) {
+            when (val pullRes = MySqlSyncClient.pullSnapshot(syncPrefs.endpointUrl, syncPrefs.apiToken, syncPrefs.sessionToken)) {
                 is SyncPullResult.Success -> {
                     val snapshot = pullRes.snapshot
                     if (pullRes.hasData && snapshot != null) {
@@ -89,7 +175,7 @@ class CloudSyncManager(
                             listeningPrefs = userPreferences.state.value,
                             deviceLabel = resolveDeviceLabel()
                         )
-                        when (val pushRes = MySqlSyncClient.pushSnapshot(syncPrefs.endpointUrl, syncPrefs.apiToken, initialSnapshot)) {
+                        when (val pushRes = MySqlSyncClient.pushSnapshot(syncPrefs.endpointUrl, syncPrefs.apiToken, syncPrefs.sessionToken, initialSnapshot)) {
                             is SyncPushResult.Success -> {
                                 userPreferences.setLastCloudSyncAt(pushRes.lastSyncedAt)
                                 val msg = "Terhubung otomatis ke MySQL elmumtaz.web-id.id"
@@ -97,6 +183,9 @@ class CloudSyncManager(
                                 msg
                             }
                             is SyncPushResult.Error -> {
+                                if (pushRes.isUnauthorized) {
+                                    userPreferences.clearAuthSession()
+                                }
                                 _lastStatusMessage.value = pushRes.message
                                 null
                             }
@@ -104,6 +193,9 @@ class CloudSyncManager(
                     }
                 }
                 is SyncPullResult.Error -> {
+                    if (pullRes.isUnauthorized) {
+                        userPreferences.clearAuthSession()
+                    }
                     _lastStatusMessage.value = pullRes.message
                     null
                 }
@@ -117,7 +209,7 @@ class CloudSyncManager(
         _isSyncing.value = true
         try {
             val syncPrefs = userPreferences.syncState.value
-            val result = MySqlSyncClient.pullSnapshot(syncPrefs.endpointUrl, syncPrefs.apiToken)
+            val result = MySqlSyncClient.pullSnapshot(syncPrefs.endpointUrl, syncPrefs.apiToken, syncPrefs.sessionToken)
             when (result) {
                 is SyncPullResult.Success -> {
                     val snapshot = result.snapshot
@@ -132,6 +224,9 @@ class CloudSyncManager(
                     }
                 }
                 is SyncPullResult.Error -> {
+                    if (result.isUnauthorized) {
+                        userPreferences.clearAuthSession()
+                    }
                     _lastStatusMessage.value = result.message
                 }
             }
@@ -152,6 +247,7 @@ class CloudSyncManager(
             val result = MySqlSyncClient.pushSnapshot(
                 endpointUrl = syncPrefs.endpointUrl,
                 apiToken = syncPrefs.apiToken,
+                sessionToken = syncPrefs.sessionToken,
                 snapshot = snapshot
             )
             when (result) {
@@ -162,6 +258,9 @@ class CloudSyncManager(
                     }
                 }
                 is SyncPushResult.Error -> {
+                    if (result.isUnauthorized) {
+                        userPreferences.clearAuthSession()
+                    }
                     if (reportToStatus) {
                         _lastStatusMessage.value = result.message
                     }

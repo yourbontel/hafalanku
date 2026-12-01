@@ -32,7 +32,7 @@ sealed class SyncPingResult {
 
 sealed class SyncPushResult {
     data class Success(val lastSyncedAt: Long) : SyncPushResult()
-    data class Error(val message: String) : SyncPushResult()
+    data class Error(val message: String, val isUnauthorized: Boolean = false) : SyncPushResult()
 }
 
 sealed class SyncPullResult {
@@ -42,7 +42,22 @@ sealed class SyncPullResult {
         val snapshot: HafalanSyncSnapshot?
     ) : SyncPullResult()
 
-    data class Error(val message: String) : SyncPullResult()
+    data class Error(val message: String, val isUnauthorized: Boolean = false) : SyncPullResult()
+}
+
+sealed class AuthStatusResult {
+    data class Success(val hasAccount: Boolean) : AuthStatusResult()
+    data class Error(val message: String) : AuthStatusResult()
+}
+
+sealed class AuthLoginResult {
+    data class Success(val username: String, val sessionToken: String) : AuthLoginResult()
+    data class Error(val message: String) : AuthLoginResult()
+}
+
+sealed class AuthChangePasswordResult {
+    data class Success(val username: String) : AuthChangePasswordResult()
+    data class Error(val message: String) : AuthChangePasswordResult()
 }
 
 object SyncJsonCodec {
@@ -295,6 +310,69 @@ object SyncJsonCodec {
             )
         }.getOrElse { ex ->
             SyncPullResult.Error("Gagal membaca data dari server: ${ex.localizedMessage ?: "format tidak dikenal"}")
+        }
+    }
+
+    fun encodeLoginPayload(username: String, password: String, deviceLabel: String): String =
+        SimpleJson.stringify(
+            linkedMapOf<String, Any?>(
+                "username" to username.trim(),
+                "password" to password,
+                "deviceLabel" to deviceLabel
+            )
+        )
+
+    fun encodeChangePasswordPayload(
+        currentPassword: String,
+        newPassword: String,
+        newUsername: String = ""
+    ): String =
+        SimpleJson.stringify(
+            linkedMapOf<String, Any?>(
+                "currentPassword" to currentPassword,
+                "newPassword" to newPassword,
+                "newUsername" to newUsername.trim()
+            )
+        )
+
+    fun decodeAuthStatusResponse(jsonText: String): AuthStatusResult {
+        return runCatching {
+            val root = SimpleJson.parseObject(jsonText)
+            if (!root.boolOrFalse("ok")) {
+                return AuthStatusResult.Error(root.stringOrDefault("error", "Gagal memeriksa status akun"))
+            }
+            AuthStatusResult.Success(hasAccount = root.boolOrFalse("hasAccount"))
+        }.getOrElse { ex ->
+            AuthStatusResult.Error("Respons status akun tidak valid: ${ex.localizedMessage ?: "error"}")
+        }
+    }
+
+    fun decodeAuthLoginResponse(jsonText: String): AuthLoginResult {
+        return runCatching {
+            val root = SimpleJson.parseObject(jsonText)
+            if (!root.boolOrFalse("ok")) {
+                return AuthLoginResult.Error(root.stringOrDefault("error", "Login gagal"))
+            }
+            val username = root.stringOrDefault("username", "")
+            val token = root.stringOrDefault("sessionToken", "")
+            if (token.isBlank()) {
+                return AuthLoginResult.Error("Token sesi kosong dari server")
+            }
+            AuthLoginResult.Success(username = username, sessionToken = token)
+        }.getOrElse { ex ->
+            AuthLoginResult.Error("Gagal membaca respons login: ${ex.localizedMessage ?: "error"}")
+        }
+    }
+
+    fun decodeChangePasswordResponse(jsonText: String): AuthChangePasswordResult {
+        return runCatching {
+            val root = SimpleJson.parseObject(jsonText)
+            if (!root.boolOrFalse("ok")) {
+                return AuthChangePasswordResult.Error(root.stringOrDefault("error", "Gagal mengubah password"))
+            }
+            AuthChangePasswordResult.Success(username = root.stringOrDefault("username", ""))
+        }.getOrElse { ex ->
+            AuthChangePasswordResult.Error("Respons ubah password tidak valid: ${ex.localizedMessage ?: "error"}")
         }
     }
 
