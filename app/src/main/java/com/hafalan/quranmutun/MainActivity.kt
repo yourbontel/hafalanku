@@ -5,17 +5,24 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudQueue
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -23,6 +30,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -34,6 +42,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hafalan.quranmutun.data.model.AudioTargetType
 import com.hafalan.quranmutun.player.SequentialLockPolicy
@@ -46,6 +56,7 @@ import com.hafalan.quranmutun.ui.screens.ListenScreen
 import com.hafalan.quranmutun.ui.screens.LoginScreen
 import com.hafalan.quranmutun.ui.screens.TargetHafalanScreen
 import com.hafalan.quranmutun.ui.theme.HafalanTheme
+import com.hafalan.quranmutun.ui.viewmodel.AppUpdateUiState
 import com.hafalan.quranmutun.ui.viewmodel.MainViewModel
 
 private enum class AppTab(val label: String, val title: String, val icon: ImageVector) {
@@ -68,7 +79,8 @@ class MainActivity : ComponentActivity() {
             app.repository,
             app.audioPlayerManager,
             app.userPreferences,
-            app.cloudSyncManager
+            app.cloudSyncManager,
+            app.appUpdateManager
         )
     }
 
@@ -80,6 +92,11 @@ class MainActivity : ComponentActivity() {
                 HafalanRootScreen(viewModel = viewModel)
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.onResumeCheckInstallPermission()
     }
 
     override fun onPause() {
@@ -100,6 +117,8 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val audioState by viewModel.audioState.collectAsStateWithLifecycle()
     val syncState by viewModel.syncUiState.collectAsStateWithLifecycle()
+    val updateState by viewModel.updateUiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     var currentTab by remember { mutableStateOf(AppTab.LISTEN) }
     var showFullPlayerSheet by remember { mutableStateOf(false) }
@@ -114,10 +133,25 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
         }
     }
 
+    LaunchedEffect(Unit) {
+        viewModel.installIntentEvents.collect { intent ->
+            runCatching { context.startActivity(intent) }
+        }
+    }
+
     LaunchedEffect(authState.isLoggedIn) {
         if (!authState.isLoggedIn) {
             viewModel.checkAuthServerStatus()
         }
+    }
+
+    if (updateState.showDialog && updateState.availableUpdate != null) {
+        AppUpdateDialog(
+            updateState = updateState,
+            onDismiss = viewModel::dismissUpdateDialog,
+            onDownloadAndInstall = viewModel::startUpdateDownloadAndInstall,
+            onOpenPermissionSettings = viewModel::openUnknownSourcesSettings
+        )
     }
 
     if (!authState.isLoggedIn) {
@@ -238,6 +272,7 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                         audios = uiState.audios,
                         prefs = uiState.listeningPrefs,
                         syncState = syncState,
+                        updateState = updateState,
                         activeAudioId = audioState.currentAudio?.id,
                         isAudioPlaying = audioState.isPlaying,
                         onSetHafalanRange = viewModel::setHafalanRange,
@@ -248,6 +283,7 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                         onPullFromMySql = viewModel::pullProgressFromMySql,
                         onChangePassword = viewModel::changePassword,
                         onLogout = viewModel::logout,
+                        onCheckAppUpdate = { viewModel.openUpdateDialogIfAvailable() },
                         onAddAudioForSurah = { surah ->
                             addAudioConfig = AddAudioDialogConfig(
                                 targetType = AudioTargetType.QURAN,
@@ -338,4 +374,86 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
             onSaveLinks = viewModel::addSingleOrBatchDriveLinks
         )
     }
+}
+
+@Composable
+private fun AppUpdateDialog(
+    updateState: AppUpdateUiState,
+    onDismiss: () -> Unit,
+    onDownloadAndInstall: () -> Unit,
+    onOpenPermissionSettings: () -> Unit
+) {
+    val info = updateState.availableUpdate ?: return
+    AlertDialog(
+        onDismissRequest = { if (!updateState.isDownloading) onDismiss() },
+        title = { Text("Update Aplikasi Tersedia (v${info.versionName})") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = "Versi saat ini: v${updateState.currentVersionName} → Baru: v${info.versionName}",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                if (info.releaseNotes.isNotBlank()) {
+                    Text(
+                        text = info.releaseNotes,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (updateState.isDownloading) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    if (updateState.downloadProgressPct >= 0) {
+                        LinearProgressIndicator(
+                            progress = { updateState.downloadProgressPct / 100f },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Text(
+                            text = "Mengunduh... ${updateState.downloadProgressPct}%",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    } else {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        Text(
+                            text = "Mengunduh pembaruan...",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                }
+                if (updateState.needsInstallPermission) {
+                    Text(
+                        text = "APK sudah diunduh. Aktifkan izin \"Izinkan dari sumber ini\" di Pengaturan agar bisa langsung dipasang.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            if (updateState.needsInstallPermission) {
+                Button(onClick = onOpenPermissionSettings) {
+                    Text("Buka Izin Pasang")
+                }
+            } else {
+                Button(
+                    enabled = !updateState.isDownloading,
+                    onClick = onDownloadAndInstall
+                ) {
+                    Text(
+                        when {
+                            updateState.isDownloading -> "Mengunduh..."
+                            updateState.downloadedApkFile != null -> "Pasang Sekarang"
+                            else -> "Unduh & Pasang"
+                        }
+                    )
+                }
+            }
+        },
+        dismissButton = {
+            if (!updateState.isDownloading) {
+                TextButton(onClick = onDismiss) {
+                    Text("Nanti")
+                }
+            }
+        }
+    )
 }

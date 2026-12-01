@@ -5,6 +5,9 @@ on:
     branches: [ "main", "master" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,3 +40,30 @@ jobs:
         with:
           name: hafalan-quran-mutun-release-apk
           path: app/build/outputs/apk/release/app-release.apk
+
+      - name: Publish GitHub Release for In-App Auto Update
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION_CODE=$(grep -E "^\s*versionCode\s*=" app/build.gradle.kts | head -n1 | sed -E 's/[^0-9]//g')
+          VERSION_NAME=$(grep -E "^\s*versionName\s*=" app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          export VERSION_CODE VERSION_NAME COMMIT_MSG
+          cp app/build/outputs/apk/release/app-release.apk hafalan-quran-mutun.apk
+          python3 - <<'PY'
+          import json, os
+          data = {
+              "versionCode": int(os.environ["VERSION_CODE"]),
+              "versionName": os.environ["VERSION_NAME"],
+              "apkUrl": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/latest/download/hafalan-quran-mutun.apk",
+              "notes": os.environ["COMMIT_MSG"],
+          }
+          with open("version.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2)
+          PY
+          TAG="v${VERSION_NAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" hafalan-quran-mutun.apk version.json --clobber
+          else
+            gh release create "$TAG" hafalan-quran-mutun.apk version.json --title "Hafalan Quran & Mutun $TAG" --notes "$COMMIT_MSG"
+          fi

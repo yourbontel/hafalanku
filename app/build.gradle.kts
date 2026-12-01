@@ -13,8 +13,8 @@ android {
         applicationId = "com.hafalan.quranmutun"
         minSdk = 24
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.3.0"
+        versionCode = 6
+        versionName = "1.4.0"
 
         val defaultSyncToken = (System.getenv("MYSQL_SYNC_TOKEN") ?: "")
             .replace("\\", "\\\\")

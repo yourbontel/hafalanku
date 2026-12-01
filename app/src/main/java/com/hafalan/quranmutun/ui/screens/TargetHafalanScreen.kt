@@ -68,6 +68,7 @@ import com.hafalan.quranmutun.data.local.SurahProgressEntity
 import com.hafalan.quranmutun.data.model.AudioTargetType
 import com.hafalan.quranmutun.player.SequentialLockPolicy
 import com.hafalan.quranmutun.ui.components.formatDuration
+import com.hafalan.quranmutun.ui.viewmodel.AppUpdateUiState
 import com.hafalan.quranmutun.ui.viewmodel.SyncUiState
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -80,6 +81,7 @@ fun TargetHafalanScreen(
     audios: List<DriveAudioEntity>,
     prefs: ListeningPreferences,
     syncState: SyncUiState,
+    updateState: AppUpdateUiState,
     activeAudioId: Long?,
     isAudioPlaying: Boolean,
     onSetHafalanRange: (Int, Int) -> Unit,
@@ -90,6 +92,7 @@ fun TargetHafalanScreen(
     onPullFromMySql: () -> Unit,
     onChangePassword: (String, String, String, (Boolean) -> Unit) -> Unit,
     onLogout: () -> Unit,
+    onCheckAppUpdate: () -> Unit,
     onAddAudioForSurah: (SurahProgressEntity) -> Unit,
     onAddAudioForMutun: (MutunItemEntity) -> Unit,
     onUpdateMutunDetails: (MutunItemEntity, String, String, String) -> Unit,
@@ -293,6 +296,7 @@ fun TargetHafalanScreen(
         item {
             MySqlSyncCard(
                 syncState = syncState,
+                updateState = updateState,
                 onOpenConfig = { showSyncConfigDialog = true },
                 onToggleAutoSync = { enabled ->
                     onSaveSyncConfig(
@@ -304,7 +308,8 @@ fun TargetHafalanScreen(
                 onPush = onPushToMySql,
                 onPull = { showConfirmPullDialog = true },
                 onOpenChangePassword = { showChangePasswordDialog = true },
-                onRequestLogout = { showConfirmLogoutDialog = true }
+                onRequestLogout = { showConfirmLogoutDialog = true },
+                onCheckAppUpdate = onCheckAppUpdate
             )
         }
 
@@ -725,12 +730,14 @@ fun TargetHafalanScreen(
 @Composable
 private fun MySqlSyncCard(
     syncState: SyncUiState,
+    updateState: AppUpdateUiState,
     onOpenConfig: () -> Unit,
     onToggleAutoSync: (Boolean) -> Unit,
     onPush: () -> Unit,
     onPull: () -> Unit,
     onOpenChangePassword: () -> Unit,
-    onRequestLogout: () -> Unit
+    onRequestLogout: () -> Unit,
+    onCheckAppUpdate: () -> Unit
 ) {
     val isConfigured = syncState.prefs.apiToken.isNotBlank()
     val lastSyncLabel = remember(syncState.prefs.lastCloudSyncAt) {
@@ -876,6 +883,39 @@ private fun MySqlSyncCard(
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                 ) {
                     Text("Keluar (Logout)")
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Versi Aplikasi: v${updateState.currentVersionName}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    updateState.statusText?.takeIf { it.isNotBlank() }?.let { status ->
+                        Text(
+                            text = status,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+                TextButton(
+                    onClick = onCheckAppUpdate,
+                    enabled = !updateState.isChecking && !updateState.isDownloading
+                ) {
+                    Text(
+                        when {
+                            updateState.isChecking -> "Mengecek..."
+                            updateState.availableUpdate != null -> "Update v${updateState.availableUpdate.versionName}"
+                            else -> "Cek Update"
+                        }
+                    )
                 }
             }
         }

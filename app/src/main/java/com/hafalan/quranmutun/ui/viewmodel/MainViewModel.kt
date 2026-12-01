@@ -1,8 +1,10 @@
 package com.hafalan.quranmutun.ui.viewmodel
 
+import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.hafalan.quranmutun.BuildConfig
 import com.hafalan.quranmutun.data.drive.DriveFolderFetcher
 import com.hafalan.quranmutun.data.drive.DriveUrlParseResult
 import com.hafalan.quranmutun.data.drive.FolderFetchResult
@@ -27,6 +29,9 @@ import com.hafalan.quranmutun.data.sync.CloudSyncManager
 import com.hafalan.quranmutun.data.sync.SyncPingResult
 import com.hafalan.quranmutun.data.sync.SyncPullResult
 import com.hafalan.quranmutun.data.sync.SyncPushResult
+import com.hafalan.quranmutun.data.update.AppUpdateInfo
+import com.hafalan.quranmutun.data.update.AppUpdateManager
+import com.hafalan.quranmutun.data.update.UpdateCheckResult
 import com.hafalan.quranmutun.player.AudioPlayerManager
 import com.hafalan.quranmutun.player.AudioPlayerState
 import com.hafalan.quranmutun.player.PlaybackProgressState
@@ -43,6 +48,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.File
 
 data class MainUiState(
     val isLoading: Boolean = true,
@@ -70,19 +76,38 @@ data class AuthUiState(
     val errorMessage: String? = null
 )
 
+data class AppUpdateUiState(
+    val currentVersionName: String = BuildConfig.VERSION_NAME,
+    val currentVersionCode: Int = BuildConfig.VERSION_CODE,
+    val isChecking: Boolean = false,
+    val isDownloading: Boolean = false,
+    val downloadProgressPct: Int = 0,
+    val availableUpdate: AppUpdateInfo? = null,
+    val showDialog: Boolean = false,
+    val downloadedApkFile: File? = null,
+    val needsInstallPermission: Boolean = false,
+    val statusText: String? = null
+)
+
 class MainViewModel(
     private val repository: HafalanRepository,
     private val playerManager: AudioPlayerManager,
     private val userPreferences: UserPreferences,
-    private val cloudSyncManager: CloudSyncManager
+    private val cloudSyncManager: CloudSyncManager,
+    private val appUpdateManager: AppUpdateManager
 ) : ViewModel() {
 
     private val _isInitialized = MutableStateFlow(false)
     private val _isFetchingFolder = MutableStateFlow(false)
     private val _authFormState = MutableStateFlow(AuthUiState())
+    private val _updateUiState = MutableStateFlow(AppUpdateUiState())
+    val updateUiState: StateFlow<AppUpdateUiState> = _updateUiState
 
     private val _toastMessage = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val toastMessage = _toastMessage.asSharedFlow()
+
+    private val _installIntentEvents = MutableSharedFlow<Intent>(extraBufferCapacity = 2)
+    val installIntentEvents = _installIntentEvents.asSharedFlow()
 
     val audioState: StateFlow<AudioPlayerState> = playerManager.state
     val audioProgressState: StateFlow<PlaybackProgressState> = playerManager.progressState
@@ -182,6 +207,7 @@ class MainViewModel(
             if (bootstrapToast != null) {
                 _toastMessage.tryEmit(bootstrapToast)
             }
+            checkForAppUpdate(silent = true)
         }
     }
 
@@ -824,15 +850,151 @@ class MainViewModel(
     fun stopPlayer() = playerManager.stopAndDismiss()
     fun clearPlayerError() = playerManager.clearError()
 
+    fun checkForAppUpdate(silent: Boolean = false) {
+        if (_updateUiState.value.isChecking || _updateUiState.value.isDownloading) return
+        viewModelScope.launch {
+            _updateUiState.update {
+                it.copy(
+                    isChecking = true,
+                    statusText = if (silent) it.statusText else "Memeriksa update..."
+                )
+            }
+            when (val res = appUpdateManager.checkForUpdate(BuildConfig.VERSION_CODE)) {
+                is UpdateCheckResult.UpdateAvailable -> {
+                    _updateUiState.update {
+                        it.copy(
+                            isChecking = false,
+                            availableUpdate = res.info,
+                            showDialog = true,
+                            statusText = "Update tersedia: v${res.info.versionName}"
+                        )
+                    }
+                }
+                is UpdateCheckResult.UpToDate -> {
+                    _updateUiState.update {
+                        it.copy(
+                            isChecking = false,
+                            availableUpdate = null,
+                            showDialog = false,
+                            statusText = "Aplikasi sudah versi terbaru (v${BuildConfig.VERSION_NAME})"
+                        )
+                    }
+                    if (!silent) {
+                        _toastMessage.tryEmit("Aplikasi sudah versi terbaru (v${BuildConfig.VERSION_NAME})")
+                    }
+                }
+                is UpdateCheckResult.Error -> {
+                    _updateUiState.update {
+                        it.copy(
+                            isChecking = false,
+                            statusText = if (silent) it.statusText else res.message
+                        )
+                    }
+                    if (!silent) {
+                        _toastMessage.tryEmit(res.message)
+                    }
+                }
+            }
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        _updateUiState.update { it.copy(showDialog = false) }
+    }
+
+    fun openUpdateDialogIfAvailable() {
+        if (_updateUiState.value.availableUpdate != null) {
+            _updateUiState.update { it.copy(showDialog = true) }
+        } else {
+            checkForAppUpdate(silent = false)
+        }
+    }
+
+    fun startUpdateDownloadAndInstall() {
+        val current = _updateUiState.value
+        val existingFile = current.downloadedApkFile
+        if (existingFile != null && existingFile.exists()) {
+            triggerInstallOrRequestPermission(existingFile)
+            return
+        }
+        val info = current.availableUpdate ?: return
+        if (current.isDownloading) return
+
+        viewModelScope.launch {
+            _updateUiState.update {
+                it.copy(
+                    isDownloading = true,
+                    downloadProgressPct = 0,
+                    statusText = "Mengunduh v${info.versionName}..."
+                )
+            }
+            val result = appUpdateManager.downloadUpdateApk(info.apkUrl) { pct ->
+                _updateUiState.update { it.copy(downloadProgressPct = pct) }
+            }
+            result.onSuccess { file ->
+                _updateUiState.update {
+                    it.copy(
+                        isDownloading = false,
+                        downloadProgressPct = 100,
+                        downloadedApkFile = file,
+                        statusText = "Unduhan selesai, siap dipasang"
+                    )
+                }
+                triggerInstallOrRequestPermission(file)
+            }.onFailure { ex ->
+                val msg = "Gagal mengunduh update: ${ex.localizedMessage ?: "coba lagi"}"
+                _updateUiState.update {
+                    it.copy(isDownloading = false, statusText = msg)
+                }
+                _toastMessage.tryEmit(msg)
+            }
+        }
+    }
+
+    fun openUnknownSourcesSettings() {
+        _installIntentEvents.tryEmit(appUpdateManager.buildUnknownSourcesSettingsIntent())
+    }
+
+    fun onResumeCheckInstallPermission() {
+        val state = _updateUiState.value
+        val file = state.downloadedApkFile ?: return
+        if (state.needsInstallPermission && file.exists() && appUpdateManager.canInstallPackages()) {
+            _updateUiState.update { it.copy(needsInstallPermission = false) }
+            _installIntentEvents.tryEmit(appUpdateManager.buildInstallIntent(file))
+        }
+    }
+
+    private fun triggerInstallOrRequestPermission(apkFile: File) {
+        if (appUpdateManager.canInstallPackages()) {
+            _updateUiState.update { it.copy(needsInstallPermission = false) }
+            _installIntentEvents.tryEmit(appUpdateManager.buildInstallIntent(apkFile))
+        } else {
+            _updateUiState.update {
+                it.copy(
+                    needsInstallPermission = true,
+                    showDialog = true,
+                    statusText = "Izinkan pemasangan aplikasi dari sumber ini di Pengaturan"
+                )
+            }
+        }
+    }
+
     class Factory(
         private val repository: HafalanRepository,
         private val playerManager: AudioPlayerManager,
         private val userPreferences: UserPreferences,
-        private val cloudSyncManager: CloudSyncManager
+        private val cloudSyncManager: CloudSyncManager,
+        private val appUpdateManager: AppUpdateManager
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return MainViewModel(repository, playerManager, userPreferences, cloudSyncManager) as T
+            return MainViewModel(
+                repository,
+                playerManager,
+                userPreferences,
+                cloudSyncManager,
+                appUpdateManager
+            ) as T
         }
     }
 }

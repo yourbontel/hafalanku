@@ -5,6 +5,7 @@ import com.hafalan.quranmutun.data.local.AppDatabase
 import com.hafalan.quranmutun.data.local.UserPreferences
 import com.hafalan.quranmutun.data.repository.HafalanRepository
 import com.hafalan.quranmutun.data.sync.CloudSyncManager
+import com.hafalan.quranmutun.data.update.AppUpdateManager
 import com.hafalan.quranmutun.player.AudioPlayerManager
 import com.hafalan.quranmutun.player.SequentialLockPolicy
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +26,7 @@ class HafalanApp : Application() {
             scope = appScope
         )
     }
+    val appUpdateManager: AppUpdateManager by lazy { AppUpdateManager(this) }
     val audioPlayerManager: AudioPlayerManager by lazy {
         AudioPlayerManager(
             context = this,
