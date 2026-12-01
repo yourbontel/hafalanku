@@ -57,7 +57,9 @@ object BelajarMutunCatalog {
                             shadr = baitObj["shadr"]?.toString().orEmpty(),
                             ajuz = baitObj["ajuz"]?.toString().orEmpty(),
                             highlightTerms = highlights,
-                            sectionHeading = baitObj["sectionHeading"]?.toString()?.takeIf { it.isNotBlank() }
+                            sectionHeading = baitObj["sectionHeading"]?.toString()?.takeIf { it.isNotBlank() },
+                            startMs = (baitObj["startMs"] as? Number)?.toLong() ?: 0L,
+                            endMs = (baitObj["endMs"] as? Number)?.toLong() ?: 0L
                         )
                     }
                     BelajarMutunBab(
@@ -71,6 +73,7 @@ object BelajarMutunCatalog {
                         driveAudioFileId = bObj["driveAudioFileId"]?.toString().orEmpty(),
                         drivePdfFileId = bObj["drivePdfFileId"]?.toString().orEmpty(),
                         audioTitle = bObj["audioTitle"]?.toString().orEmpty(),
+                        audioDurationMs = (bObj["audioDurationMs"] as? Number)?.toLong() ?: 0L,
                         baits = baits
                     )
                 }

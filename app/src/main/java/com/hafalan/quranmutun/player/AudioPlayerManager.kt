@@ -337,6 +337,17 @@ class AudioPlayerManager(
         }
     }
 
+    fun seekToIfFreeStudy(positionMs: Long) {
+        if (!_state.value.isFreeStudySession) return
+        val player = exoPlayer ?: return
+        val safePos = positionMs.coerceAtLeast(0L)
+        player.seekTo(safePos)
+        _progressState.update { it.copy(positionMs = safePos) }
+        _state.value.currentAudio?.let { audio ->
+            onSavePosition(audio.id, safePos)
+        }
+    }
+
     fun cycleLoopMode() {
         val modes = LoopMode.entries
         val nextIndex = (modes.indexOf(_state.value.loopMode) + 1) % modes.size
@@ -491,14 +502,14 @@ class AudioPlayerManager(
                         durationMs = dur
                     )
                     tickerSaveCounter++
-                    if (tickerSaveCounter >= 4) {
+                    if (tickerSaveCounter >= 10) {
                         tickerSaveCounter = 0
                         _state.value.currentAudio?.let { audio ->
                             if (pos > 0L) onSavePosition(audio.id, pos)
                         }
                     }
                 }
-                delay(500L)
+                delay(200L)
             }
         }
     }

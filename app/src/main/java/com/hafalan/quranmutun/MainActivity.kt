@@ -339,6 +339,7 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                                 selectedBelajarBabId = babId
                             },
                             onPlayBab = viewModel::playBelajarMutunBab,
+                            onSeekToBait = viewModel::seekBelajarMutunToBait,
                             onTogglePlayPause = viewModel::togglePlayPause,
                             onSetLoopMode = viewModel::setLoopMode,
                             onSetSpeed = viewModel::setPlaybackSpeed,

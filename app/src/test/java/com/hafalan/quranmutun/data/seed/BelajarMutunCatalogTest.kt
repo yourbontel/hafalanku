@@ -41,11 +41,22 @@ class BelajarMutunCatalogTest {
                 assertTrue("Empty indonesianSubtitle on ${bab.id}", bab.indonesianSubtitle.isNotBlank())
                 assertTrue("Empty driveAudioFileId on ${bab.id}", bab.driveAudioFileId.isNotBlank())
                 assertTrue("Empty drivePdfFileId on ${bab.id}", bab.drivePdfFileId.isNotBlank())
+                assertTrue("Invalid audioDurationMs on ${bab.id}", bab.audioDurationMs > 0L)
                 assertTrue("No baits on ${bab.id}", bab.baits.isNotEmpty())
 
-                for (bait in bab.baits) {
+                for ((idx, bait) in bab.baits.withIndex()) {
                     assertTrue("Empty shadr on ${bab.id}#${bait.number}", bait.shadr.isNotBlank())
                     assertTrue("Empty ajuz on ${bab.id}#${bait.number}", bait.ajuz.isNotBlank())
+                    assertTrue(
+                        "Invalid timestamps on ${bab.id}#${bait.number}: ${bait.startMs}..${bait.endMs}",
+                        bait.startMs >= 0L && bait.endMs > bait.startMs && bait.endMs <= bab.audioDurationMs
+                    )
+                    if (idx > 0) {
+                        assertTrue(
+                            "Non-monotonic timestamps on ${bab.id}#${bait.number}",
+                            bait.startMs >= bab.baits[idx - 1].endMs
+                        )
+                    }
                     for (term in bait.highlightTerms) {
                         assertTrue(
                             "Highlight term '$term' not found in ${bab.id}#${bait.number}",
@@ -54,6 +65,9 @@ class BelajarMutunCatalogTest {
                     }
                     totalBaits++
                 }
+                assertEquals(-1, bab.findActiveBaitIndex(0L))
+                assertEquals(0, bab.findActiveBaitIndex(bab.baits.first().startMs))
+                assertEquals(bab.baits.lastIndex, bab.findActiveBaitIndex(bab.baits.last().startMs))
             }
         }
 

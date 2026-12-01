@@ -35,8 +35,16 @@ data class BelajarMutunBab(
     val driveAudioFileId: String,
     val drivePdfFileId: String,
     val audioTitle: String,
+    val audioDurationMs: Long = 0L,
     val baits: List<BelajarMutunBait>
 ) {
+    fun findActiveBaitIndex(positionMs: Long): Int {
+        if (baits.isEmpty() || baits.all { it.endMs <= 0L }) return -1
+        if (positionMs < baits.first().startMs) return -1
+        val exact = baits.indexOfFirst { positionMs in it.startMs until it.endMs }
+        if (exact >= 0) return exact
+        return if (positionMs >= baits.last().endMs) baits.lastIndex else -1
+    }
     /**
      * Negative stable ID range (-10001..-19999) so Belajar Mutun playback tracks
      * never collide with Room auto-generated drive_audios IDs (1..N) or Muraja'ah Berurutan.
@@ -75,7 +83,9 @@ data class BelajarMutunBait(
     val shadr: String,
     val ajuz: String,
     val highlightTerms: List<String> = emptyList(),
-    val sectionHeading: String? = null
+    val sectionHeading: String? = null,
+    val startMs: Long = 0L,
+    val endMs: Long = 0L
 )
 
 data class BelajarMutunProgress(

@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -58,6 +60,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -108,6 +111,7 @@ fun BelajarMutunScreen(
     onSelectKitab: (String?) -> Unit,
     onSelectBab: (String?) -> Unit,
     onPlayBab: (BelajarMutunKitab, BelajarMutunBab) -> Unit,
+    onSeekToBait: (BelajarMutunKitab, BelajarMutunBab, Long) -> Unit,
     onTogglePlayPause: () -> Unit,
     onSetLoopMode: (LoopMode) -> Unit,
     onSetSpeed: (Float) -> Unit,
@@ -147,6 +151,7 @@ fun BelajarMutunScreen(
                 onBack = { onSelectBab(null) },
                 onSelectSiblingBab = { nextBab -> onSelectBab(nextBab.id) },
                 onPlayBab = { targetBab -> onPlayBab(selectedKitab, targetBab) },
+                onSeekToBait = { targetBab, startMs -> onSeekToBait(selectedKitab, targetBab, startMs) },
                 onTogglePlayPause = onTogglePlayPause,
                 onSetLoopMode = onSetLoopMode,
                 onSetSpeed = onSetSpeed,
@@ -732,6 +737,7 @@ private fun BelajarMutunBabReader(
     onBack: () -> Unit,
     onSelectSiblingBab: (BelajarMutunBab) -> Unit,
     onPlayBab: (BelajarMutunBab) -> Unit,
+    onSeekToBait: (BelajarMutunBab, Long) -> Unit,
     onTogglePlayPause: () -> Unit,
     onSetLoopMode: (LoopMode) -> Unit,
     onSetSpeed: (Float) -> Unit,
@@ -752,6 +758,31 @@ private fun BelajarMutunBabReader(
 
     val isCurrentBabTrack = audioState.currentAudio?.id == bab.stableAudioId
     val playbackProgress by progressFlow.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
+    var autoFollowActiveBait by remember { mutableStateOf(true) }
+
+    val activeBaitIndex = remember(isCurrentBabTrack, audioState.isPlaying, playbackProgress.positionMs, bab.id) {
+        if (isCurrentBabTrack && (audioState.isPlaying || playbackProgress.positionMs > 0L)) {
+            bab.findActiveBaitIndex(playbackProgress.positionMs)
+        } else {
+            -1
+        }
+    }
+
+    LaunchedEffect(bab.id, activeBaitIndex, autoFollowActiveBait) {
+        if (autoFollowActiveBait && activeBaitIndex >= 0) {
+            val targetLazyIndex = activeBaitIndex + 1 // offset 1 for header row
+            val layoutInfo = listState.layoutInfo
+            val visibleItem = layoutInfo.visibleItemsInfo.firstOrNull { it.index == targetLazyIndex }
+            val viewportHeight = layoutInfo.viewportEndOffset - layoutInfo.viewportStartOffset
+            val isComfortablyVisible = visibleItem != null &&
+                visibleItem.offset >= layoutInfo.viewportStartOffset &&
+                (visibleItem.offset + visibleItem.size) <= (layoutInfo.viewportStartOffset + viewportHeight)
+            if (!isComfortablyVisible) {
+                listState.animateScrollToItem(index = activeBaitIndex.coerceAtLeast(0))
+            }
+        }
+    }
 
     val maxWidth = if (layoutClass.useNavigationRail) 900.dp else 720.dp
 
@@ -833,6 +864,7 @@ private fun BelajarMutunBabReader(
 
         // Scrollable baits + notes
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .weight(1f)
                 .widthIn(max = maxWidth)
@@ -849,10 +881,14 @@ private fun BelajarMutunBabReader(
                     Text(
                         text = "${kitab.arabicTitle} (${kitab.indonesianSubtitle})",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Diputar ${playCount}x",
+                        text = "Diputar ${playCount}x • Ketuk bait untuk putar",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.SemiBold
@@ -860,11 +896,13 @@ private fun BelajarMutunBabReader(
                 }
             }
 
-            items(bab.baits) { bait ->
+            itemsIndexed(bab.baits) { index, bait ->
                 ArabicBaitCard(
                     bait = bait,
                     fontScale = progress.arabicFontScale,
-                    useTwoColumn = layoutClass.useNavigationRail || progress.arabicFontScale <= 1.05f
+                    useTwoColumn = layoutClass.useNavigationRail || progress.arabicFontScale <= 1.05f,
+                    isCurrentlyRecited = index == activeBaitIndex,
+                    onClick = { onSeekToBait(bab, bait.startMs) }
                 )
             }
 
@@ -1081,6 +1119,13 @@ private fun BelajarMutunBabReader(
                         )
                     }
                     FilterChip(
+                        selected = autoFollowActiveBait,
+                        onClick = { autoFollowActiveBait = !autoFollowActiveBait },
+                        label = {
+                            Text(if (autoFollowActiveBait) "Ikuti Teks: ON" else "Ikuti Teks: OFF")
+                        }
+                    )
+                    FilterChip(
                         selected = progress.autoAdvanceBab,
                         onClick = { onSetAutoAdvanceBab(!progress.autoAdvanceBab) },
                         label = {
@@ -1097,12 +1142,15 @@ private fun BelajarMutunBabReader(
 private fun ArabicBaitCard(
     bait: BelajarMutunBait,
     fontScale: Float,
-    useTwoColumn: Boolean
+    useTwoColumn: Boolean,
+    isCurrentlyRecited: Boolean,
+    onClick: () -> Unit
 ) {
     val isDark = isSystemInDarkTheme()
     val additionColor = if (isDark) Color(0xFFFF8A80) else Color(0xFFC62828)
     val highlightColor = if (isDark) Color(0xFFF48FB1) else Color(0xFFAD1457)
     val baseTextColor = if (bait.isAddition) additionColor else MaterialTheme.colorScheme.onSurface
+    val activeBorderColor = if (bait.isAddition) additionColor else MaterialTheme.colorScheme.primary
 
     val fontSizeSp = (19f * fontScale).sp
     val lineHeightSp = (33f * fontScale).sp
@@ -1134,18 +1182,25 @@ private fun ArabicBaitCard(
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick),
             shape = RoundedCornerShape(14.dp),
-            border = if (bait.isAddition) {
-                BorderStroke(1.dp, additionColor.copy(alpha = 0.45f))
-            } else {
-                null
+            border = when {
+                isCurrentlyRecited -> BorderStroke(2.dp, activeBorderColor)
+                bait.isAddition -> BorderStroke(1.dp, additionColor.copy(alpha = 0.45f))
+                else -> null
             },
             colors = CardDefaults.cardColors(
-                containerColor = if (bait.isAddition) {
-                    additionColor.copy(alpha = 0.06f)
-                } else {
-                    MaterialTheme.colorScheme.surface
+                containerColor = when {
+                    isCurrentlyRecited && bait.isAddition ->
+                        additionColor.copy(alpha = if (isDark) 0.24f else 0.16f)
+                    isCurrentlyRecited ->
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = if (isDark) 0.55f else 0.72f)
+                    bait.isAddition ->
+                        additionColor.copy(alpha = 0.06f)
+                    else ->
+                        MaterialTheme.colorScheme.surface
                 }
             )
         ) {
@@ -1167,6 +1222,7 @@ private fun ArabicBaitCard(
                         BaitNumberBadge(
                             number = bait.number,
                             isAddition = bait.isAddition,
+                            isActive = isCurrentlyRecited,
                             additionColor = additionColor,
                             modifier = Modifier.padding(horizontal = 8.dp)
                         )
@@ -1193,6 +1249,7 @@ private fun ArabicBaitCard(
                             BaitNumberBadge(
                                 number = bait.number,
                                 isAddition = bait.isAddition,
+                                isActive = isCurrentlyRecited,
                                 additionColor = additionColor
                             )
                             if (bait.isAddition) {
@@ -1232,24 +1289,40 @@ private fun ArabicBaitCard(
 private fun BaitNumberBadge(
     number: String,
     isAddition: Boolean,
+    isActive: Boolean,
     additionColor: Color,
     modifier: Modifier = Modifier
 ) {
-    if (number.isBlank()) return
+    if (number.isBlank() && !isActive) return
     val badgeColor = if (isAddition) additionColor else MaterialTheme.colorScheme.primary
-    val text = if (isAddition) "[$number]" else "($number)"
+    val text = if (number.isBlank()) "" else if (isAddition) "[$number]" else "($number)"
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(999.dp),
-        color = badgeColor.copy(alpha = 0.12f)
+        color = if (isActive) badgeColor else badgeColor.copy(alpha = 0.12f)
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            color = badgeColor,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-        )
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            if (isActive) {
+                Icon(
+                    imageVector = Icons.Rounded.GraphicEq,
+                    contentDescription = "Sedang dibaca",
+                    tint = Color.White,
+                    modifier = Modifier.size(13.dp)
+                )
+            }
+            if (text.isNotBlank()) {
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isActive) Color.White else badgeColor
+                )
+            }
+        }
     }
 }
 

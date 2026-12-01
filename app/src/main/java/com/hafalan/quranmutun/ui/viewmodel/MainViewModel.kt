@@ -893,6 +893,27 @@ class MainViewModel(
         cloudSyncManager.scheduleAutoSync()
     }
 
+    fun seekBelajarMutunToBait(kitab: BelajarMutunKitab, bab: BelajarMutunBab, startMs: Long) {
+        val currentId = playerManager.state.value.currentAudio?.id
+        if (currentId == bab.stableAudioId) {
+            playerManager.seekToIfFreeStudy(startMs)
+            if (!playerManager.state.value.isPlaying) {
+                playerManager.togglePlayPause()
+            }
+        } else {
+            val playlist = kitab.babs.map { it.toDriveAudioEntity(kitab.arabicTitle) }
+            val target = playlist.find { it.id == bab.stableAudioId } ?: return
+            userPreferences.saveAudioPosition(bab.stableAudioId, startMs.coerceAtLeast(0L))
+            val autoAdvanceBab = uiState.value.listeningPrefs.belajarMutunProgress.autoAdvanceBab
+            playerManager.playAudio(
+                audio = target,
+                playlist = playlist,
+                isFreeStudySession = true,
+                autoAdvanceOverride = autoAdvanceBab
+            )
+        }
+    }
+
     fun togglePlayPause() = playerManager.togglePlayPause()
     fun setPlaybackSpeed(speed: Float) = playerManager.setPlaybackSpeed(speed)
     fun setLoopMode(loopMode: LoopMode) = playerManager.setLoopMode(loopMode)
