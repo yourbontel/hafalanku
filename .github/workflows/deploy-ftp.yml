@@ -34,7 +34,7 @@ jobs:
           port_raw = os.environ.get("FTP_PORT", "").strip()
           port = int(port_raw) if port_raw.isdigit() else 21
           user = os.environ.get("FTP_USERNAME", "").strip()
-          password = os.environ.get("FTP_PASSWORD", "")
+          password = os.environ.get("FTP_PASSWORD", "").strip("\r\n")
           remote_dir = os.environ.get("FTP_REMOTE_DIR", "").strip() or "/public_html/hafalan-api"
           event_name = os.environ.get("EVENT_NAME", "")
 
@@ -57,20 +57,24 @@ jobs:
               "config.example.php",
           ]
 
+          print(f"Diagnostik format: user_len={len(user)}, has_at={'@' in user}, pass_len={len(password)}, port={port}")
+
           def connect_ftp():
               try:
                   ftps = ftplib.FTP_TLS()
-                  ftps.connect(host, port, timeout=30)
+                  welcome = ftps.connect(host, port, timeout=30)
+                  print(f"Banner FTPS: {welcome}")
                   ftps.login(user, password)
                   ftps.prot_p()
-                  print(f"Terhubung ke {host}:{port} via FTPS (TLS).")
+                  print(f"Terhubung ke server via FTPS (TLS).")
                   return ftps
               except Exception as tls_err:
                   print(f"FTPS gagal ({tls_err}), mencoba FTP standar...")
                   ftp = ftplib.FTP()
-                  ftp.connect(host, port, timeout=30)
+                  welcome = ftp.connect(host, port, timeout=30)
+                  print(f"Banner FTP: {welcome}")
                   ftp.login(user, password)
-                  print(f"Terhubung ke {host}:{port} via FTP.")
+                  print(f"Terhubung ke server via FTP.")
                   return ftp
 
           ftp = connect_ftp()
