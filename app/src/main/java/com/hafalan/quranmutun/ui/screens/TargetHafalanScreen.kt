@@ -8,16 +8,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDropDown
@@ -68,6 +73,7 @@ import com.hafalan.quranmutun.data.local.SurahProgressEntity
 import com.hafalan.quranmutun.data.model.AudioTargetType
 import com.hafalan.quranmutun.player.SequentialLockPolicy
 import com.hafalan.quranmutun.ui.components.formatDuration
+import com.hafalan.quranmutun.ui.theme.ScreenLayoutClass
 import com.hafalan.quranmutun.ui.viewmodel.AppUpdateUiState
 import com.hafalan.quranmutun.ui.viewmodel.SyncUiState
 import java.text.SimpleDateFormat
@@ -82,6 +88,7 @@ fun TargetHafalanScreen(
     prefs: ListeningPreferences,
     syncState: SyncUiState,
     updateState: AppUpdateUiState,
+    layoutClass: ScreenLayoutClass,
     activeAudioId: Long?,
     isAudioPlaying: Boolean,
     onSetHafalanRange: (Int, Int) -> Unit,
@@ -148,171 +155,167 @@ fun TargetHafalanScreen(
             .sumOf { prefs.audioPlayCounts[it.id] ?: 0 }
     }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    val statsCard: @Composable () -> Unit = {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "Rekap Pengulangan Saya",
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        TextButton(onClick = { showResetStatsDialog = true }) {
-                            Text("Reset")
-                        }
+                    Text(
+                        text = "Rekap Pengulangan Saya",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    TextButton(onClick = { showResetStatsDialog = true }) {
+                        Text("Reset")
                     }
-                    Text(
-                        text = "Al-Qur'an: ${prefs.quranCycleCount}x khatam urutan (${totalQuranPlays}x putar surah)",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Text(
-                        text = "Mutun Ilmiah: ${prefs.mutunCycleCount}x khatam urutan (${totalMutunPlays}x putar mutun)",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
                 }
+                Text(
+                    text = "Al-Qur'an: ${prefs.quranCycleCount}x khatam urutan (${totalQuranPlays}x putar surah)",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Text(
+                    text = "Mutun Ilmiah: ${prefs.mutunCycleCount}x khatam urutan (${totalMutunPlays}x putar mutun)",
+                    style = MaterialTheme.typography.bodyMedium
+                )
             }
         }
+    }
 
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    val rangeCard: @Composable () -> Unit = {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Rounded.Tune,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Batas Hafalan Al-Qur'an Saya",
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                    }
-                    Text(
-                        text = "Atur rentang surah yang ingin Anda muroja'ah. Saat ini: ${fromSurah?.nameLatin ?: "Surah ${prefs.minHafalanSurah}"} sampai ${toSurah?.nameLatin ?: "Surah ${prefs.maxHafalanSurah}"}.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Rounded.Tune,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
                     )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Batas Hafalan Al-Qur'an Saya",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+                Text(
+                    text = "Atur rentang surah yang ingin Anda muroja'ah. Saat ini: ${fromSurah?.nameLatin ?: "Surah ${prefs.minHafalanSurah}"} sampai ${toSurah?.nameLatin ?: "Surah ${prefs.maxHafalanSurah}"}.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = { pickingFromSurah = true },
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "Dari Surah",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Text(
-                                    text = fromSurah?.let { "${it.surahNumber}. ${it.nameLatin}" }
-                                        ?: "Surah ${prefs.minHafalanSurah}",
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            Icon(Icons.Rounded.ArrowDropDown, contentDescription = null)
-                        }
-
-                        OutlinedButton(
-                            onClick = { pickingToSurah = true },
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "Sampai Surah",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Text(
-                                    text = toSurah?.let { "${it.surahNumber}. ${it.nameLatin}" }
-                                        ?: "Surah ${prefs.maxHafalanSurah}",
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            Icon(Icons.Rounded.ArrowDropDown, contentDescription = null)
-                        }
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { pickingFromSurah = true },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp)
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Muraja'ah Berurutan",
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = FontWeight.Medium
-                            )
-                            Text(
-                                text = if (prefs.sequentialLockEnabled) {
-                                    "Aktif: surah/mutun berikutnya dikunci sebelum tuntas"
-                                } else {
-                                    "Nonaktif: bebas loncat langsung ke surah/mutun mana saja"
-                                },
-                                style = MaterialTheme.typography.bodySmall,
+                                text = "Dari Surah",
+                                style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            Text(
+                                text = fromSurah?.let { "${it.surahNumber}. ${it.nameLatin}" }
+                                    ?: "Surah ${prefs.minHafalanSurah}",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
-                        Switch(
-                            checked = prefs.sequentialLockEnabled,
-                            onCheckedChange = onSetSequentialLock
+                        Icon(Icons.Rounded.ArrowDropDown, contentDescription = null)
+                    }
+
+                    OutlinedButton(
+                        onClick = { pickingToSurah = true },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Sampai Surah",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = toSurah?.let { "${it.surahNumber}. ${it.nameLatin}" }
+                                    ?: "Surah ${prefs.maxHafalanSurah}",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Icon(Icons.Rounded.ArrowDropDown, contentDescription = null)
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Muraja'ah Berurutan",
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Text(
+                            text = if (prefs.sequentialLockEnabled) {
+                                "Aktif: surah/mutun berikutnya dikunci sebelum tuntas"
+                            } else {
+                                "Nonaktif: bebas loncat langsung ke surah/mutun mana saja"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                    Switch(
+                        checked = prefs.sequentialLockEnabled,
+                        onCheckedChange = onSetSequentialLock
+                    )
                 }
             }
         }
+    }
 
-        item {
-            MySqlSyncCard(
-                syncState = syncState,
-                updateState = updateState,
-                onOpenConfig = { showSyncConfigDialog = true },
-                onToggleAutoSync = { enabled ->
-                    onSaveSyncConfig(
-                        syncState.prefs.endpointUrl,
-                        syncState.prefs.apiToken,
-                        enabled
-                    )
-                },
-                onPush = onPushToMySql,
-                onPull = { showConfirmPullDialog = true },
-                onOpenChangePassword = { showChangePasswordDialog = true },
-                onRequestLogout = { showConfirmLogoutDialog = true },
-                onCheckAppUpdate = onCheckAppUpdate
-            )
-        }
+    val syncCard: @Composable () -> Unit = {
+        MySqlSyncCard(
+            syncState = syncState,
+            updateState = updateState,
+            onOpenConfig = { showSyncConfigDialog = true },
+            onToggleAutoSync = { enabled ->
+                onSaveSyncConfig(
+                    syncState.prefs.endpointUrl,
+                    syncState.prefs.apiToken,
+                    enabled
+                )
+            },
+            onPush = onPushToMySql,
+            onPull = { showConfirmPullDialog = true },
+            onOpenChangePassword = { showChangePasswordDialog = true },
+            onRequestLogout = { showConfirmLogoutDialog = true },
+            onCheckAppUpdate = onCheckAppUpdate
+        )
+    }
 
+    val targetItemsBlock: LazyListScope.() -> Unit = {
         item {
             val readyCount = targetSurahs.count { audiosBySurah[it.surahNumber].orEmpty().isNotEmpty() }
             Text(
@@ -552,6 +555,54 @@ fun TargetHafalanScreen(
                         }
                     }
                 }
+            }
+        }
+    }
+
+    if (layoutClass.useTwoPaneLayout) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(0.43f)
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                statsCard()
+                rangeCard()
+                syncCard()
+            }
+
+            LazyColumn(
+                modifier = Modifier
+                    .weight(0.57f)
+                    .fillMaxHeight(),
+                contentPadding = PaddingValues(bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                content = targetItemsBlock
+            )
+        }
+    } else {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
+        ) {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .let { if (layoutClass == ScreenLayoutClass.MEDIUM) it.widthIn(max = 700.dp) else it.fillMaxWidth() },
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                item { statsCard() }
+                item { rangeCard() }
+                item { syncCard() }
+                targetItemsBlock()
             }
         }
     }

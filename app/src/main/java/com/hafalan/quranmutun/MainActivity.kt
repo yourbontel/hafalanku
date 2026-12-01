@@ -8,24 +8,33 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudQueue
+import androidx.compose.material.icons.rounded.DirectionsBike
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -33,6 +42,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,6 +66,7 @@ import com.hafalan.quranmutun.ui.screens.ListenScreen
 import com.hafalan.quranmutun.ui.screens.LoginScreen
 import com.hafalan.quranmutun.ui.screens.TargetHafalanScreen
 import com.hafalan.quranmutun.ui.theme.HafalanTheme
+import com.hafalan.quranmutun.ui.theme.rememberScreenLayoutClass
 import com.hafalan.quranmutun.ui.viewmodel.AppUpdateUiState
 import com.hafalan.quranmutun.ui.viewmodel.MainViewModel
 
@@ -118,6 +129,7 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
     val audioState by viewModel.audioState.collectAsStateWithLifecycle()
     val syncState by viewModel.syncUiState.collectAsStateWithLifecycle()
     val updateState by viewModel.updateUiState.collectAsStateWithLifecycle()
+    val layoutClass = rememberScreenLayoutClass()
     val context = LocalContext.current
 
     var currentTab by remember { mutableStateOf(AppTab.LISTEN) }
@@ -196,138 +208,194 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
         )
     }
 
-    Scaffold(
-        topBar = {
-            val topTitle = if (currentTab == AppTab.LISTEN && !uiState.listeningPrefs.sequentialLockEnabled) {
-                "Muraja'ah Bebas"
-            } else {
-                currentTab.title
-            }
-            TopAppBar(
-                title = { Text(topTitle) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                )
-            )
-        },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        bottomBar = {
-            Column {
-                if (audioState.currentAudio != null) {
-                    MiniAudioPlayerBar(
-                        state = audioState,
-                        progressFlow = viewModel.audioProgressState,
-                        onExpand = { showFullPlayerSheet = true },
-                        onTogglePlayPause = viewModel::togglePlayPause,
-                        onCycleLoop = viewModel::cycleLoopMode,
-                        onDismiss = viewModel::stopPlayer
+    val topTitle = if (currentTab == AppTab.LISTEN && !uiState.listeningPrefs.sequentialLockEnabled) {
+        "Muraja'ah Bebas"
+    } else {
+        currentTab.title
+    }
+
+    val mainContent: @Composable (Modifier) -> Unit = { scaffoldModifier ->
+        Scaffold(
+            modifier = scaffoldModifier,
+            topBar = {
+                TopAppBar(
+                    title = { Text(topTitle) },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background
                     )
+                )
+            },
+            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+            bottomBar = {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    if (audioState.currentAudio != null) {
+                        MiniAudioPlayerBar(
+                            state = audioState,
+                            progressFlow = viewModel.audioProgressState,
+                            onExpand = { showFullPlayerSheet = true },
+                            onTogglePlayPause = viewModel::togglePlayPause,
+                            onCycleLoop = viewModel::cycleLoopMode,
+                            onDismiss = viewModel::stopPlayer,
+                            modifier = if (layoutClass.useNavigationRail) {
+                                Modifier.widthIn(max = 880.dp)
+                            } else {
+                                Modifier
+                            }
+                        )
+                    }
+                    if (!layoutClass.useNavigationRail) {
+                        NavigationBar {
+                            AppTab.entries.forEach { tab ->
+                                NavigationBarItem(
+                                    selected = currentTab == tab,
+                                    onClick = { currentTab = tab },
+                                    icon = { Icon(tab.icon, contentDescription = tab.label) },
+                                    label = { Text(tab.label) }
+                                )
+                            }
+                        }
+                    }
                 }
-                NavigationBar {
-                    AppTab.entries.forEach { tab ->
-                        NavigationBarItem(
-                            selected = currentTab == tab,
-                            onClick = { currentTab = tab },
-                            icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = { Text(tab.label) }
+            }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            ) {
+                if (uiState.isLoading) {
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                } else {
+                    when (currentTab) {
+                        AppTab.LISTEN -> ListenScreen(
+                            audios = uiState.audios,
+                            surahs = uiState.surahs,
+                            mutunItems = uiState.mutunItems,
+                            prefs = uiState.listeningPrefs,
+                            layoutClass = layoutClass,
+                            activeAudioId = audioState.currentAudio?.id,
+                            isAudioPlaying = audioState.isPlaying,
+                            loopMode = audioState.loopMode,
+                            playbackSpeed = audioState.playbackSpeed,
+                            onPlayAudio = viewModel::playAudio,
+                            onPlayOrderedCategory = viewModel::playOrderedCategory,
+                            onResetSequence = viewModel::resetSequenceProgress,
+                            onOpenDrivingMode = { showDrivingMode = true },
+                            onOpenAddAudio = { addAudioConfig = AddAudioDialogConfig() },
+                            onSetAutoAdvance = viewModel::setAutoAdvancePlaylist,
+                            onSetSequentialLock = viewModel::setSequentialLockEnabled,
+                            onSetLoopMode = viewModel::setLoopMode,
+                            onSetSpeed = viewModel::setPlaybackSpeed,
+                            onDeleteAudio = viewModel::deleteAudio
+                        )
+
+                        AppTab.TARGET -> TargetHafalanScreen(
+                            surahs = uiState.surahs,
+                            mutunItems = uiState.mutunItems,
+                            audios = uiState.audios,
+                            prefs = uiState.listeningPrefs,
+                            syncState = syncState,
+                            updateState = updateState,
+                            layoutClass = layoutClass,
+                            activeAudioId = audioState.currentAudio?.id,
+                            isAudioPlaying = audioState.isPlaying,
+                            onSetHafalanRange = viewModel::setHafalanRange,
+                            onSetSequentialLock = viewModel::setSequentialLockEnabled,
+                            onSaveSyncConfig = viewModel::saveSyncConfig,
+                            onTestSyncConnection = viewModel::testSyncConnection,
+                            onPushToMySql = viewModel::pushProgressToMySql,
+                            onPullFromMySql = viewModel::pullProgressFromMySql,
+                            onChangePassword = viewModel::changePassword,
+                            onLogout = viewModel::logout,
+                            onCheckAppUpdate = { viewModel.openUpdateDialogIfAvailable() },
+                            onAddAudioForSurah = { surah ->
+                                addAudioConfig = AddAudioDialogConfig(
+                                    targetType = AudioTargetType.QURAN,
+                                    surahNumber = surah.surahNumber,
+                                    lockTarget = true
+                                )
+                            },
+                            onAddAudioForMutun = { mutun ->
+                                addAudioConfig = AddAudioDialogConfig(
+                                    targetType = AudioTargetType.MUTUN,
+                                    mutunId = mutun.id,
+                                    lockTarget = true
+                                )
+                            },
+                            onUpdateMutunDetails = viewModel::updateMutunDetails,
+                            onAddCustomMutun = { title, category, author ->
+                                viewModel.addMutun(
+                                    title = title,
+                                    author = author,
+                                    category = category,
+                                    unitLabel = "Bagian",
+                                    totalUnits = 1,
+                                    sectionNamesRaw = ""
+                                )
+                            },
+                            onDeleteMutun = viewModel::deleteMutun,
+                            onResetStats = viewModel::resetRepetitionStats,
+                            onPlayAudio = viewModel::playAudio
+                        )
+
+                        AppTab.LIBRARY -> AudioLibraryScreen(
+                            audios = uiState.audios,
+                            surahs = uiState.surahs,
+                            mutunItems = uiState.mutunItems,
+                            prefs = uiState.listeningPrefs,
+                            layoutClass = layoutClass,
+                            activeAudioId = audioState.currentAudio?.id,
+                            isAudioPlaying = audioState.isPlaying,
+                            onOpenAddAudio = { addAudioConfig = AddAudioDialogConfig() },
+                            onPlayAudio = viewModel::playAudio,
+                            onDeleteAudio = viewModel::deleteAudio
                         )
                     }
                 }
             }
         }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            if (uiState.isLoading) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-            } else {
-                when (currentTab) {
-                    AppTab.LISTEN -> ListenScreen(
-                        audios = uiState.audios,
-                        surahs = uiState.surahs,
-                        mutunItems = uiState.mutunItems,
-                        prefs = uiState.listeningPrefs,
-                        activeAudioId = audioState.currentAudio?.id,
-                        isAudioPlaying = audioState.isPlaying,
-                        loopMode = audioState.loopMode,
-                        playbackSpeed = audioState.playbackSpeed,
-                        onPlayAudio = viewModel::playAudio,
-                        onPlayOrderedCategory = viewModel::playOrderedCategory,
-                        onResetSequence = viewModel::resetSequenceProgress,
-                        onOpenDrivingMode = { showDrivingMode = true },
-                        onOpenAddAudio = { addAudioConfig = AddAudioDialogConfig() },
-                        onSetAutoAdvance = viewModel::setAutoAdvancePlaylist,
-                        onSetSequentialLock = viewModel::setSequentialLockEnabled,
-                        onSetLoopMode = viewModel::setLoopMode,
-                        onSetSpeed = viewModel::setPlaybackSpeed,
-                        onDeleteAudio = viewModel::deleteAudio
-                    )
+    }
 
-                    AppTab.TARGET -> TargetHafalanScreen(
-                        surahs = uiState.surahs,
-                        mutunItems = uiState.mutunItems,
-                        audios = uiState.audios,
-                        prefs = uiState.listeningPrefs,
-                        syncState = syncState,
-                        updateState = updateState,
-                        activeAudioId = audioState.currentAudio?.id,
-                        isAudioPlaying = audioState.isPlaying,
-                        onSetHafalanRange = viewModel::setHafalanRange,
-                        onSetSequentialLock = viewModel::setSequentialLockEnabled,
-                        onSaveSyncConfig = viewModel::saveSyncConfig,
-                        onTestSyncConnection = viewModel::testSyncConnection,
-                        onPushToMySql = viewModel::pushProgressToMySql,
-                        onPullFromMySql = viewModel::pullProgressFromMySql,
-                        onChangePassword = viewModel::changePassword,
-                        onLogout = viewModel::logout,
-                        onCheckAppUpdate = { viewModel.openUpdateDialogIfAvailable() },
-                        onAddAudioForSurah = { surah ->
-                            addAudioConfig = AddAudioDialogConfig(
-                                targetType = AudioTargetType.QURAN,
-                                surahNumber = surah.surahNumber,
-                                lockTarget = true
-                            )
-                        },
-                        onAddAudioForMutun = { mutun ->
-                            addAudioConfig = AddAudioDialogConfig(
-                                targetType = AudioTargetType.MUTUN,
-                                mutunId = mutun.id,
-                                lockTarget = true
-                            )
-                        },
-                        onUpdateMutunDetails = viewModel::updateMutunDetails,
-                        onAddCustomMutun = { title, category, author ->
-                            viewModel.addMutun(
-                                title = title,
-                                author = author,
-                                category = category,
-                                unitLabel = "Bagian",
-                                totalUnits = 1,
-                                sectionNamesRaw = ""
-                            )
-                        },
-                        onDeleteMutun = viewModel::deleteMutun,
-                        onResetStats = viewModel::resetRepetitionStats,
-                        onPlayAudio = viewModel::playAudio
-                    )
-
-                    AppTab.LIBRARY -> AudioLibraryScreen(
-                        audios = uiState.audios,
-                        surahs = uiState.surahs,
-                        mutunItems = uiState.mutunItems,
-                        prefs = uiState.listeningPrefs,
-                        activeAudioId = audioState.currentAudio?.id,
-                        isAudioPlaying = audioState.isPlaying,
-                        onOpenAddAudio = { addAudioConfig = AddAudioDialogConfig() },
-                        onPlayAudio = viewModel::playAudio,
-                        onDeleteAudio = viewModel::deleteAudio
+    if (layoutClass.useNavigationRail) {
+        Row(modifier = Modifier.fillMaxSize()) {
+            NavigationRail(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .statusBarsPadding(),
+                containerColor = MaterialTheme.colorScheme.surface,
+                header = {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    FloatingActionButton(
+                        onClick = { showDrivingMode = true },
+                        elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.DirectionsBike,
+                            contentDescription = "Mode Motor"
+                        )
+                    }
+                }
+            ) {
+                Spacer(modifier = Modifier.height(12.dp))
+                AppTab.entries.forEach { tab ->
+                    NavigationRailItem(
+                        selected = currentTab == tab,
+                        onClick = { currentTab = tab },
+                        icon = { Icon(tab.icon, contentDescription = tab.label) },
+                        label = { Text(tab.label) }
                     )
                 }
             }
+            VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            mainContent(Modifier.weight(1f))
         }
+    } else {
+        mainContent(Modifier.fillMaxSize())
     }
 
     if (showFullPlayerSheet && audioState.currentAudio != null) {
