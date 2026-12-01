@@ -147,6 +147,10 @@ class MainViewModel(
                 }
             }
             _isInitialized.value = true
+            val bootstrapToast = cloudSyncManager.bootstrapInitialSync()
+            if (bootstrapToast != null) {
+                _toastMessage.tryEmit(bootstrapToast)
+            }
         }
     }
 

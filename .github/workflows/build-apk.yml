@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      MYSQL_SYNC_TOKEN: ${{ secrets.MYSQL_SYNC_TOKEN }}
 
     steps:
       - name: Checkout repository

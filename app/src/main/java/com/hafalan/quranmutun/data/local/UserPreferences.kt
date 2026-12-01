@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.update
 
 data class SyncPreferences(
     val endpointUrl: String = MySqlSyncClient.DEFAULT_SYNC_ENDPOINT,
-    val apiToken: String = "",
-    val autoSyncEnabled: Boolean = false,
+    val apiToken: String = MySqlSyncClient.DEFAULT_SYNC_API_TOKEN,
+    val autoSyncEnabled: Boolean = MySqlSyncClient.DEFAULT_SYNC_API_TOKEN.isNotBlank(),
     val lastCloudSyncAt: Long = 0L
 )
 
@@ -38,14 +38,23 @@ class UserPreferences(context: Context) {
     private val _syncState = MutableStateFlow(loadSync())
     val syncState: StateFlow<SyncPreferences> = _syncState.asStateFlow()
 
-    private fun loadSync(): SyncPreferences = SyncPreferences(
-        endpointUrl = prefs.getString(KEY_SYNC_ENDPOINT_URL, MySqlSyncClient.DEFAULT_SYNC_ENDPOINT)
-            .orEmpty()
-            .ifBlank { MySqlSyncClient.DEFAULT_SYNC_ENDPOINT },
-        apiToken = prefs.getString(KEY_SYNC_API_TOKEN, "").orEmpty(),
-        autoSyncEnabled = prefs.getBoolean(KEY_SYNC_AUTO_ENABLED, false),
-        lastCloudSyncAt = prefs.getLong(KEY_SYNC_LAST_AT, 0L).coerceAtLeast(0L)
-    )
+    private fun loadSync(): SyncPreferences {
+        val token = prefs.getString(KEY_SYNC_API_TOKEN, "").orEmpty()
+            .ifBlank { MySqlSyncClient.DEFAULT_SYNC_API_TOKEN }
+        val autoSync = if (prefs.contains(KEY_SYNC_AUTO_ENABLED)) {
+            prefs.getBoolean(KEY_SYNC_AUTO_ENABLED, token.isNotBlank())
+        } else {
+            token.isNotBlank()
+        }
+        return SyncPreferences(
+            endpointUrl = prefs.getString(KEY_SYNC_ENDPOINT_URL, MySqlSyncClient.DEFAULT_SYNC_ENDPOINT)
+                .orEmpty()
+                .ifBlank { MySqlSyncClient.DEFAULT_SYNC_ENDPOINT },
+            apiToken = token,
+            autoSyncEnabled = autoSync,
+            lastCloudSyncAt = prefs.getLong(KEY_SYNC_LAST_AT, 0L).coerceAtLeast(0L)
+        )
+    }
 
     fun setSyncConfig(endpointUrl: String, apiToken: String, autoSyncEnabled: Boolean) {
         val cleanUrl = endpointUrl.trim().ifBlank { MySqlSyncClient.DEFAULT_SYNC_ENDPOINT }

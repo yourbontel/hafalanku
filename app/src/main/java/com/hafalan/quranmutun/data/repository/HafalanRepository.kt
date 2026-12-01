@@ -150,4 +150,41 @@ class HafalanRepository(private val db: AppDatabase) {
             driveAudios = snapshot.driveAudios
         )
     }
+
+    suspend fun hasLocalUserProgress(listeningPrefs: ListeningPreferences): Boolean {
+        if (listeningPrefs.completedAudioIds.isNotEmpty() ||
+            listeningPrefs.audioPlayCounts.isNotEmpty() ||
+            listeningPrefs.quranCycleCount > 0 ||
+            listeningPrefs.mutunCycleCount > 0 ||
+            listeningPrefs.minHafalanSurah != 1 ||
+            listeningPrefs.maxHafalanSurah != 9 ||
+            listeningPrefs.audioPositionsMs.isNotEmpty()
+        ) {
+            return true
+        }
+        if (surahDao.getAllOnce().any {
+                it.memorizedVerses > 0 ||
+                    it.reviewCount > 0 ||
+                    it.notes.isNotBlank() ||
+                    it.status != MemorizationStatus.NOT_STARTED ||
+                    it.lastReviewedAt != null
+            }
+        ) {
+            return true
+        }
+        if (mutunDao.getAllMutunOnce().any {
+                it.memorizedUnits > 0 ||
+                    it.reviewCount > 0 ||
+                    it.notes.isNotBlank() ||
+                    it.status != MemorizationStatus.NOT_STARTED ||
+                    it.lastReviewedAt != null
+            }
+        ) {
+            return true
+        }
+        if (mutunDao.getAllSectionsOnce().any { it.isCompleted || it.notes.isNotBlank() }) {
+            return true
+        }
+        return audioDao.getAllOnce().any { !it.driveFileId.startsWith("quranicaudio_5_") }
+    }
 }

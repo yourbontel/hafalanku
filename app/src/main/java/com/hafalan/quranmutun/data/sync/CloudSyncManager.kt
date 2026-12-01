@@ -59,6 +59,60 @@ class CloudSyncManager(
 
     suspend fun pushNow(): SyncPushResult = pushInternal(reportToStatus = true)
 
+    suspend fun bootstrapInitialSync(): String? = mutex.withLock {
+        val syncPrefs = userPreferences.syncState.value
+        if (!syncPrefs.autoSyncEnabled || syncPrefs.apiToken.isBlank() || syncPrefs.lastCloudSyncAt > 0L) {
+            return@withLock null
+        }
+
+        _isSyncing.value = true
+        try {
+            when (val pullRes = MySqlSyncClient.pullSnapshot(syncPrefs.endpointUrl, syncPrefs.apiToken)) {
+                is SyncPullResult.Success -> {
+                    val snapshot = pullRes.snapshot
+                    if (pullRes.hasData && snapshot != null) {
+                        val hasLocal = repository.hasLocalUserProgress(userPreferences.state.value)
+                        if (!hasLocal) {
+                            repository.applySyncSnapshot(snapshot)
+                            userPreferences.applySyncedListeningPrefs(snapshot.listeningPrefs)
+                            val syncTime = pullRes.lastSyncedAt.takeIf { it > 0L } ?: System.currentTimeMillis()
+                            userPreferences.setLastCloudSyncAt(syncTime)
+                            val msg = "Progres otomatis dipulihkan dari MySQL"
+                            _lastStatusMessage.value = msg
+                            msg
+                        } else {
+                            _lastStatusMessage.value = "Data lokal & MySQL sama-sama ada. Ketuk Simpan ke MySQL atau Pulihkan."
+                            null
+                        }
+                    } else {
+                        val initialSnapshot = repository.buildSyncSnapshot(
+                            listeningPrefs = userPreferences.state.value,
+                            deviceLabel = resolveDeviceLabel()
+                        )
+                        when (val pushRes = MySqlSyncClient.pushSnapshot(syncPrefs.endpointUrl, syncPrefs.apiToken, initialSnapshot)) {
+                            is SyncPushResult.Success -> {
+                                userPreferences.setLastCloudSyncAt(pushRes.lastSyncedAt)
+                                val msg = "Terhubung otomatis ke MySQL elmumtaz.web-id.id"
+                                _lastStatusMessage.value = msg
+                                msg
+                            }
+                            is SyncPushResult.Error -> {
+                                _lastStatusMessage.value = pushRes.message
+                                null
+                            }
+                        }
+                    }
+                }
+                is SyncPullResult.Error -> {
+                    _lastStatusMessage.value = pullRes.message
+                    null
+                }
+            }
+        } finally {
+            _isSyncing.value = false
+        }
+    }
+
     suspend fun pullNow(): SyncPullResult = mutex.withLock {
         _isSyncing.value = true
         try {

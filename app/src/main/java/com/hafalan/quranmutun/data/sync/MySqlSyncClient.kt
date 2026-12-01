@@ -1,5 +1,6 @@
 package com.hafalan.quranmutun.data.sync
 
+import com.hafalan.quranmutun.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
@@ -7,6 +8,8 @@ import java.net.URL
 
 object MySqlSyncClient {
     const val DEFAULT_SYNC_ENDPOINT = "https://elmumtaz.web-id.id/hafalan-api/sync.php"
+    val DEFAULT_SYNC_API_TOKEN: String
+        get() = BuildConfig.DEFAULT_SYNC_TOKEN
 
     suspend fun ping(endpointUrl: String, apiToken: String): SyncPingResult {
         val validationError = validateConfig(endpointUrl, apiToken)
