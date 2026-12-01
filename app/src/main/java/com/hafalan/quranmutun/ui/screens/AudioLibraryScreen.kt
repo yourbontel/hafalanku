@@ -227,11 +227,16 @@ fun AudioLibraryScreen(
                         AudioTargetType.GENERAL -> orderedGeneral
                     }
                     val idxInQueue = categoryQueue.indexOfFirst { it.id == audio.id }
-                    val isLocked = idxInQueue < 0 || !SequentialLockPolicy.isUnlocked(
-                        categoryQueue,
-                        idxInQueue,
-                        prefs.completedAudioIds
-                    )
+                    val isLocked = if (!prefs.sequentialLockEnabled) {
+                        false
+                    } else {
+                        idxInQueue < 0 || !SequentialLockPolicy.isUnlocked(
+                            categoryQueue,
+                            idxInQueue,
+                            prefs.completedAudioIds,
+                            prefs.sequentialLockEnabled
+                        )
+                    }
                     val isCompleted = audio.id in prefs.completedAudioIds
 
                     DriveAudioRow(

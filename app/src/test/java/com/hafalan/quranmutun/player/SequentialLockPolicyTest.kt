@@ -109,4 +109,18 @@ class SequentialLockPolicyTest {
             )
         )
     }
+
+    @Test
+    fun `disabling sequential lock allows jumping to any surah or mutun`() {
+        val s1 = quranAudio(1L, 1)
+        val s2 = quranAudio(2L, 2)
+        val s3 = quranAudio(3L, 3)
+        val playlist = listOf(s1, s2, s3)
+
+        assertTrue(SequentialLockPolicy.isUnlocked(playlist, 2, emptySet(), sequentialLockEnabled = false))
+        assertTrue(SequentialLockPolicy.canAdvanceToNext(playlist, 0, emptySet(), sequentialLockEnabled = false))
+        assertTrue(SequentialLockPolicy.canGoToPrevious(playlist, 2, emptySet(), sequentialLockEnabled = false))
+        assertFalse(SequentialLockPolicy.canAdvanceToNext(playlist, 2, emptySet(), sequentialLockEnabled = false))
+        assertFalse(SequentialLockPolicy.canGoToPrevious(playlist, 0, emptySet(), sequentialLockEnabled = false))
+    }
 }

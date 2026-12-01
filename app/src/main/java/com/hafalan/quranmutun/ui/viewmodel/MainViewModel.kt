@@ -197,6 +197,18 @@ class MainViewModel(
         cloudSyncManager.scheduleAutoSync()
     }
 
+    fun setSequentialLockEnabled(enabled: Boolean) {
+        userPreferences.setSequentialLockEnabled(enabled)
+        cloudSyncManager.scheduleAutoSync()
+        _toastMessage.tryEmit(
+            if (enabled) {
+                "Muraja'ah berurutan diaktifkan"
+            } else {
+                "Mode bebas aktif: bisa langsung loncat ke surah/mutun mana saja"
+            }
+        )
+    }
+
     fun setKeepScreenOnInDrivingMode(enabled: Boolean) {
         userPreferences.setKeepScreenOnInDrivingMode(enabled)
         cloudSyncManager.scheduleAutoSync()
@@ -560,11 +572,27 @@ class MainViewModel(
 
         val targetIndex = canonicalPlaylist.indexOfFirst { it.id == audio.id }
         if (targetIndex < 0) {
+            if (!prefs.sequentialLockEnabled) {
+                val unrestrictedPlaylist = SequentialLockPolicy.orderedPlaylistForCategory(
+                    allAudios = state.audios,
+                    targetType = audio.targetType,
+                    minHafalanSurah = 1,
+                    maxHafalanSurah = 114
+                ).ifEmpty { playlistHint.ifEmpty { listOf(audio) } }
+                playerManager.playAudio(audio, unrestrictedPlaylist)
+                return
+            }
             _toastMessage.tryEmit("Audio berada di luar rentang target hafalan Anda")
             return
         }
 
-        if (!SequentialLockPolicy.isUnlocked(canonicalPlaylist, targetIndex, prefs.completedAudioIds)) {
+        if (!SequentialLockPolicy.isUnlocked(
+                canonicalPlaylist,
+                targetIndex,
+                prefs.completedAudioIds,
+                prefs.sequentialLockEnabled
+            )
+        ) {
             val blockingTitle = canonicalPlaylist[targetIndex - 1].title
             _toastMessage.tryEmit("Terkunci: selesaikan \"$blockingTitle\" sampai tuntas dulu")
             return

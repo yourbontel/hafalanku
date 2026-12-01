@@ -47,6 +47,7 @@ data class PlaybackProgressState(
 class AudioPlayerManager(
     context: Context,
     private val completedAudioIdsProvider: () -> Set<Long>,
+    private val sequentialLockEnabledProvider: () -> Boolean,
     private val savedPositionProvider: (Long) -> Long,
     private val onSavePosition: (Long, Long) -> Unit,
     private val onClearPosition: (Long) -> Unit,
@@ -316,21 +317,37 @@ class AudioPlayerManager(
         val list = _state.value.playlist
         val current = _state.value.currentAudio ?: return false
         val idx = list.indexOfFirst { it.id == current.id }
-        return SequentialLockPolicy.canAdvanceToNext(list, idx, completedAudioIdsProvider())
+        return SequentialLockPolicy.canAdvanceToNext(
+            list,
+            idx,
+            completedAudioIdsProvider(),
+            sequentialLockEnabledProvider()
+        )
     }
 
     fun hasPreviousInPlaylist(): Boolean {
         val list = _state.value.playlist
         val current = _state.value.currentAudio ?: return false
         val idx = list.indexOfFirst { it.id == current.id }
-        return SequentialLockPolicy.canGoToPrevious(list, idx, completedAudioIdsProvider())
+        return SequentialLockPolicy.canGoToPrevious(
+            list,
+            idx,
+            completedAudioIdsProvider(),
+            sequentialLockEnabledProvider()
+        )
     }
 
     fun playNextInPlaylist(): Boolean {
         val list = _state.value.playlist
         val current = _state.value.currentAudio ?: return false
         val idx = list.indexOfFirst { it.id == current.id }
-        if (!SequentialLockPolicy.canAdvanceToNext(list, idx, completedAudioIdsProvider())) {
+        if (!SequentialLockPolicy.canAdvanceToNext(
+                list,
+                idx,
+                completedAudioIdsProvider(),
+                sequentialLockEnabledProvider()
+            )
+        ) {
             return false
         }
         persistCurrentPositionNow()
@@ -342,7 +359,13 @@ class AudioPlayerManager(
         val list = _state.value.playlist
         val current = _state.value.currentAudio ?: return false
         val idx = list.indexOfFirst { it.id == current.id }
-        if (!SequentialLockPolicy.canGoToPrevious(list, idx, completedAudioIdsProvider())) {
+        if (!SequentialLockPolicy.canGoToPrevious(
+                list,
+                idx,
+                completedAudioIdsProvider(),
+                sequentialLockEnabledProvider()
+            )
+        ) {
             return false
         }
         persistCurrentPositionNow()

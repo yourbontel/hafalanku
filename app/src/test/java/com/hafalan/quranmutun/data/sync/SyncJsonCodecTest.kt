@@ -82,6 +82,7 @@ class SyncJsonCodecTest {
                 minHafalanSurah = 1,
                 maxHafalanSurah = 30,
                 autoAdvancePlaylist = true,
+                sequentialLockEnabled = false,
                 keepScreenOnInDrivingMode = true,
                 completedAudioIds = setOf(99L),
                 audioPlayCounts = mapOf(99L to 5),
@@ -121,6 +122,7 @@ class SyncJsonCodecTest {
         assertEquals(AudioTargetType.QURAN, decoded.driveAudios[0].targetType)
         assertEquals(1, decoded.listeningPrefs.minHafalanSurah)
         assertEquals(30, decoded.listeningPrefs.maxHafalanSurah)
+        assertEquals(false, decoded.listeningPrefs.sequentialLockEnabled)
         assertEquals(setOf(99L), decoded.listeningPrefs.completedAudioIds)
         assertEquals(mapOf(99L to 5), decoded.listeningPrefs.audioPlayCounts)
         assertEquals(mapOf(99L to 12_500L), decoded.listeningPrefs.audioPositionsMs)

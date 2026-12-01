@@ -83,6 +83,7 @@ fun TargetHafalanScreen(
     activeAudioId: Long?,
     isAudioPlaying: Boolean,
     onSetHafalanRange: (Int, Int) -> Unit,
+    onSetSequentialLock: (Boolean) -> Unit,
     onSaveSyncConfig: (String, String, Boolean) -> Unit,
     onTestSyncConnection: () -> Unit,
     onPushToMySql: () -> Unit,
@@ -258,6 +259,33 @@ fun TargetHafalanScreen(
                             Icon(Icons.Rounded.ArrowDropDown, contentDescription = null)
                         }
                     }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Muraja'ah Berurutan",
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Medium
+                            )
+                            Text(
+                                text = if (prefs.sequentialLockEnabled) {
+                                    "Aktif: surah/mutun berikutnya dikunci sebelum tuntas"
+                                } else {
+                                    "Nonaktif: bebas loncat langsung ke surah/mutun mana saja"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = prefs.sequentialLockEnabled,
+                            onCheckedChange = onSetSequentialLock
+                        )
+                    }
                 }
             }
         }
@@ -297,7 +325,12 @@ fun TargetHafalanScreen(
             val surahAudios = audiosBySurah[surah.surahNumber].orEmpty()
             val firstAudio = surahAudios.firstOrNull()
             val firstIdx = firstAudio?.let { audio -> orderedQuran.indexOfFirst { it.id == audio.id } } ?: -1
-            val isUnlocked = firstIdx >= 0 && SequentialLockPolicy.isUnlocked(orderedQuran, firstIdx, prefs.completedAudioIds)
+            val isUnlocked = firstIdx >= 0 && SequentialLockPolicy.isUnlocked(
+                orderedQuran,
+                firstIdx,
+                prefs.completedAudioIds,
+                prefs.sequentialLockEnabled
+            )
             val isCompleted = firstAudio != null && firstAudio.id in prefs.completedAudioIds
             val isPlayingThis = firstAudio != null && activeAudioId == firstAudio.id && isAudioPlaying
 
@@ -429,7 +462,12 @@ fun TargetHafalanScreen(
             val mutunAudios = audiosByMutun[mutun.id].orEmpty()
             val firstAudio = mutunAudios.firstOrNull()
             val firstIdx = firstAudio?.let { audio -> orderedMutun.indexOfFirst { it.id == audio.id } } ?: -1
-            val isUnlocked = firstIdx >= 0 && SequentialLockPolicy.isUnlocked(orderedMutun, firstIdx, prefs.completedAudioIds)
+            val isUnlocked = firstIdx >= 0 && SequentialLockPolicy.isUnlocked(
+                orderedMutun,
+                firstIdx,
+                prefs.completedAudioIds,
+                prefs.sequentialLockEnabled
+            )
             val isCompleted = firstAudio != null && firstAudio.id in prefs.completedAudioIds
             val isPlayingThis = firstAudio != null && activeAudioId == firstAudio.id && isAudioPlaying
 

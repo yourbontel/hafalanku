@@ -31,9 +31,11 @@ object SequentialLockPolicy {
     fun isUnlocked(
         orderedPlaylist: List<DriveAudioEntity>,
         index: Int,
-        completedAudioIds: Set<Long>
+        completedAudioIds: Set<Long>,
+        sequentialLockEnabled: Boolean = true
     ): Boolean {
         if (index !in orderedPlaylist.indices) return false
+        if (!sequentialLockEnabled) return true
         if (index == 0) return true
         return (0 until index).all { i -> orderedPlaylist[i].id in completedAudioIds }
     }
@@ -50,19 +52,21 @@ object SequentialLockPolicy {
     fun canAdvanceToNext(
         orderedPlaylist: List<DriveAudioEntity>,
         currentIndex: Int,
-        completedAudioIds: Set<Long>
+        completedAudioIds: Set<Long>,
+        sequentialLockEnabled: Boolean = true
     ): Boolean {
         if (currentIndex !in 0 until orderedPlaylist.lastIndex) return false
-        return isUnlocked(orderedPlaylist, currentIndex + 1, completedAudioIds)
+        return isUnlocked(orderedPlaylist, currentIndex + 1, completedAudioIds, sequentialLockEnabled)
     }
 
     fun canGoToPrevious(
         orderedPlaylist: List<DriveAudioEntity>,
         currentIndex: Int,
-        completedAudioIds: Set<Long>
+        completedAudioIds: Set<Long>,
+        sequentialLockEnabled: Boolean = true
     ): Boolean {
         if (currentIndex <= 0 || currentIndex !in orderedPlaylist.indices) return false
-        return isUnlocked(orderedPlaylist, currentIndex - 1, completedAudioIds)
+        return isUnlocked(orderedPlaylist, currentIndex - 1, completedAudioIds, sequentialLockEnabled)
     }
 
     fun shouldIncrementCycleOnCompletion(

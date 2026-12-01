@@ -131,6 +131,7 @@ object SyncJsonCodec {
                 "minHafalanSurah" to snapshot.listeningPrefs.minHafalanSurah,
                 "maxHafalanSurah" to snapshot.listeningPrefs.maxHafalanSurah,
                 "autoAdvancePlaylist" to snapshot.listeningPrefs.autoAdvancePlaylist,
+                "sequentialLockEnabled" to snapshot.listeningPrefs.sequentialLockEnabled,
                 "keepScreenOnInDrivingMode" to snapshot.listeningPrefs.keepScreenOnInDrivingMode,
                 "completedAudioIds" to snapshot.listeningPrefs.completedAudioIds.sorted(),
                 "audioPlayCounts" to snapshot.listeningPrefs.audioPlayCounts.entries
@@ -282,6 +283,7 @@ object SyncJsonCodec {
                     minHafalanSurah = minSurah,
                     maxHafalanSurah = maxSurah,
                     autoAdvancePlaylist = prefsObj.boolOrDefault("autoAdvancePlaylist", true),
+                    sequentialLockEnabled = prefsObj.boolOrDefault("sequentialLockEnabled", true),
                     keepScreenOnInDrivingMode = prefsObj.boolOrDefault("keepScreenOnInDrivingMode", false),
                     completedAudioIds = completedIds,
                     audioPlayCounts = playCounts,

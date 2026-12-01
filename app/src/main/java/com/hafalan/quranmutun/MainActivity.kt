@@ -138,30 +138,39 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
     val canSkipPrevious = remember(
         audioState.playlist,
         currentIndexInPlaylist,
-        uiState.listeningPrefs.completedAudioIds
+        uiState.listeningPrefs.completedAudioIds,
+        uiState.listeningPrefs.sequentialLockEnabled
     ) {
         SequentialLockPolicy.canGoToPrevious(
             audioState.playlist,
             currentIndexInPlaylist,
-            uiState.listeningPrefs.completedAudioIds
+            uiState.listeningPrefs.completedAudioIds,
+            uiState.listeningPrefs.sequentialLockEnabled
         )
     }
     val canSkipNext = remember(
         audioState.playlist,
         currentIndexInPlaylist,
-        uiState.listeningPrefs.completedAudioIds
+        uiState.listeningPrefs.completedAudioIds,
+        uiState.listeningPrefs.sequentialLockEnabled
     ) {
         SequentialLockPolicy.canAdvanceToNext(
             audioState.playlist,
             currentIndexInPlaylist,
-            uiState.listeningPrefs.completedAudioIds
+            uiState.listeningPrefs.completedAudioIds,
+            uiState.listeningPrefs.sequentialLockEnabled
         )
     }
 
     Scaffold(
         topBar = {
+            val topTitle = if (currentTab == AppTab.LISTEN && !uiState.listeningPrefs.sequentialLockEnabled) {
+                "Muraja'ah Bebas"
+            } else {
+                currentTab.title
+            }
             TopAppBar(
-                title = { Text(currentTab.title) },
+                title = { Text(topTitle) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )
@@ -217,6 +226,7 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                         onOpenDrivingMode = { showDrivingMode = true },
                         onOpenAddAudio = { addAudioConfig = AddAudioDialogConfig() },
                         onSetAutoAdvance = viewModel::setAutoAdvancePlaylist,
+                        onSetSequentialLock = viewModel::setSequentialLockEnabled,
                         onSetLoopMode = viewModel::setLoopMode,
                         onSetSpeed = viewModel::setPlaybackSpeed,
                         onDeleteAudio = viewModel::deleteAudio
@@ -231,6 +241,7 @@ private fun HafalanRootScreen(viewModel: MainViewModel) {
                         activeAudioId = audioState.currentAudio?.id,
                         isAudioPlaying = audioState.isPlaying,
                         onSetHafalanRange = viewModel::setHafalanRange,
+                        onSetSequentialLock = viewModel::setSequentialLockEnabled,
                         onSaveSyncConfig = viewModel::saveSyncConfig,
                         onTestSyncConnection = viewModel::testSyncConnection,
                         onPushToMySql = viewModel::pushProgressToMySql,

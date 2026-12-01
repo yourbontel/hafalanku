@@ -97,6 +97,7 @@ fun ListenScreen(
     onOpenDrivingMode: () -> Unit,
     onOpenAddAudio: () -> Unit,
     onSetAutoAdvance: (Boolean) -> Unit,
+    onSetSequentialLock: (Boolean) -> Unit,
     onSetLoopMode: (LoopMode) -> Unit,
     onSetSpeed: (Float) -> Unit,
     onDeleteAudio: (DriveAudioEntity) -> Unit
@@ -156,7 +157,11 @@ fun ListenScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Muraja'ah Berurutan",
+                                text = if (prefs.sequentialLockEnabled) {
+                                    "Muraja'ah Berurutan"
+                                } else {
+                                    "Muraja'ah Bebas"
+                                },
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = Color.White
                             )
@@ -214,10 +219,11 @@ fun ListenScreen(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = if (completedCount in 1 until activePlaylist.size) {
-                                    "Lanjutkan Urutan (${completedCount + 1}/${activePlaylist.size})"
-                                } else {
-                                    "Putar Berurutan (${selectedCategory.labelId})"
+                                text = when {
+                                    !prefs.sequentialLockEnabled -> "Putar Bebas (${selectedCategory.labelId})"
+                                    completedCount in 1 until activePlaylist.size ->
+                                        "Lanjutkan Urutan (${completedCount + 1}/${activePlaylist.size})"
+                                    else -> "Putar Berurutan (${selectedCategory.labelId})"
                                 },
                                 style = MaterialTheme.typography.titleMedium,
                                 color = EmeraldPrimary
@@ -316,11 +322,41 @@ fun ListenScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
+                                text = "Kunci Urutan Berurutan",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                text = if (prefs.sequentialLockEnabled) {
+                                    "Aktif: surah/mutun berikutnya terkunci sebelum tuntas"
+                                } else {
+                                    "Mati: bebas loncat langsung ke surah/mutun mana saja"
+                                },
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = prefs.sequentialLockEnabled,
+                            onCheckedChange = onSetSequentialLock
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
                                 text = "Auto-Lanjut Setelah Tuntas",
                                 style = MaterialTheme.typography.titleMedium
                             )
                             Text(
-                                text = "Wajib selesai satu surah/mutun penuh sebelum lanjut berikutnya",
+                                text = if (prefs.sequentialLockEnabled) {
+                                    "Otomatis lanjut setelah selesai satu surah/mutun penuh"
+                                } else {
+                                    "Otomatis putar audio berikutnya saat audio selesai"
+                                },
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -454,7 +490,8 @@ fun ListenScreen(
                 val isUnlocked = SequentialLockPolicy.isUnlocked(
                     activePlaylist,
                     index,
-                    prefs.completedAudioIds
+                    prefs.completedAudioIds,
+                    prefs.sequentialLockEnabled
                 )
                 val isCompleted = audio.id in prefs.completedAudioIds
                 val targetSubtitle = when (audio.targetType) {

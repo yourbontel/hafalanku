@@ -144,6 +144,7 @@ function ensureSchema(PDO $pdo): void
         `min_hafalan_surah` INT NOT NULL DEFAULT 1,
         `max_hafalan_surah` INT NOT NULL DEFAULT 9,
         `auto_advance_playlist` TINYINT(1) NOT NULL DEFAULT 1,
+        `sequential_lock_enabled` TINYINT(1) NOT NULL DEFAULT 1,
         `keep_screen_on_driving` TINYINT(1) NOT NULL DEFAULT 0,
         `quran_cycle_count` INT NOT NULL DEFAULT 0,
         `mutun_cycle_count` INT NOT NULL DEFAULT 0,
@@ -185,6 +186,11 @@ function ensureSchema(PDO $pdo): void
             FOREIGN KEY (`user_id`) REFERENCES `hafalan_users` (`id`)
             ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $colSeq = $pdo->query("SHOW COLUMNS FROM `hafalan_listening_prefs` LIKE 'sequential_lock_enabled'")->fetch();
+    if (!$colSeq) {
+        $pdo->exec("ALTER TABLE `hafalan_listening_prefs` ADD COLUMN `sequential_lock_enabled` TINYINT(1) NOT NULL DEFAULT 1 AFTER `auto_advance_playlist`");
+    }
 }
 
 ensureSchema($pdo);
@@ -463,6 +469,7 @@ if ($method === 'GET' && ($action === '' || $action === 'pull')) {
             'minHafalanSurah' => (int)$prefsRow['min_hafalan_surah'],
             'maxHafalanSurah' => (int)$prefsRow['max_hafalan_surah'],
             'autoAdvancePlaylist' => ((int)$prefsRow['auto_advance_playlist']) === 1,
+            'sequentialLockEnabled' => !isset($prefsRow['sequential_lock_enabled']) || ((int)$prefsRow['sequential_lock_enabled']) === 1,
             'keepScreenOnInDrivingMode' => ((int)$prefsRow['keep_screen_on_driving']) === 1,
             'quranCycleCount' => (int)$prefsRow['quran_cycle_count'],
             'mutunCycleCount' => (int)$prefsRow['mutun_cycle_count'],
@@ -624,12 +631,12 @@ if ($method === 'POST' && ($action === '' || $action === 'push')) {
         if ($prefs !== null) {
             $stmtPrefs = $pdo->prepare(
                 'INSERT INTO hafalan_listening_prefs (
-                    id, min_hafalan_surah, max_hafalan_surah, auto_advance_playlist,
+                    id, min_hafalan_surah, max_hafalan_surah, auto_advance_playlist, sequential_lock_enabled,
                     keep_screen_on_driving, quran_cycle_count, mutun_cycle_count,
                     last_active_audio_id, completed_audio_ids_json, audio_play_counts_json,
                     audio_positions_ms_json, updated_at
                 ) VALUES (
-                    1, :min_hafalan_surah, :max_hafalan_surah, :auto_advance_playlist,
+                    1, :min_hafalan_surah, :max_hafalan_surah, :auto_advance_playlist, :sequential_lock_enabled,
                     :keep_screen_on_driving, :quran_cycle_count, :mutun_cycle_count,
                     :last_active_audio_id, :completed_audio_ids_json, :audio_play_counts_json,
                     :audio_positions_ms_json, :updated_at
@@ -637,6 +644,7 @@ if ($method === 'POST' && ($action === '' || $action === 'push')) {
                     min_hafalan_surah = VALUES(min_hafalan_surah),
                     max_hafalan_surah = VALUES(max_hafalan_surah),
                     auto_advance_playlist = VALUES(auto_advance_playlist),
+                    sequential_lock_enabled = VALUES(sequential_lock_enabled),
                     keep_screen_on_driving = VALUES(keep_screen_on_driving),
                     quran_cycle_count = VALUES(quran_cycle_count),
                     mutun_cycle_count = VALUES(mutun_cycle_count),
@@ -650,6 +658,7 @@ if ($method === 'POST' && ($action === '' || $action === 'push')) {
                 ':min_hafalan_surah' => (int)($prefs['minHafalanSurah'] ?? 1),
                 ':max_hafalan_surah' => (int)($prefs['maxHafalanSurah'] ?? 9),
                 ':auto_advance_playlist' => !empty($prefs['autoAdvancePlaylist']) ? 1 : 0,
+                ':sequential_lock_enabled' => !array_key_exists('sequentialLockEnabled', $prefs) || !empty($prefs['sequentialLockEnabled']) ? 1 : 0,
                 ':keep_screen_on_driving' => !empty($prefs['keepScreenOnInDrivingMode']) ? 1 : 0,
                 ':quran_cycle_count' => (int)($prefs['quranCycleCount'] ?? 0),
                 ':mutun_cycle_count' => (int)($prefs['mutunCycleCount'] ?? 0),

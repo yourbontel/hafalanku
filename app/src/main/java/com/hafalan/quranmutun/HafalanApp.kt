@@ -29,6 +29,7 @@ class HafalanApp : Application() {
         AudioPlayerManager(
             context = this,
             completedAudioIdsProvider = { userPreferences.state.value.completedAudioIds },
+            sequentialLockEnabledProvider = { userPreferences.state.value.sequentialLockEnabled },
             savedPositionProvider = { audioId -> userPreferences.getSavedPositionMs(audioId) },
             onSavePosition = { audioId, posMs -> userPreferences.saveAudioPosition(audioId, posMs) },
             onClearPosition = { audioId -> userPreferences.clearAudioPosition(audioId) },

@@ -77,6 +77,7 @@ CREATE TABLE IF NOT EXISTS `hafalan_listening_prefs` (
     `min_hafalan_surah` INT NOT NULL DEFAULT 1,
     `max_hafalan_surah` INT NOT NULL DEFAULT 9,
     `auto_advance_playlist` TINYINT(1) NOT NULL DEFAULT 1,
+    `sequential_lock_enabled` TINYINT(1) NOT NULL DEFAULT 1,
     `keep_screen_on_driving` TINYINT(1) NOT NULL DEFAULT 0,
     `quran_cycle_count` INT NOT NULL DEFAULT 0,
     `mutun_cycle_count` INT NOT NULL DEFAULT 0,

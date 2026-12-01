@@ -24,6 +24,7 @@ data class ListeningPreferences(
     val minHafalanSurah: Int = 1,
     val maxHafalanSurah: Int = 9, // Default sampai At-Taubah (Surah 9)
     val autoAdvancePlaylist: Boolean = true,
+    val sequentialLockEnabled: Boolean = true,
     val keepScreenOnInDrivingMode: Boolean = false,
     val completedAudioIds: Set<Long> = emptySet(),
     val audioPlayCounts: Map<Long, Int> = emptyMap(),
@@ -115,6 +116,7 @@ class UserPreferences(context: Context) {
             .putInt(KEY_MIN_SURAH, safeMin)
             .putInt(KEY_MAX_SURAH, safeMax)
             .putBoolean(KEY_AUTO_ADVANCE, synced.autoAdvancePlaylist)
+            .putBoolean(KEY_SEQUENTIAL_LOCK_ENABLED, synced.sequentialLockEnabled)
             .putBoolean(KEY_KEEP_SCREEN_ON, synced.keepScreenOnInDrivingMode)
             .putStringSet(KEY_COMPLETED_AUDIO_IDS, synced.completedAudioIds.map { it.toString() }.toSet())
             .putString(KEY_AUDIO_PLAY_COUNTS, encodeIntMap(synced.audioPlayCounts))
@@ -147,6 +149,7 @@ class UserPreferences(context: Context) {
             minHafalanSurah = minSurah,
             maxHafalanSurah = maxSurah,
             autoAdvancePlaylist = prefs.getBoolean(KEY_AUTO_ADVANCE, true),
+            sequentialLockEnabled = prefs.getBoolean(KEY_SEQUENTIAL_LOCK_ENABLED, true),
             keepScreenOnInDrivingMode = prefs.getBoolean(KEY_KEEP_SCREEN_ON, false),
             completedAudioIds = completedIds,
             audioPlayCounts = playCounts,
@@ -170,6 +173,11 @@ class UserPreferences(context: Context) {
     fun setAutoAdvancePlaylist(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_AUTO_ADVANCE, enabled).apply()
         _state.update { it.copy(autoAdvancePlaylist = enabled) }
+    }
+
+    fun setSequentialLockEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SEQUENTIAL_LOCK_ENABLED, enabled).apply()
+        _state.update { it.copy(sequentialLockEnabled = enabled) }
     }
 
     fun setKeepScreenOnInDrivingMode(enabled: Boolean) {
@@ -312,6 +320,7 @@ class UserPreferences(context: Context) {
         const val KEY_MIN_SURAH = "min_hafalan_surah"
         const val KEY_MAX_SURAH = "max_hafalan_surah"
         const val KEY_AUTO_ADVANCE = "auto_advance_playlist"
+        const val KEY_SEQUENTIAL_LOCK_ENABLED = "sequential_lock_enabled"
         const val KEY_KEEP_SCREEN_ON = "keep_screen_on_driving"
         const val KEY_COMPLETED_AUDIO_IDS = "completed_audio_ids"
         const val KEY_AUDIO_PLAY_COUNTS = "audio_play_counts"
