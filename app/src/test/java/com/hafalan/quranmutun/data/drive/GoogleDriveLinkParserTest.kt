@@ -14,9 +14,21 @@ class GoogleDriveLinkParserTest {
         val file = (result as DriveUrlParseResult.File).parsed
         assertEquals("1AbCdEfGhIjKlMnOpQrStUvWxYz12345", file.fileId)
         assertEquals(
-            "https://drive.google.com/uc?export=download&id=1AbCdEfGhIjKlMnOpQrStUvWxYz12345",
+            "https://drive.usercontent.google.com/download?id=1AbCdEfGhIjKlMnOpQrStUvWxYz12345&export=download&confirm=t",
             file.streamUrl
         )
+    }
+
+    @Test
+    fun `normalizes legacy drive uc stream url and keeps direct audio url`() {
+        val legacy = "https://drive.google.com/uc?export=download&id=1BieuUUEPhQIBclInYNIC0B0-wupVfFxi"
+        assertEquals(
+            "https://drive.usercontent.google.com/download?id=1BieuUUEPhQIBclInYNIC0B0-wupVfFxi&export=download&confirm=t",
+            GoogleDriveLinkParser.normalizePlayableUrl(legacy)
+        )
+
+        val direct = "https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/001.mp3"
+        assertEquals(direct, GoogleDriveLinkParser.normalizePlayableUrl(direct, "quranicaudio_5_001"))
     }
 
     @Test

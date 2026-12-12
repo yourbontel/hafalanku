@@ -13,6 +13,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
+import com.hafalan.quranmutun.data.drive.GoogleDriveLinkParser
 import com.hafalan.quranmutun.data.local.DriveAudioEntity
 import com.hafalan.quranmutun.data.model.LoopMode
 import kotlinx.coroutines.CoroutineScope
@@ -281,9 +282,10 @@ class AudioPlayerManager(
             .setTitle(audio.title)
             .setArtist(audio.reciterOrSource.ifBlank { "Muraja'ah • Google Drive" })
             .build()
+        val playableUrl = GoogleDriveLinkParser.normalizePlayableUrl(audio.streamUrl, audio.driveFileId)
         val item = MediaItem.Builder()
             .setMediaId(audio.id.toString())
-            .setUri(audio.streamUrl)
+            .setUri(playableUrl)
             .setMediaMetadata(metadata)
             .build()
         player.setMediaItem(item, startPositionMs.coerceAtLeast(0L))

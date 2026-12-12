@@ -27,8 +27,8 @@ class HafalanPlaybackService : MediaSessionService() {
 
         val httpFactory = DefaultHttpDataSource.Factory()
             .setAllowCrossProtocolRedirects(true)
-            .setConnectTimeoutMs(12_000)
-            .setReadTimeoutMs(12_000)
+            .setConnectTimeoutMs(20_000)
+            .setReadTimeoutMs(20_000)
             .setUserAgent("Mozilla/5.0 (Android) HafalanQuranMutun/1.0")
 
         val cacheDataSourceFactory = CacheDataSource.Factory()

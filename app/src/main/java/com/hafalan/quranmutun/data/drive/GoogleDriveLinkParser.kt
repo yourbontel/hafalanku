@@ -21,12 +21,29 @@ object GoogleDriveLinkParser {
         """drive\.google\.com/file/d/([a-zA-Z0-9_-]{10,})"""
     )
     private val queryIdRegex = Regex(
-        """(?:drive|docs)\.google\.com/(?:open|uc)\?[^#\s]*\bid=([a-zA-Z0-9_-]{10,})"""
+        """(?:drive|docs|drive\.usercontent)\.google\.com/(?:open|uc|download)\?[^#\s]*\bid=([a-zA-Z0-9_-]{10,})"""
     )
     private val rawIdRegex = Regex("""^[a-zA-Z0-9_-]{20,80}$""")
 
     fun buildStreamUrl(fileId: String): String =
-        "https://drive.google.com/uc?export=download&id=$fileId"
+        "https://drive.usercontent.google.com/download?id=$fileId&export=download&confirm=t"
+
+    fun normalizePlayableUrl(streamUrl: String, driveFileId: String? = null): String {
+        val trimmed = streamUrl.trim()
+        filePathRegex.find(trimmed)?.groupValues?.getOrNull(1)?.let { fileId ->
+            return buildStreamUrl(fileId)
+        }
+        queryIdRegex.find(trimmed)?.groupValues?.getOrNull(1)?.let { fileId ->
+            return buildStreamUrl(fileId)
+        }
+        if (driveFileId != null &&
+            rawIdRegex.matches(driveFileId) &&
+            trimmed.contains("drive.google.com", ignoreCase = true)
+        ) {
+            return buildStreamUrl(driveFileId)
+        }
+        return trimmed
+    }
 
     fun parseSingle(input: String, suggestedTitle: String? = null): DriveUrlParseResult {
         val trimmed = input.trim()
