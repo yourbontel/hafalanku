@@ -141,6 +141,49 @@ class CloudSyncManager(
 
     suspend fun pushNow(): SyncPushResult = pushInternal(reportToStatus = true)
 
+    suspend fun syncFromCloudIfNewer(): String? = mutex.withLock {
+        val syncPrefs = userPreferences.syncState.value
+        if (!syncPrefs.autoSyncEnabled ||
+            syncPrefs.apiToken.isBlank() ||
+            !syncPrefs.isLoggedIn
+        ) {
+            return@withLock null
+        }
+
+        val pingRes = MySqlSyncClient.ping(syncPrefs.endpointUrl, syncPrefs.apiToken)
+        if (pingRes !is SyncPingResult.Success || pingRes.lastSyncedAt <= syncPrefs.lastCloudSyncAt) {
+            return@withLock null
+        }
+
+        _isSyncing.value = true
+        try {
+            when (val pullRes = MySqlSyncClient.pullSnapshot(syncPrefs.endpointUrl, syncPrefs.apiToken, syncPrefs.sessionToken)) {
+                is SyncPullResult.Success -> {
+                    val snapshot = pullRes.snapshot
+                    if (pullRes.hasData && snapshot != null) {
+                        repository.applySyncSnapshot(snapshot)
+                        userPreferences.applySyncedListeningPrefs(snapshot.listeningPrefs)
+                        val syncTime = pullRes.lastSyncedAt.takeIf { it > 0L } ?: System.currentTimeMillis()
+                        userPreferences.setLastCloudSyncAt(syncTime)
+                        val msg = "Posisi & progres terbaru ditarik dari Web/Cloud"
+                        _lastStatusMessage.value = msg
+                        msg
+                    } else {
+                        null
+                    }
+                }
+                is SyncPullResult.Error -> {
+                    if (pullRes.isUnauthorized) {
+                        userPreferences.clearAuthSession()
+                    }
+                    null
+                }
+            }
+        } finally {
+            _isSyncing.value = false
+        }
+    }
+
     suspend fun bootstrapInitialSync(): String? = mutex.withLock {
         val syncPrefs = userPreferences.syncState.value
         if (!syncPrefs.autoSyncEnabled ||

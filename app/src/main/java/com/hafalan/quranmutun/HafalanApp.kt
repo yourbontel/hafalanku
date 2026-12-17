@@ -38,8 +38,14 @@ class HafalanApp : Application() {
             completedAudioIdsProvider = { userPreferences.state.value.completedAudioIds },
             sequentialLockEnabledProvider = { userPreferences.state.value.sequentialLockEnabled },
             savedPositionProvider = { audioId -> userPreferences.getSavedPositionMs(audioId) },
-            onSavePosition = { audioId, posMs -> userPreferences.saveAudioPosition(audioId, posMs) },
-            onClearPosition = { audioId -> userPreferences.clearAudioPosition(audioId) },
+            onSavePosition = { audioId, posMs ->
+                userPreferences.saveAudioPosition(audioId, posMs)
+                cloudSyncManager.scheduleAutoSync(delayMs = 5_000L)
+            },
+            onClearPosition = { audioId ->
+                userPreferences.clearAudioPosition(audioId)
+                cloudSyncManager.scheduleAutoSync(delayMs = 2_500L)
+            },
             onAudioPlayFinished = { audioId ->
                 if (BelajarMutunCatalog.isBelajarMutunAudioId(audioId)) {
                     val found = BelajarMutunCatalog.findKitabAndBabByAudioId(belajarMutunMatans, audioId)

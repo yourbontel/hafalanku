@@ -232,6 +232,27 @@ class MainViewModel(
             val bootstrapToast = cloudSyncManager.bootstrapInitialSync()
             if (bootstrapToast != null) {
                 _toastMessage.tryEmit(bootstrapToast)
+            } else {
+                val remoteToast = cloudSyncManager.syncFromCloudIfNewer()
+                if (remoteToast != null) {
+                    val syncedPrefs = userPreferences.state.value
+                    val syncedLastId = syncedPrefs.lastActiveAudioId
+                    if (syncedLastId != null && !playerManager.state.value.isPlaying) {
+                        val allAudios = repository.observeAudios().first()
+                        val lastAudio = allAudios.find { it.id == syncedLastId }
+                        if (lastAudio != null) {
+                            val playlist = SequentialLockPolicy.orderedPlaylistForCategory(
+                                allAudios = allAudios,
+                                targetType = lastAudio.targetType,
+                                minHafalanSurah = syncedPrefs.minHafalanSurah,
+                                maxHafalanSurah = syncedPrefs.maxHafalanSurah
+                            ).ifEmpty { listOf(lastAudio) }
+                            val savedPos = userPreferences.getSavedPositionMs(syncedLastId)
+                            playerManager.restorePausedSessionIfIdle(lastAudio, playlist, savedPos)
+                        }
+                    }
+                    _toastMessage.tryEmit(remoteToast)
+                }
             }
             checkForAppUpdate(silent = true)
         }
